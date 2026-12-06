@@ -124,11 +124,13 @@ home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
 <div class="reveal"><span class="eyebrow">My Rotaract journey</span>
 <blockquote>"I came for the projects. I stayed for the <em>people</em>, and for who they helped me become."</blockquote></div>
 <div class="prose reveal">
-<p>It started in 2021 at Dhaka Commerce College, when a friend pulled me into a Rotaract meeting. I took the role of Club Service Director almost by accident, and found out that keeping a team of volunteers together is a skill of its own.</p>
+<p>It started in 2021 at Dhaka Commerce College, when a friend pulled me into a Rotaract meeting. I took the role of Club Service Director almost by accident, and found out that keeping a team of volunteers together is a skill of its own. That same year I became a charter member of Rotaract Club of Dhaka Dynamic, the club I still call home.</p>
 <p>A year later I was on the Cultural Committee of Rotaract District 3281, meeting Rotaractors from clubs across the district. In 2023 I was named Best Promising Rotaractor and Mr. Conference at the district conference, helped coordinate Rotasia Bangladesh, welcoming Rotaractors from Nepal, Sri Lanka and India, and became President of the Rotaract Club of Dhaka Dynamic, leading the board through a full year of service.</p>
-<p>Since then: RYLA, where I was named Best Camper, a year as Immediate Past President and Membership Chair, and now Learning Facilitator, helping new members find their own way in. More than 50 projects later, Rotaract is still the place where I learn the most.</p>
+<p>Since then: RYLA, where I was named Best Camper, a year as Immediate Past President and Membership Chair, a year in Learning & Reference, and now Public Image Chair on the 2026-27 board. More than 50 projects later, Rotaract is still the place where I learn the most.</p>
 <a class="btn btn-ghost" href="/rotaract" style="margin-top:8px">Full timeline {ARROW}</a></div>
 </div></section>
+
+<section class="section" style="padding-bottom:0"><div class="wrap" data-render="club"></div></section>
 
 <section class="section" id="sdg"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">SDG impact</span><h2 class="h-sec">Where my work meets <span class="it">the Global Goals</span></h2></div>
@@ -180,9 +182,10 @@ w("index.html", home)
 
 # ---------------- ROTARACT ----------------
 w("rotaract.html", head("Rotaract Journey & Leadership | Mobin Shuvro",
-    "From Club Service Director in 2021 to club President and Learning Facilitator: Mobin Shuvro's Rotaract timeline and leadership roles.", "/rotaract")
+    "From charter member in 2021 to club President and Public Image Chair: Mobin Shuvro's Rotaract timeline and leadership roles.", "/rotaract")
   + page_head("Rotaract", 'Five years of <span class="it">service</span>', "Every role, milestone and lesson from the Rotaract movement, year by year.")
   + """<section class="section" style="padding-top:20px"><div class="wrap"><div class="stats reveal" data-render="stats"></div></div></section>
+<section class="section" id="club" style="padding-top:0"><div class="wrap" data-render="club" data-full></div></section>
 <section class="section alt"><div class="wrap"><div class="center"><span class="eyebrow">Timeline</span><h2 class="h-sec">Year by <span class="it">year</span></h2></div>
 <div class="timeline" data-render="timeline"></div></div></section>
 <section class="section"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Leadership roles</span><h2 class="h-sec">Club, district &amp; <span class="it">committee</span></h2></div></div>

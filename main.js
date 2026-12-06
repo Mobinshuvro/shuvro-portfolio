@@ -103,7 +103,17 @@
     partners: () => { const chips = S.partners.map((p) => `<div class="logo-chip">${esc(p)}</div>`).join(""); return `<div class="marquee-track">${chips}${chips}</div>`; },
     media: () => S.media.map((m) => `<article class="card reveal">${soon(m)}<div class="media">${ph("Press clipping")}</div><div class="card-body"><div class="meta">${esc(m.by)}</div><h3>${esc(m.t)}</h3></div></article>`).join(""),
     posts: (el) => { const n = +el.dataset.limit || 99; return S.posts.slice(0, n).map(postCard).join(""); },
-    hobbies: () => S.personal.hobbies.map((h) => `<article class="card reveal">${soon(h)}<div class="media">${ph(h.t)}</div><div class="card-body"><h3>${esc(h.t)}</h3><p>${esc(h.d)}</p></div></article>`).join(""),
+    club: (el) => { const c = S.club; const full = el.dataset.full !== undefined;
+      return `<div class="club reveal"><div class="club-bg"></div>
+      <div class="club-in"><div class="club-logo"><img src="/img/gallery/${c.logo}-600.webp" alt="${esc(c.name)} logo" width="600" height="600" loading="lazy"></div>
+      <div class="club-text"><span class="eyebrow" style="color:#fff">My home club</span><h2>${esc(c.name)}</h2>
+      <p class="club-meta">${esc(c.district)} · ${esc(c.sponsor)} · Chartered ${esc(c.chartered)}</p>
+      ${full ? `<p class="club-story">${esc(c.story)}</p>` : ""}
+      <ol class="club-path">${c.path.map((x) => `<li><b>${esc(x.y)}</b><span>${esc(x.t)}</span></li>`).join("")}</ol>
+      ${full ? `<ul class="club-wins">${c.wins.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      <div class="hero-ctas" style="margin-top:22px">${full ? "" : `<a class="btn btn-gold" href="/rotaract#club">The club story &rarr;</a>`}<a class="btn btn-ghost" href="${c.facebook}" target="_blank" rel="noopener">Club on Facebook</a></div>
+      </div></div></div>`; },
+    hobbies: () => S.personal.hobbies.map((h) => `<article class="card reveal">${soon(h)}<div class="media">${h.img ? pic(h.img, h.t) : ph(h.t)}</div><div class="card-body"><h3>${esc(h.t)}</h3><p>${esc(h.d)}</p></div></article>`).join(""),
     experience: () => S.experience.map((x) => `<div class="xp"><div class="when">${esc(x.when)}</div><div><h3>${esc(x.role)}</h3><div class="at">${esc(x.at)}</div><ul>${x.pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div></div>`).join(""),
     education: () => S.education.map((x) => `<div class="xp"><div class="when">${esc(x.when)}</div><div><h3>${esc(x.role)}</h3><div class="at">${esc(x.at)}</div></div></div>`).join(""),
     skills: () => Object.entries(S.skills).map(([k, v]) => `<div class="card no-stripe reveal"><div class="card-body"><h3>${esc(k)}</h3><div class="skills">${v.map((s) => `<span>${esc(s)}</span>`).join("")}</div></div></div>`).join(""),

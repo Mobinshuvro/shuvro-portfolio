@@ -18,25 +18,48 @@ window.SITE = {
     instagram: "https://www.instagram.com/mobin__shuvro/"
   },
 
+  /* His home club */
+  club: {
+    name: "Rotaract Club of Dhaka Dynamic",
+    district: "RI District 3281, Bangladesh",
+    sponsor: "Partner of Rotary Club of Dhaka Dynamic",
+    chartered: "31 August 2021",
+    logo: "club-logo",
+    facebook: "https://www.facebook.com/racdkdm",
+    story: "Shuvro is one of the charter members of Rotaract Club of Dhaka Dynamic. He helped build the club from its first meeting, led it as President in 2023-24, guided the next board as Immediate Past President, and still serves on its board today. The club celebrated its 5th Charter Day on 31 August 2026.",
+    path: [
+      { y: "2021", t: "Charter Member" },
+      { y: "2023-24", t: "President" },
+      { y: "2024-25", t: "IPP & Membership Chair" },
+      { y: "2025-26", t: "Rotaract Learning & Reference" },
+      { y: "2026-27", t: "Public Image Chair" }
+    ],
+    wins: ["100% Registration Award, Spark 2025 Annual Rotaract Conference", "100% Registration Award, 37th Installation of Rotaract Club of Dhaka Udayan (22 Aug 2025)"]
+  },
+
   /* Impact counters (PLACEHOLDER numbers, update later) */
   stats: [
     { n: 5,     suffix: "+", label: "Years in Rotaract" },
     { n: 50,    suffix: "+", label: "Projects delivered" },
     { n: 1200,  suffix: "+", label: "Volunteer hours" },
     { n: 10000, suffix: "+", label: "People reached" },
-    { n: 6,     suffix: "",  label: "Leadership roles" }
+    { n: 9,     suffix: "",  label: "Leadership roles" }
   ],
 
   /* Leadership roles (from CV) */
   roles: [
     { lvl: "International", title: "Co-ordinator, Rotasia Bangladesh 2023", org: "Rotaract South Asia MDIO, hosted by RID 3281 & 3282", yrs: "2023",
       more: "Helped coordinate the biggest South Asian Rotaract conference in Cox's Bazar, welcoming delegates from Nepal, Sri Lanka, India and beyond." },
-    { lvl: "Club", title: "President", org: "Rotaract Club of Dhaka Dynamic", yrs: "2023 - 2024",
+    { lvl: "Club", title: "President", org: "Rotaract Club of Dhaka Dynamic", yrs: "2023 - 2024", 
       more: "Led the club board, set the year's service plan and represented the club across District 3281." },
     { lvl: "Club", title: "IPP & Membership Chair", org: "Rotaract Club of Dhaka Dynamic", yrs: "2024 - 2025",
       more: "Guided the new board as Immediate Past President and led member recruitment and retention." },
-    { lvl: "Club", title: "Rotaract Learning Facilitator", org: "Rotaract Club of Dhaka Dynamic", yrs: "2025 - Present",
-      more: "Runs learning sessions so new members understand Rotaract, its programs and how to lead projects." },
+    { lvl: "Club", title: "Public Image Chair", org: "Rotaract Club of Dhaka Dynamic", yrs: "2026 - 2027",
+      more: "Board of Directors 2026-27. Shapes how the club tells its story, from social media to event branding." },
+    { lvl: "Club", title: "Rotaract Learning & Reference", org: "Rotaract Club of Dhaka Dynamic", yrs: "2025 - 2026",
+      more: "Executive Committee 2025-26. Ran learning sessions so new members understand Rotaract and how to lead projects." },
+    { lvl: "Club", title: "Charter Member", org: "Rotaract Club of Dhaka Dynamic", yrs: "2021",
+      more: "One of the founding members who chartered the club in August 2021." },
     { lvl: "District", title: "Liaison Officer, Debut 2023", org: "39th Rotaract District Installation, D3281", yrs: "July 2023",
       more: "Represented Rotaract Club of Dhaka Dynamic as liaison for the district installation in Narayanganj." },
     { lvl: "District", title: "Cultural Committee Member", org: "Rotaract District 3281", yrs: "2022 - 2023",
@@ -47,19 +70,20 @@ window.SITE = {
 
   /* Timeline (from CV and certificates) */
   timeline: [
-    { y: "2021", t: "Joined the Rotaract movement", d: "Club Service Director, Rotaract Club of Dhaka Commerce College, which won Best Club at the District 3281 Legacy Award Program. Finished HSC at Dhaka Commerce College." },
+    { y: "2021", t: "Joined the Rotaract movement", d: "Became a charter member of Rotaract Club of Dhaka Dynamic, chartered in August 2021. Club Service Director, Rotaract Club of Dhaka Commerce College, which won Best Club at the District 3281 Legacy Award Program. Finished HSC at Dhaka Commerce College." },
     { y: "2022", t: "Stepped up to district level", d: "Cultural Committee Member, Rotaract District 3281. Celebrated the 1st Charter Day of Rotaract Club of Dhaka Dynamic and attended 'IMPACT', the district installation, and Meet the RI President Jennifer E. Jones at Sheraton Dhaka. Started as Sales & Marketing Executive at Square Electronics." },
     { y: "2023", t: "Mr. Conference, then Club President", d: "Named Best Promising Rotaractor 2022-23 and Mr. Conference 2023 at Delight, the 39th Rotaract District Conference. Co-ordinator of Rotasia Bangladesh 2023, exchanging letterheads with clubs from Nepal, Sri Lanka and India. Attended Dikkha 2.0, the 40th District Training Assembly. President of Rotaract Club of Dhaka Dynamic, launching the year on 28 July 2023. Liaison Officer at Debut 2023, the 39th Rotaract District Installation." },
     { y: "2024", t: "RYLA Best Camper, and a business", d: "Named Best Camper at RYLA 2024 (27-29 Jan, Team Marine). Joined the Dhaka Paramount club conference in June. IPP & Membership Chair. Founded Electro Tech Inc." },
-    { y: "2025", t: "Supply chain credentials", d: "Certified Supply Chain Analyst (ISCEA). Scholarship winner, ISCEA Global Case Competition. Rotaract Learning Facilitator." },
-    { y: "2026", t: "Graduate and global learner", d: "BBA in Marketing, BUBT. Selected for Harvard Business School's Aspire Leaders Program. IELTS 7.5, now teaching IELTS." }
+    { y: "2025", t: "Supply chain credentials", d: "Performed a dance as IPP at Spark 2025, the Annual Rotaract Conference, where the club won the 100% Registration Award. Rotaract Learning & Reference. Certified Supply Chain Analyst (ISCEA). Scholarship winner, ISCEA Global Case Competition." },
+    { y: "2026", t: "Graduate, global learner, Public Image Chair", d: "Public Image Chair on the 2026-27 board. Joined the four-club World Polio Day Rally and a communication workshop, and celebrated the club's 5th Charter Day. BBA in Marketing, BUBT. Selected for Harvard Business School's Aspire Leaders Program. IELTS 7.5, now teaching IELTS." }
   ],
 
   /* SDGs he has worked on (CONFIRM). Keys are goal numbers. */
   sdgWork: {
     1:  ["Blanket Distribution Projects for winter relief"],
-    3:  ["Dengue Awareness Project"],
-    4:  ["Rotaract learning sessions for members", "Dikkha 2.0 district training assembly", "IELTS teaching"],
+    3:  ["World Polio Day Rally 2026 with four Rotaract clubs", "Dengue Awareness Project"],
+    4:  ["Communication & employability workshop (Sep 2026)", "Rotaract learning sessions for members", "Dikkha 2.0 district training assembly", "IELTS teaching"],
+    8:  ["Employability skills workshop for young people"],
     11: ["Be Clean: Supporting the Environment, public clean-up drive"],
     12: ["Be Clean waste collection and anti-pollution message"],
     13: ["Be Clean: Supporting the Environment"],
@@ -69,23 +93,25 @@ window.SITE = {
 
   /* Featured projects: placeholders until details arrive */
   projects: [
+    { title: "World Polio Day Rally 2026", cause: "Health", sdgs: [3, 17], img: "polio-rally-2026",
+      problem: "Polio is nearly gone, but awareness and vaccination still need constant public support to keep Bangladesh polio-free.", action: "Rotaract Club of Dhaka Dynamic joined forces with Rotaract Clubs of Dhaka Udayan, Dhaka Paragon and Dhaka Community Medical College for a rally at BUBT on 24 October 2026.", result: "Four clubs, one message: Together for a Polio-Free Bangladesh. Immunize today, healthier children, brighter tomorrows." },
     { title: "Be Clean: Supporting the Environment", cause: "Environment", sdgs: [11, 12, 13], img: "be-clean-team",
       problem: "Litter and plastic waste piling up in shared public spaces.", action: "Rotaract Club of Dhaka Dynamic implemented the clean-up drive initiated by Rotary Club of Dhaka Dynamic, with Rotarians and Rotaractors working side by side.", result: "Bags of waste collected and a public message: go green, breathe clean. Full numbers to be added." },
     { title: "Rotasia 2023: Building Bridges Across South Asia", cause: "International understanding", sdgs: [16, 17], img: "rotasia-nepal-kopundol",
-      problem: "Clubs in different countries rarely get to work together or learn from each other.", action: "Served as a Co-ordinator of Rotasia Bangladesh 2023 in Cox's Bazar, hosted by Districts 3281 and 3282, and exchanged official club letterheads with Rotaract clubs from Nepal, Sri Lanka and India.", result: "New partner clubs, including Rotaract Club of Kopundol (Nepal) and Rotaract Club of Geetanjali Kolkata (India), and friendships across borders." },
-    { title: "Featured project", cause: "Poverty relief", sdgs: [1], placeholder: true,
-      problem: "Problem to be added.", action: "What he did, to be added.", result: "Result to be added." }
+      problem: "Clubs in different countries rarely get to work together or learn from each other.", action: "Served as a Co-ordinator of Rotasia Bangladesh 2023 in Cox's Bazar, hosted by Districts 3281 and 3282, and exchanged official club letterheads with Rotaract clubs from Nepal, Sri Lanka and India.", result: "New partner clubs, including Rotaract Club of Kopundol (Nepal) and Rotaract Club of Geetanjali Kolkata (India), and friendships across borders." }
   ],
 
   /* Volunteer work, filterable by cause */
   volunteer: [
+    { title: "World Polio Day Rally 2026", org: "Rotaract Club of Dhaka Dynamic + 3 partner clubs", cause: "Health", sdgs: [3, 17], yrs: "24 Oct 2026", img: "polio-rally-banner", did: "Four-club awareness rally at BUBT for a polio-free Bangladesh." },
+    { title: "Communication & Employability Workshop", org: "With RAC Mirpur Dhaka & M. Mohsin's Smart English Academy", cause: "Education", sdgs: [4, 8], yrs: "18 Sep 2026", img: "workshop-2026-session", did: "Workshop on effective communication and employability skills. Better communication, brighter future." },
     { title: "Be Clean: Supporting the Environment", org: "Rotaract Club of Dhaka Dynamic", cause: "Environment", sdgs: [11, 12, 13], yrs: "", img: "be-clean-banner", did: "Clean-up drive implemented by the club, initiated by Rotary Club of Dhaka Dynamic." },
     { title: "Debut 2023, 39th Rotaract District Installation", org: "Rotaract District 3281", cause: "Club & leadership", sdgs: [17], yrs: "14 July 2023", img: "debut-2023", did: "Liaison Officer for Rotaract Club of Dhaka Dynamic at the district installation in Narayanganj." },
     { title: "Dengue Awareness Project", org: "Rotaract Club of Dhaka Dynamic", cause: "Health", sdgs: [3], yrs: "", did: "Community awareness on dengue prevention. Details coming soon.", placeholder: true },
     { title: "Blanket Distribution Projects", org: "Rotaract Club of Dhaka Dynamic", cause: "Poverty relief", sdgs: [1], yrs: "", did: "Winter blanket drives for people in need. Details coming soon.", placeholder: true },
     { title: "Rotasia 2023: Co-ordinator & Exchange with Nepal, Sri Lanka, India", org: "Rotasia Bangladesh 2023, Rotaract South Asia MDIO", cause: "International understanding", sdgs: [17, 16], yrs: "2023", img: "rotasia-srilanka-letterhead", did: "Co-ordinator of the conference. Exchanged club letterheads with Rotaract Club of Kopundol (Nepal), a Sri Lankan club and Rotaract Club of Geetanjali Kolkata (India) at the biggest South Asian Rotaract conference." },
     { title: "Ecclesia, Club Installation & Charter Day", org: "Rotaract Club of Dhaka Dynamic", cause: "Club & leadership", sdgs: [17], yrs: "", img: "ecclesia-souvenir-launch", did: "Club installation and charter day celebration, including the souvenir launch." },
-    { title: "Rotaract Learning Facilitator", org: "Rotaract Club of Dhaka Dynamic", cause: "Education", sdgs: [4], yrs: "2025 - Present", did: "Trains members on Rotaract knowledge and project leadership." },
+    { title: "Rotaract Learning & Reference", org: "Rotaract Club of Dhaka Dynamic", cause: "Education", sdgs: [4], yrs: "2025 - 2026", img: "learning-reference-2025", did: "Trains members on Rotaract knowledge and project leadership." },
     { title: "Dikkha 2.0, 40th District Training Assembly", org: "Rotaract District 3281", cause: "Education", sdgs: [4, 17], yrs: "2023", img: "dikkha-team", did: "Took part in the district's leadership training assembly in Cox's Bazar." },
     { title: "Interviews with international personnel", org: "Rotaract", cause: "International understanding", sdgs: [17], yrs: "", did: "Held interviews with international guests and leaders.", placeholder: true }
   ],
@@ -104,6 +130,9 @@ window.SITE = {
   awards: [
     { t: "RYLA Best Camper", by: "RI District 3281", y: "2024" },
     { t: "Best Promising Rotaractor 2022-23", by: "Delight, 39th Rotaract District Conference, D3281", y: "2023" },
+    { t: "Man of the Tournament (Football)", by: "RYLA 2024, District 3281", y: "2024" },
+    { t: "Best Football Team", by: "RYLA 2024, District 3281", y: "2024" },
+    { t: "3rd Place, Cultural Competition", by: "RYLA 2024, District 3281", y: "2024" },
     { t: "Mr. Conference 2023", by: "Delight & Rotaract District Award Excellence", y: "2023" },
     { t: "Co-ordinator Recognition", by: "Rotasia Bangladesh 2023", y: "2023" },
     { t: "Best Club (as member)", by: "Rotaract Club of Dhaka Commerce College, Legacy Award Program, D3281", y: "" },
@@ -131,6 +160,24 @@ window.SITE = {
   ],
 
   gallery: [
+    { cat: "Projects", img: "polio-rally-2026", w: 2048, h: 1536, cap: "World Polio Day Rally 2026 with four Rotaract clubs, BUBT, 24 October 2026" },
+    { cat: "Awards", img: "ryla-awards-poster", w: 526, h: 526, cap: "RYLA 2024: Best Camper, Man of the Tournament, Best Football Team, 3rd in Cultural Competition" },
+    { cat: "Events", img: "public-image-chair-2026", w: 2048, h: 2048, cap: "Public Image Chair, Board of Directors 2026-27" },
+    { cat: "Projects", img: "workshop-2026-session", w: 2048, h: 1536, cap: "Communication & employability workshop, 18 September 2026" },
+    { cat: "Awards", img: "spark-2025-awards", w: 2048, h: 1644, cap: "Spark 2025: the club wins the 100% Registration Award" },
+    { cat: "Events", img: "charter-day-5-cake", w: 2048, h: 1536, cap: "Cutting the cake at the club's 5th Charter Day, 31 August 2026" },
+    { cat: "Projects", img: "polio-rally-selfie", w: 2048, h: 1536, cap: "Polio Day Rally team selfie" },
+    { cat: "Events", img: "annual-meeting-voting", w: 1125, h: 817, cap: "Voting at the club's Annual Meeting, 15 April 2026" },
+    { cat: "Events", img: "learning-reference-2025", w: 1080, h: 1080, cap: "Rotaract Learning & Reference, Executive Committee 2025-26" },
+    { cat: "Projects", img: "workshop-2026-group", w: 2048, h: 1536, cap: "Workshop with RAC Mirpur Dhaka and M. Mohsin's Smart English Academy" },
+    { cat: "Events", img: "collar-handover-certificate", w: 952, h: 714, cap: "Receiving a certificate at the Collar Handover Program" },
+    { cat: "Projects", img: "polio-rally-banner", w: 2048, h: 1536, cap: "Together for a Polio-Free Bangladesh" },
+    { cat: "Events", img: "charter-day-5-group", w: 2048, h: 1536, cap: "5th Charter Day celebration, Mirpur" },
+    { cat: "Events", img: "collar-handover-2025", w: 1600, h: 1200, cap: "Collar Handover & Year Launching 2025-26, 10 August 2025" },
+    { cat: "Events", img: "annual-meeting-2026", w: 1125, h: 814, cap: "Annual Meeting, Rotary Year 2025-26" },
+    { cat: "Awards", img: "registration-award-2025", w: 720, h: 540, cap: "100% Registration Award, 2025" },
+    { cat: "Events", img: "charter-day-5-table", w: 2048, h: 1536, cap: "Fellowship at the 5th Charter Day" },
+    { cat: "Events", img: "collar-handover-gift", w: 764, h: 573, cap: "Collar Handover Program" },
     { cat: "Awards", img: "rotasia-coordinator-memento", w: 1536, h: 2048, cap: "Co-ordinator memento, Rotasia Bangladesh 2023, host districts RID 3281 & 3282" },
     { cat: "International", img: "rotasia-mr-miss", w: 1536, h: 2048, cap: "With Mr. Rotasia (Nepal) and Miss Rotasia (Sri Lanka) 2023" },
     { cat: "Events", img: "meet-ri-president-2022", w: 1200, h: 1200, cap: "Meet the RI President Jennifer E. Jones, Dhaka, 2022" },
@@ -205,7 +252,7 @@ window.SITE = {
     { t: "Interview", by: "Outlet to be added", placeholder: true }
   ],
 
-  partners: ["Rotaract Club of Dhaka Dynamic", "Rotaract District 3281", "Rotary District 3281", "Rotary Club of Dhaka Dynamic", "Rotary Club of Dhaka MahaNagar", "Rotaract Club of Dhaka Paramount", "Rotaract Club of Dhaka Commerce College", "Leo Club of Dhaka Greenbay", "BUBT Business Club", "Rotaract South Asia MDIO", "Rotaract Club of Kopundol, Nepal", "Rotaract Club of Geetanjali Kolkata", "Rotaract Club of Eskaton North", "ISCEA"],
+  partners: ["Rotaract Club of Dhaka Dynamic", "Rotaract District 3281", "Rotary District 3281", "Rotary Club of Dhaka Dynamic", "Rotary Club of Dhaka MahaNagar", "Rotaract Club of Dhaka Paramount", "Rotaract Club of Dhaka Commerce College", "Leo Club of Dhaka Greenbay", "BUBT Business Club", "Rotaract Club of Dhaka Udayan", "Rotaract Club of Dhaka Paragon", "Rotaract Club of Dhaka Community Medical College", "Rotaract Club of Mirpur Dhaka", "M. Mohsin's Smart English Academy", "Rotaract South Asia MDIO", "Rotaract Club of Kopundol, Nepal", "Rotaract Club of Geetanjali Kolkata", "Rotaract Club of Eskaton North", "ISCEA"],
 
   speaking: {
     past: [
@@ -214,7 +261,8 @@ window.SITE = {
       { t: "Debut 2023, District Installation", role: "Liaison Officer", y: "14 July 2023" },
       { t: "Rotaract Club Assembly", role: "Host", y: "" },
       { t: "Interviews with international guests", role: "Interviewer", y: "" },
-      { t: "Rotaract learning sessions", role: "Facilitator", y: "2025 - Present" },
+      { t: "Rotaract learning sessions", role: "Learning & Reference", y: "2025 - 2026" },
+      { t: "Spark 2025, Annual Rotaract Conference", role: "Dance performer", y: "28 Feb 2025" },
       { t: "Rotasia Bangladesh 2023", role: "Co-ordinator", y: "2023" },
       { t: "Meet the RI President Jennifer E. Jones", role: "Attendee", y: "2022" },
       { t: "Delight, 39th Rotaract District Conference", role: "Mr. Conference 2023", y: "2023" }
@@ -246,7 +294,7 @@ window.SITE = {
   personal: {
     hobbies: [
       { t: "Travelling", d: "Exploring new places and cultures. More stories soon." },
-      { t: "Dance", d: "Moving to the music whenever he can. More soon." },
+      { t: "Dance", d: "On stage when it counts: he performed a dance at Spark 2025, the Annual Rotaract Conference." , img: "spark-2025-awards"},
       { t: "More coming", d: "Other interests to be added.", placeholder: true }
     ],
     quote: "Service Above Self.",

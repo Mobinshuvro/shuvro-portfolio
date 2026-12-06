@@ -379,3 +379,26 @@ main{position:relative;z-index:1}
   .float-card.one{top:auto;bottom:22%;left:-8px}
   .float-card.three{bottom:4%;left:auto;right:-8px}
 }
+
+/* ---- club ---- */
+.club{position:relative;border-radius:32px;overflow:hidden;color:#fff;isolation:isolate}
+.club-bg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-2}
+.club::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,rgba(20,8,40,.55),rgba(20,8,40,.15))}
+.club::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:var(--sdg);z-index:2}
+.club-in{display:grid;grid-template-columns:240px 1fr;gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(30px,5vw,64px)}
+.club-logo{background:#fff;border-radius:50%;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.35);transition:transform .5s}
+.club:hover .club-logo{transform:rotate(-6deg) scale(1.03)}
+.club-logo img{border-radius:50%}
+.club h2{font-size:clamp(30px,4vw,50px);color:#fff}
+.club-meta{color:rgba(255,255,255,.8);font-size:15px;margin:0 0 14px}
+.club-story{color:rgba(255,255,255,.92);max-width:640px}
+.club-path{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.club-path li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;min-width:120px;transition:background .3s,transform .3s}
+.club-path li:hover{background:rgba(255,255,255,.22);transform:translateY(-3px)}
+.club-path b{font-family:var(--f-display);font-style:italic;font-weight:400;font-size:22px;color:var(--accent);line-height:1.1}
+.club-path span{font-size:13.5px;font-weight:600}
+.club-wins{margin:18px 0 0;padding-left:18px;color:rgba(255,255,255,.85);font-size:15px}
+.club .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+@media (max-width:760px){.club-in{grid-template-columns:1fr;text-align:left}.club-logo{width:140px}}
+.club-bg{background:radial-gradient(900px 500px at 0% 0%,#B3194E,transparent 60%),radial-gradient(700px 500px at 100% 100%,#FF0A78,transparent 60%),radial-gradient(600px 400px at 85% 0%,#8B10D6,transparent 60%),linear-gradient(135deg,#2A0538,#15093F 45%,#4A0A6B)}
+[data-theme="rotary"] .club-bg{background:radial-gradient(900px 500px at 0% 0%,#17458F,transparent 60%),radial-gradient(700px 500px at 100% 100%,#F7A81B55,transparent 60%),linear-gradient(135deg,#0C2D63,#0A1A3D)}

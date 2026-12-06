@@ -34,7 +34,7 @@ def wrap(text, font, size, maxw):
 
 def head(t):
     global y
-    y -= 22; c.setFillColor(BR); c.setFont("B", 10.5); c.drawString(M, y, t.upper())
+    y -= 18; c.setFillColor(BR); c.setFont("B", 10.5); c.drawString(M, y, t.upper())
     c.setStrokeColor(HexColor("#EFE4E8")); c.line(M + pdfmetrics.stringWidth(t.upper(), "B", 10.5) + 8, y + 3, W - M, y + 3); y -= 4
 
 def para(t, size=9.2, font="R", color=INK, indent=0, lead=12.2):
@@ -44,7 +44,7 @@ def para(t, size=9.2, font="R", color=INK, indent=0, lead=12.2):
 
 def item(title, right, sub=None, pts=()):
     global y
-    y -= 14; c.setFillColor(INK); c.setFont("B", 10); c.drawString(M, y, title)
+    y -= 13; c.setFillColor(INK); c.setFont("B", 10); c.drawString(M, y, title)
     c.setFillColor(MUT); c.setFont("R", 9); c.drawRightString(W - M, y, right)
     if sub: para(sub, 9, "I", BR, lead=12)
     for p in pts: para("•  " + p, indent=8)
@@ -61,9 +61,9 @@ item("Certified Supply Chain Analyst (CSCA)", "2025", "International Supply Chai
 item("HSC, Commerce", "2021", "Dhaka Commerce College")
 item("SSC, Commerce", "2019", "Monipur High School and College")
 head("Leadership")
-for t, r in [("Rotaract Learning Facilitator, Rotaract Club of Dhaka Dynamic", "2025 - Present"), ("IPP & Membership Chair, Rotaract Club of Dhaka Dynamic", "2024 - 2025"),
+for t, r in [("Public Image Chair, Rotaract Club of Dhaka Dynamic", "2026 - 2027"), ("Rotaract Learning & Reference, Rotaract Club of Dhaka Dynamic", "2025 - 2026"), ("IPP & Membership Chair, Rotaract Club of Dhaka Dynamic", "2024 - 2025"),
              ("President, Rotaract Club of Dhaka Dynamic", "2023 - 2024"), ("Cultural Committee Member, Rotaract District 3281", "2022 - 2023"),
-             ("Club Service Director, Rotaract Club of Dhaka Commerce College", "2021 - 2022")]:
+             ("Club Service Director, Rotaract Club of Dhaka Commerce College", "2021 - 2022"), ("Charter Member, Rotaract Club of Dhaka Dynamic", "2021"), ("Co-ordinator, Rotasia Bangladesh 2023", "2023")]:
     item(t, r)
 para("Also: Member, Leo Club of Dhaka Greenbay and BUBT Business Club. Campus Ambassador, International MUN (BSRS). 50+ community and international projects, including dengue awareness, blanket distribution and a cultural exchange with Nepal.", color=MUT)
 head("Awards & Achievements")
