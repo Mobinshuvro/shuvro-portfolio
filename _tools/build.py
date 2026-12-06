@@ -213,7 +213,7 @@ w("certificates.html", head("Certificates & Awards | Mobin Shuvro",
 # ---------------- GALLERY ----------------
 w("gallery.html", head("Gallery | Mobin Shuvro",
     "Photos from Mobin Shuvro's Rotaract projects, events and award moments.", "/gallery")
-  + page_head("Gallery", 'Moments from <span class="it">the field</span>', "Projects, events and awards. Photos are on their way.")
+  + page_head("Gallery", 'Moments from <span class="it">the field</span>', "Projects, events and award moments from five years of Rotaract. Tap any photo to view it full size.")
   + """<section class="section" style="padding-top:10px"><div class="wrap"><div class="filters" id="galFilters"></div><div class="gallery" id="galleryList"></div></div></section>""" + foot())
 
 # ---------------- SPEAKING ----------------

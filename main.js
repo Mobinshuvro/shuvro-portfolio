@@ -34,6 +34,7 @@
     `<a href="mailto:${S.email}" aria-label="Email">${I.mail}</a>`;
   const ph = (label, icon = "image") => `<div class="ph">${I[icon]}<span>${esc(label)}</span></div>`;
   const sdgBadges = (arr) => `<div class="sdg-badges">${(arr || []).map((n) => `<span class="sdg-badge" style="--c:${sdgColor(n)}" title="SDG ${n}: ${esc(sdgName(n))}">${n}</span>`).join("")}</div>`;
+  const pic = (n, alt, sizes = "(max-width:620px) 92vw, 380px", w = 600, h = 400) => `<img src="/img/gallery/${n}-600.webp" srcset="/img/gallery/${n}-600.webp 600w, /img/gallery/${n}-1200.webp 1200w" sizes="${sizes}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`;
   const soon = (it) => (it && it.placeholder ? '<span class="soon">Coming soon</span>' : "");
 
   /* ---------- nav & footer ---------- */
@@ -95,7 +96,7 @@
     roles: () => S.roles.map((r) => `<article class="card role reveal" tabindex="0"><div class="card-body"><span class="lvl">${esc(r.lvl)} role</span><h3>${esc(r.title)}</h3><div class="org">${esc(r.org)}</div>${r.yrs ? `<div class="yrs">${esc(r.yrs)}</div>` : ""}<p class="more">${esc(r.more)}</p></div></article>`).join(""),
     sdgs: () => `<div class="sdg-logo"><b>17 goals.<br><span class="it">His share.</span></b><small>Tap a coloured goal to see related work.</small></div>` +
       SDG.map(([n, t, c]) => { const on = S.sdgWork[n]; return `<button class="sdg${on ? " on" : ""}" style="--c:${c}" data-sdg="${n}" ${on ? "" : 'aria-disabled="true" tabindex="-1"'} aria-label="SDG ${n}: ${esc(t)}"><span class="n">${n}</span><span class="t">${esc(t)}</span></button>`; }).join(""),
-    projects: () => S.projects.map((p) => `<article class="card reveal">${soon(p)}<div class="media">${ph("Project photos coming soon")}</div><div class="card-body"><div class="meta"><span class="tag">${esc(p.cause)}</span></div><h3>${esc(p.title)}</h3><p><b>Problem.</b> ${esc(p.problem)}<br><b>Action.</b> ${esc(p.action)}<br><b>Result.</b> ${esc(p.result)}</p>${sdgBadges(p.sdgs)}</div></article>`).join(""),
+    projects: () => S.projects.map((p) => `<article class="card reveal">${soon(p)}<div class="media">${p.img ? pic(p.img, p.title) : ph("Project photos coming soon")}</div><div class="card-body"><div class="meta"><span class="tag">${esc(p.cause)}</span></div><h3>${esc(p.title)}</h3><p><b>Problem.</b> ${esc(p.problem)}<br><b>Action.</b> ${esc(p.action)}<br><b>Result.</b> ${esc(p.result)}</p>${sdgBadges(p.sdgs)}</div></article>`).join(""),
     causes: () => S.causes.map((c) => `<article class="card cause reveal"><div class="ico">${I[c.ico]}</div><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>${sdgBadges(c.sdgs)}</article>`).join(""),
     awards: () => S.awards.map((a) => `<article class="card award reveal"><div class="medal">${I.medal}</div><div><h3>${esc(a.t)}</h3><p>${esc(a.by)}${a.y ? " · " + a.y : ""}</p></div></article>`).join(""),
     testimonials: () => S.testimonials.map((t) => `<article class="card quote reveal">${soon(t)}<q>${esc(t.q)}</q><div class="who"><span class="av">${esc(t.who[0])}</span><div><b>${esc(t.who)}</b><span>${esc(t.role)}</span></div></div></article>`).join(""),
@@ -125,7 +126,7 @@
     const fb = $("#volFilters");
     fb.innerHTML = causes.map((c, i) => `<button class="chip${i ? "" : " on"}" data-f="${esc(c)}">${esc(c)}</button>`).join("");
     const draw = (f) => { vol.innerHTML = S.volunteer.filter((v) => f === "All" || v.cause === f).map((v) =>
-      `<article class="card reveal in">${soon(v)}<div class="media">${ph("Photos coming soon")}</div><div class="card-body"><div class="meta"><span class="tag">${esc(v.cause)}</span>${v.yrs ? `<span>${esc(v.yrs)}</span>` : ""}</div><h3>${esc(v.title)}</h3><p><i>${esc(v.org)}</i><br>${esc(v.did)}</p>${sdgBadges(v.sdgs)}</div></article>`).join(""); };
+      `<article class="card reveal in">${soon(v)}<div class="media">${v.img ? pic(v.img, v.title) : ph("Photos coming soon")}</div><div class="card-body"><div class="meta"><span class="tag">${esc(v.cause)}</span>${v.yrs ? `<span>${esc(v.yrs)}</span>` : ""}</div><h3>${esc(v.title)}</h3><p><i>${esc(v.org)}</i><br>${esc(v.did)}</p>${sdgBadges(v.sdgs)}</div></article>`).join(""); };
     draw("All");
     fb.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; $$(".chip", fb).forEach((x) => x.classList.toggle("on", x === b)); draw(b.dataset.f); });
   }
@@ -149,7 +150,7 @@
     fb.innerHTML = ["All", "Projects", "Events", "Awards"].map((c, i) => `<button class="chip${i ? "" : " on"}" data-f="${c}">${c}</button>`).join("");
     const hs = [260, 340, 220, 300, 380, 240];
     const draw = (f) => { gl.innerHTML = S.gallery.filter((g) => f === "All" || g.cat === f).map((g, i) =>
-      `<button class="g-item" data-lb="${esc(g.cap)}">${g.src ? `<img src="${g.src}" alt="${esc(g.cap)}" loading="lazy">` : `<div class="ph" style="height:${hs[i % hs.length]}px">${I.image}<span>${esc(g.cat)} photo coming soon</span></div>`}<span class="cap">${esc(g.cap)}</span></button>`).join(""); };
+      `<button class="g-item" data-lb="${esc(g.cap)}" data-full="${g.img ? `/img/gallery/${g.img}-1200.webp` : ""}">${g.img ? `<img src="/img/gallery/${g.img}-600.webp" srcset="/img/gallery/${g.img}-600.webp 600w, /img/gallery/${g.img}-1200.webp 1200w" sizes="(max-width:620px) 92vw, 380px" alt="${esc(g.cap)}" width="${g.w}" height="${g.h}" loading="lazy">` : `<div class="ph" style="height:${hs[i % hs.length]}px">${I.image}<span>${esc(g.cat)} photo coming soon</span></div>`}<span class="cap">${esc(g.cap)}</span></button>`).join(""); };
     draw("All");
     fb.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; $$(".chip", fb).forEach((x) => x.classList.toggle("on", x === b)); draw(b.dataset.f); });
   }
@@ -163,7 +164,7 @@
     lb.addEventListener("click", (e) => { if (e.target === lb || e.target.closest(".lb-close")) close(); });
     addEventListener("keydown", (e) => e.key === "Escape" && close());
     document.addEventListener("click", (e) => { const t = e.target.closest("[data-lb]"); if (!t) return;
-      const img = t.querySelector("img"); $(".lb-media", lb).innerHTML = img ? `<img src="${img.src}" alt="${esc(img.alt)}">` : ph(t.dataset.lb + " (image coming soon)");
+      const img = t.querySelector("img"); $(".lb-media", lb).innerHTML = img ? `<img src="${t.dataset.full || img.currentSrc || img.src}" alt="${esc(img.alt)}">` : ph(t.dataset.lb + " (image coming soon)");
       $("figcaption", lb).textContent = t.dataset.lb; lb.classList.add("open"); });
   }
 

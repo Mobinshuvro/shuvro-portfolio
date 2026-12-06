@@ -35,20 +35,20 @@ window.SITE = {
       more: "Guided the new board as Immediate Past President and led member recruitment and retention." },
     { lvl: "Club", title: "Rotaract Learning Facilitator", org: "Rotaract Club of Dhaka Dynamic", yrs: "2025 - Present",
       more: "Runs learning sessions so new members understand Rotaract, its programs and how to lead projects." },
+    { lvl: "District", title: "Liaison Officer, Debut 2023", org: "39th Rotaract District Installation, D3281", yrs: "July 2023",
+      more: "Represented Rotaract Club of Dhaka Dynamic as liaison for the district installation in Narayanganj." },
     { lvl: "District", title: "Cultural Committee Member", org: "Rotaract District 3281", yrs: "2022 - 2023",
       more: "Helped plan district-level cultural programs that bring clubs from across the district together." },
     { lvl: "Club", title: "Club Service Director", org: "Rotaract Club of Dhaka Commerce College", yrs: "2021 - 2022",
-      more: "His first board role: kept members engaged through fellowship, meetings and club activities." },
-    { lvl: "Committee", title: "Member", org: "Leo Club of Dhaka Greenbay", yrs: "",
-      more: "Service work alongside the Lions family of youth clubs." }
+      more: "His first board role: kept members engaged through fellowship, meetings and club activities." }
   ],
 
   /* Timeline (from CV and certificates) */
   timeline: [
     { y: "2021", t: "Joined the Rotaract movement", d: "Club Service Director, Rotaract Club of Dhaka Commerce College. Finished HSC at Dhaka Commerce College." },
     { y: "2022", t: "Stepped up to district level", d: "Cultural Committee Member, Rotaract District 3281. Started as Sales & Marketing Executive at Square Electronics." },
-    { y: "2023", t: "Club President", d: "President of Rotaract Club of Dhaka Dynamic. Attended Rotasia 2023." },
-    { y: "2024", t: "RYLA Best Camper, and a business", d: "Graduated RYLA (RI District 3281) as Best Camper. IPP & Membership Chair. Founded Electro Tech Inc." },
+    { y: "2023", t: "Club President", d: "President of Rotaract Club of Dhaka Dynamic, launching the year on 28 July 2023. Liaison Officer at Debut 2023, the 39th Rotaract District Installation. Attended Rotasia 2023." },
+    { y: "2024", t: "RYLA Best Camper, and a business", d: "Named Best Camper at RYLA 2024 (27-29 Jan, Team Marine). Joined the Dhaka Paramount club conference in June. IPP & Membership Chair. Founded Electro Tech Inc." },
     { y: "2025", t: "Supply chain credentials", d: "Certified Supply Chain Analyst (ISCEA). Scholarship winner, ISCEA Global Case Competition. Rotaract Learning Facilitator." },
     { y: "2026", t: "Graduate and global learner", d: "BBA in Marketing, BUBT. Selected for Harvard Business School's Aspire Leaders Program. IELTS 7.5, now teaching IELTS." }
   ],
@@ -58,25 +58,30 @@ window.SITE = {
     1:  ["Blanket Distribution Projects for winter relief"],
     3:  ["Dengue Awareness Project"],
     4:  ["Rotaract learning sessions for members", "IELTS teaching"],
-    17: ["Cultural Exchange Program with Nepal", "50+ community and international projects with partner clubs"]
+    11: ["Be Clean: Supporting the Environment, public clean-up drive"],
+    12: ["Be Clean waste collection and anti-pollution message"],
+    13: ["Be Clean: Supporting the Environment"],
+    17: ["Debut 2023, 39th Rotaract District Installation (Liaison Officer)", "Cultural Exchange Program with Nepal", "50+ community and international projects with partner clubs"]
   },
 
   /* Featured projects: placeholders until details arrive */
   projects: [
+    { title: "Be Clean: Supporting the Environment", cause: "Environment", sdgs: [11, 12, 13], img: "be-clean-team",
+      problem: "Litter and plastic waste piling up in shared public spaces.", action: "Rotaract Club of Dhaka Dynamic implemented the clean-up drive initiated by Rotary Club of Dhaka Dynamic, with Rotarians and Rotaractors working side by side.", result: "Bags of waste collected and a public message: go green, breathe clean. Full numbers to be added." },
     { title: "Featured project", cause: "Health", sdgs: [3], placeholder: true,
       problem: "Problem to be added.", action: "What he did, to be added.", result: "Result to be added." },
     { title: "Featured project", cause: "Poverty relief", sdgs: [1], placeholder: true,
-      problem: "Problem to be added.", action: "What he did, to be added.", result: "Result to be added." },
-    { title: "Featured project", cause: "International understanding", sdgs: [17, 16], placeholder: true,
       problem: "Problem to be added.", action: "What he did, to be added.", result: "Result to be added." }
   ],
 
   /* Volunteer work, filterable by cause */
   volunteer: [
+    { title: "Be Clean: Supporting the Environment", org: "Rotaract Club of Dhaka Dynamic", cause: "Environment", sdgs: [11, 12, 13], yrs: "", img: "be-clean-banner", did: "Clean-up drive implemented by the club, initiated by Rotary Club of Dhaka Dynamic." },
+    { title: "Debut 2023, 39th Rotaract District Installation", org: "Rotaract District 3281", cause: "Club & leadership", sdgs: [17], yrs: "14 July 2023", img: "debut-2023", did: "Liaison Officer for Rotaract Club of Dhaka Dynamic at the district installation in Narayanganj." },
     { title: "Dengue Awareness Project", org: "Rotaract Club of Dhaka Dynamic", cause: "Health", sdgs: [3], yrs: "", did: "Community awareness on dengue prevention. Details coming soon.", placeholder: true },
     { title: "Blanket Distribution Projects", org: "Rotaract Club of Dhaka Dynamic", cause: "Poverty relief", sdgs: [1], yrs: "", did: "Winter blanket drives for people in need. Details coming soon.", placeholder: true },
     { title: "Cultural Exchange Program with Nepal", org: "Rotaract Club of Dhaka Dynamic", cause: "International understanding", sdgs: [17, 16], yrs: "", did: "International exchange with Rotaractors from Nepal. Details coming soon.", placeholder: true },
-    { title: "Installation Program & Assembly (Host)", org: "Rotaract Club of Dhaka Dynamic", cause: "Club & leadership", sdgs: [17], yrs: "", did: "Hosted club installation ceremonies and assemblies.", placeholder: true },
+    { title: "Ecclesia, Club Installation & Charter Day", org: "Rotaract Club of Dhaka Dynamic", cause: "Club & leadership", sdgs: [17], yrs: "", img: "ecclesia-souvenir-launch", did: "Club installation and charter day celebration, including the souvenir launch." },
     { title: "Rotaract Learning Facilitator", org: "Rotaract Club of Dhaka Dynamic", cause: "Education", sdgs: [4], yrs: "2025 - Present", did: "Trains members on Rotaract knowledge and project leadership." },
     { title: "Interviews with international personnel", org: "Rotaract", cause: "International understanding", sdgs: [17], yrs: "", did: "Held interviews with international guests and leaders.", placeholder: true }
   ],
@@ -89,7 +94,7 @@ window.SITE = {
     { t: "Mothers & children", sdgs: [3, 5], d: "Healthy families and safer childhoods.", ico: "heart" },
     { t: "Education & literacy", sdgs: [4], d: "Learning sessions, mentoring and teaching English.", ico: "book" },
     { t: "Local economies", sdgs: [1, 8], d: "Entrepreneurship and relief work that lifts people up.", ico: "growth" },
-    { t: "Protecting the environment", sdgs: [13, 14, 15], d: "Rotary's newest area of focus, and a growing priority.", ico: "leaf" }
+    { t: "Protecting the environment", sdgs: [13, 14, 15], d: "Rotary's newest area of focus. See the Be Clean drive.", ico: "leaf" }
   ],
 
   awards: [
@@ -119,11 +124,25 @@ window.SITE = {
   ],
 
   gallery: [
-    { cat: "Projects", cap: "Project photo" }, { cat: "Events", cap: "Event photo" },
-    { cat: "Awards", cap: "Award photo" }, { cat: "Projects", cap: "Project photo" },
-    { cat: "Events", cap: "Event photo" }, { cat: "Projects", cap: "Project photo" },
-    { cat: "Awards", cap: "Award photo" }, { cat: "Events", cap: "Event photo" },
-    { cat: "Projects", cap: "Project photo" }
+    { cat: "Awards", img: "ryla-best-camper-award", w: 1440, h: 960, cap: "Receiving the RYLA Best Camper award, RYLA 2024, District 3281" },
+    { cat: "Projects", img: "be-clean-team", w: 1200, h: 1200, cap: "Be Clean environment project with Rotarians and Rotaractors" },
+    { cat: "Events", img: "ryla-team-marine", w: 2048, h: 1536, cap: "Team Marine at RYLA 2024, CCULB Resort" },
+    { cat: "Awards", img: "ryla-medals-certificate", w: 1440, h: 959, cap: "RYLA 2024 medals, trophy and graduation certificate" },
+    { cat: "Events", img: "year-launching-2023", w: 2048, h: 1024, cap: "Year Launching Meeting 2023-24 as club President, 28 July 2023" },
+    { cat: "Projects", img: "be-clean-banner", w: 900, h: 900, cap: "Be Clean: Supporting the Environment, implemented by RAC Dhaka Dynamic" },
+    { cat: "Events", img: "ecclesia-handshake", w: 720, h: 720, cap: "Ecclesia, club installation and charter day celebration" },
+    { cat: "Awards", img: "conference-awards", w: 1440, h: 1440, cap: "Club awards at the Rotaract conference" },
+    { cat: "Events", img: "debut-2023", w: 679, h: 880, cap: "Debut 2023, the 39th Rotaract District Installation, 14 July 2023" },
+    { cat: "Events", img: "ryla-2024-group", w: 2048, h: 1536, cap: "RYLA 2024 participants, District 3281" },
+    { cat: "Projects", img: "be-clean-bags", w: 1200, h: 1200, cap: "Waste collected during the Be Clean drive" },
+    { cat: "Events", img: "ecclesia-souvenir-launch", w: 1080, h: 720, cap: "Souvenir launch at Ecclesia, Rotaract Club of Dhaka Dynamic" },
+    { cat: "Events", img: "district-launching-rally", w: 1440, h: 1440, cap: "District Year Launching Rally, RI District 3281" },
+    { cat: "Awards", img: "conference-sash", w: 1440, h: 1440, cap: "At the Rotaract conference" },
+    { cat: "Events", img: "ryla-cculb", w: 1156, h: 867, cap: "At RYLA 2024, CCULB Resort & Convention Center" },
+    { cat: "Events", img: "rotary-event-leaders", w: 1536, h: 2048, cap: "With Rotary leaders at a district event" },
+    { cat: "Events", img: "rotary-event", w: 1200, h: 1600, cap: "At a Rotary District 3281 event" },
+    { cat: "Events", img: "paramount-conference-2024", w: 1080, h: 1080, cap: "Greetings for the 9th Rotaract Club Conference, Dhaka Paramount, 1 June 2024" },
+    { cat: "Events", img: "magic-of-rotary", w: 1080, h: 1080, cap: "The Magic of Rotary, RI theme 2024-25" }
   ],
 
   testimonials: [
@@ -140,11 +159,13 @@ window.SITE = {
     { t: "Interview", by: "Outlet to be added", placeholder: true }
   ],
 
-  partners: ["Rotaract Club of Dhaka Dynamic", "Rotaract District 3281", "Rotary District 3281", "Rotaract Club of Dhaka Commerce College", "Leo Club of Dhaka Greenbay", "BUBT Business Club", "ISCEA", "Partner logo"],
+  partners: ["Rotaract Club of Dhaka Dynamic", "Rotaract District 3281", "Rotary District 3281", "Rotary Club of Dhaka Dynamic", "Rotary Club of Dhaka MahaNagar", "Rotaract Club of Dhaka Paramount", "Rotaract Club of Dhaka Commerce College", "Leo Club of Dhaka Greenbay", "BUBT Business Club", "ISCEA"],
 
   speaking: {
     past: [
-      { t: "Club Installation Program", role: "Host", y: "" },
+      { t: "Ecclesia, Club Installation & Charter Day", role: "Host", y: "" },
+      { t: "Year Launching Meeting 2023-24", role: "Club President", y: "28 July 2023" },
+      { t: "Debut 2023, District Installation", role: "Liaison Officer", y: "14 July 2023" },
       { t: "Rotaract Club Assembly", role: "Host", y: "" },
       { t: "Interviews with international guests", role: "Interviewer", y: "" },
       { t: "Rotaract learning sessions", role: "Facilitator", y: "2025 - Present" }
