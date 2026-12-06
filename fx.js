@@ -1,0 +1,110 @@
+/* fx.js: visual extras (loader, hero scroll, typing, map, ripples, timeline draw, tilt, previews, confetti, wheel progress, page transitions) */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const ss = { get: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} } };
+
+  /* 14. page transitions: swipe out on arrival */
+  const veil = $("#pageVeil");
+  if (veil) { if (ss.get("pt") === "1" && !reduce) { ss.set("pt", ""); veil.classList.add("cover"); requestAnimationFrame(() => requestAnimationFrame(() => { veil.classList.remove("cover"); veil.classList.add("leave"); setTimeout(() => veil.classList.remove("leave"), 700); })); } }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a"); if (!a || reduce || !veil || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    const u = new URL(a.href, location.href); if (a.target === "_blank" || a.hasAttribute("download") || u.origin !== location.origin || (u.pathname === location.pathname && u.hash)) return;
+    if (/\.(pdf|webp|jpg|png|mp4)$/i.test(u.pathname)) return;
+    e.preventDefault(); ss.set("pt", "1"); veil.classList.add("enter"); setTimeout(() => (location.href = u.href), 420);
+  });
+  addEventListener("pageshow", (e) => { if (e.persisted && veil) veil.className = "page-veil"; });
+
+  /* 1. intro loader, once per session, home only */
+  const ld = $("#introLoader"); if (ld && ld.parentNode !== document.body) document.body.appendChild(ld);
+  if (ld) { if (reduce || ss.get("intro")) ld.remove(); else { ss.set("intro", "1"); document.documentElement.classList.add("intro-on"); const done = () => { ld.classList.add("out"); document.documentElement.classList.remove("intro-on"); setTimeout(() => ld.remove(), 700); }; setTimeout(done, 1300); } }
+
+  /* 3. typing roles */
+  const ht = $(".hero-title");
+  if (ht && !reduce) {
+    const roles = ["Marketer", "Entrepreneur", "Speaker", "Youth leader", "Public Image Chair"];
+    ht.innerHTML = 'Rotaractor · <span class="typed"></span><span class="caret" aria-hidden="true"></span>'; ht.setAttribute("aria-label", "Rotaractor, Marketer, Entrepreneur");
+    const tEl = ht.querySelector(".typed"); let ri = 0, ci = 0, del = false;
+    const tick = () => { const w = roles[ri]; ci += del ? -1 : 1; tEl.textContent = w.slice(0, ci); let d = del ? 45 : 85;
+      if (!del && ci === w.length) { del = true; d = 1700; } else if (del && ci === 0) { del = false; ri = (ri + 1) % roles.length; d = 300; } setTimeout(tick, d); };
+    setTimeout(tick, 1400);
+  }
+
+  /* 2. hero card swings away on scroll, nav name glows past hero */
+  const hero = $(".hero"), card = $("#heroCard"), nav = $(".nav");
+  if (hero && card && !reduce) {
+    let ticking = false;
+    const upd = () => { ticking = false; const h = hero.offsetHeight || 1, p = Math.min(Math.max(scrollY / h, 0), 1);
+      card.style.transform = p ? `translate3d(${p * 40}px,${-p * 60}px,0) rotate(${p * 14}deg) scale(${1 - p * .15})` : ""; card.style.opacity = 1 - p * .9;
+      nav && nav.classList.toggle("past-hero", p > .55); };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+  }
+
+  /* 4. impact map */
+  const map = $("#impactMap");
+  if (map) {
+    const P = (lon, lat) => [(lon - 76) * 34, (30 - lat) * 34];
+    const home = { n: "Dhaka", lon: 90.41, lat: 23.81, d: "Home club: Rotaract Club of Dhaka Dynamic. 50+ projects" };
+    const pts = [
+      { n: "Sylhet", lon: 91.87, lat: 24.9, d: "Club tour, Jan 2025: tea gardens & Rotary pioneers" },
+      { n: "Cox's Bazar", lon: 91.98, lat: 21.43, d: "Rotasia Bangladesh 2023, as Co-ordinator" },
+      { n: "Kathmandu", lon: 85.32, lat: 27.71, d: "Partner club: Rotaract Club of Kopundol, Nepal" },
+      { n: "Kolkata", lon: 88.36, lat: 22.57, d: "Partner club: Rotaract Club of Geetanjali Kolkata" },
+      { n: "Colombo", lon: 79.86, lat: 6.93, d: "Letterhead exchange with Sri Lankan Rotaractors" }];
+    const [hx, hy] = P(home.lon, home.lat);
+    let dots = ""; for (let x = 0; x <= 680; x += 17) for (let y = 0; y <= 800; y += 17) dots += `<circle cx="${x}" cy="${y}" r="1.4"/>`;
+    const arcs = pts.map((p, i) => { const [x, y] = P(p.lon, p.lat), mx = (hx + x) / 2, my = (hy + y) / 2 - Math.hypot(x - hx, y - hy) * .35;
+      return `<path class="arc" style="--i:${i}" d="M${hx},${hy} Q${mx},${my} ${x},${y}" pathLength="1"/>`; }).join("");
+    const pin = (p, i, hm) => { const [x, y] = P(p.lon, p.lat); const left = x > 470; return `<g class="pin${hm ? " home" : ""}" style="--i:${i}" tabindex="0" transform="translate(${x},${y})"><circle class="pulse" r="10"/><circle class="core" r="${hm ? 8 : 6}"/><text x="${left ? -14 : 14}" y="5" text-anchor="${left ? "end" : "start"}">${p.n}</text><title>${p.n}: ${p.d}</title></g>`; };
+    map.innerHTML = `<svg viewBox="0 0 680 800" role="img" aria-label="Map of places Shuvro's Rotaract work reached"><g class="dots">${dots}</g>${arcs}${pts.map((p, i) => pin(p, i)).join("")}${pin(home, 0, true)}</svg>`;
+    const list = $("#impactList"); if (list) list.innerHTML = [home, ...pts].map((p, i) => `<li style="--i:${i}"><b>${p.n}</b><span>${p.d}</span></li>`).join("");
+    new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { map.closest("section").classList.add("map-in"); o.disconnect(); } }), { threshold: .25 }).observe(map);
+  }
+
+  /* 5. ripple when counters finish */
+  $$(".stat [data-count]").forEach((el) => { const mo = new MutationObserver(() => { if (el.textContent.replace(/,/g, "") === el.dataset.count) { mo.disconnect(); const s = el.closest(".stat"); s.classList.add("ripple"); } }); mo.observe(el, { childList: true, characterData: true, subtree: true }); });
+
+  /* 6. timeline line draws with scroll */
+  const tl = $(".timeline");
+  if (tl) { tl.classList.add("tl-draw"); let tk = false; const up = () => { tk = false; const r = tl.getBoundingClientRect(), vh = innerHeight; const p = Math.min(Math.max((vh * .65 - r.top) / r.height, 0), 1); tl.style.setProperty("--tlp", p.toFixed(3));
+      $$(".tl-item", tl).forEach((it) => { const ir = it.getBoundingClientRect(); it.classList.toggle("lit", ir.top < vh * .65); }); };
+    addEventListener("scroll", () => { if (!tk) { tk = true; requestAnimationFrame(up); } }, { passive: true }); up(); }
+
+  /* 8. 3D tilt cards (mouse) */
+  if (fine && !reduce) {
+    const sel = ".grid .card, .award, .event-card, .card.quote";
+    document.addEventListener("pointermove", (e) => { const c = e.target.closest(sel); if (!c) return; const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.classList.add("tilting"); c.style.transform = `perspective(900px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg) translateY(-4px)`; c.style.setProperty("--gx", (x + .5) * 100 + "%"); c.style.setProperty("--gy", (y + .5) * 100 + "%"); });
+    document.addEventListener("pointerout", (e) => { const c = e.target.closest(sel); if (c && !c.contains(e.relatedTarget)) { c.style.transform = ""; c.classList.remove("tilting"); } });
+  }
+
+  /* 9. cursor photo preview on event cards (desktop) */
+  if (fine) {
+    const map2 = { "ryla-2024": "ryla-2024-group", "rotasia-2023": "rotasia-stage-group", delight: "delight-best-promising", "debut-2023": "debut-2023", dikkha: "dikkha-team", ecclesia: "ecclesia-handshake", "spark-2025": "spark-2025-awards" };
+    const fp = document.createElement("div"); fp.className = "cursor-prev"; fp.innerHTML = "<img alt=''>"; document.body.appendChild(fp); const im = fp.firstChild;
+    let tx = 0, ty = 0, cx = 0, cy = 0, on = false, raf = 0;
+    const loop = () => { cx += (tx - cx) * .18; cy += (ty - cy) * .18; fp.style.transform = `translate3d(${cx + 22}px,${cy - 90}px,0) rotate(${(tx - cx) * .04}deg)`; raf = on || Math.abs(tx - cx) > .5 ? requestAnimationFrame(loop) : 0; };
+    $$(".event-card").forEach((c) => { const lg = (c.querySelector(".event-logo img") || {}).src || ""; const k = (lg.match(/logos\/([^.]+)\.webp/) || [])[1]; const g = map2[k]; if (!g) return;
+      c.addEventListener("pointerenter", (e) => { im.src = `/img/gallery/${g}-600.webp`; on = true; fp.classList.add("on"); cx = tx = e.clientX; cy = ty = e.clientY; if (!raf) raf = requestAnimationFrame(loop); });
+      c.addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; });
+      c.addEventListener("pointerleave", () => { on = false; fp.classList.remove("on"); }); });
+  }
+
+  /* 12. confetti when awards appear */
+  const aw = $("[data-render=awards]");
+  if (aw && !reduce) new IntersectionObserver((es, o) => es.forEach((e) => { if (!e.isIntersecting) return; o.disconnect();
+    const cv = document.createElement("canvas"); cv.className = "confetti"; document.body.appendChild(cv); const dpr = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; const ctx = cv.getContext("2d"); ctx.scale(dpr, dpr);
+    const cols = ["#F7A81B", "#FFD27A", "#D91B5C", "#FF0A78", "#4DA3FF", "#ffffff"], N = innerWidth < 600 ? 70 : 130;
+    const ps = Array.from({ length: N }, () => ({ x: innerWidth * (.2 + Math.random() * .6), y: innerHeight * .55, vx: (Math.random() - .5) * 12, vy: -8 - Math.random() * 9, s: 5 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[(Math.random() * cols.length) | 0] }));
+    const t0 = performance.now(); const fr = (t) => { const el = t - t0; ctx.clearRect(0, 0, innerWidth, innerHeight); ps.forEach((p) => { p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.globalAlpha = Math.max(0, 1 - el / 2600); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore(); }); if (el < 2600) requestAnimationFrame(fr); else cv.remove(); }; requestAnimationFrame(fr);
+  }), { threshold: .35 }).observe(aw);
+
+  /* 13. Rotary wheel scroll progress */
+  const wb = document.createElement("a"); wb.href = "#main"; wb.className = "wheel-prog"; wb.setAttribute("aria-label", "Back to top");
+  wb.innerHTML = `<svg viewBox="0 0 48 48" aria-hidden="true"><circle class="trk" cx="24" cy="24" r="21"/><circle class="bar" cx="24" cy="24" r="21" pathLength="100"/><g class="wh"><circle cx="24" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="3" fill="currentColor"/>${Array.from({ length: 6 }, (_, i) => `<rect x="22.6" y="11" width="2.8" height="5" rx="1" fill="currentColor" transform="rotate(${i * 60} 24 24)"/>`).join("")}${Array.from({ length: 6 }, (_, i) => `<line x1="24" y1="24" x2="24" y2="15.5" stroke="currentColor" stroke-width="1.6" transform="rotate(${i * 60 + 30} 24 24)"/>`).join("")}</g></svg>`;
+  document.body.appendChild(wb);
+  wb.addEventListener("click", (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
+  let wt = false; const wu = () => { wt = false; const m = document.documentElement.scrollHeight - innerHeight, p = m > 0 ? scrollY / m : 0; wb.style.setProperty("--p", (p * 100).toFixed(1)); wb.style.setProperty("--rot", (scrollY * .25).toFixed(1) + "deg"); wb.classList.toggle("show", scrollY > 300); };
+  addEventListener("scroll", () => { if (!wt) { wt = true; requestAnimationFrame(wu); } }, { passive: true }); wu();
+})();

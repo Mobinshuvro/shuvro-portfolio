@@ -53,7 +53,7 @@ def head(title, desc, path, ld=None, og="/img/og.jpg", ogtype="website"):
 <script>try{{if(localStorage.getItem('theme')==='light'){{delete document.documentElement.dataset.theme;document.querySelector('meta[name=theme-color]')&&(document.querySelector('meta[name=theme-color]').content='#D91B5C')}}}}catch(e){{}}</script>
 {ld_html}
 </head>
-<body>
+<body><div class="page-veil" id="pageVeil" aria-hidden="true"><span class="pv-mark">M<i>b</i></span></div>
 <a class="skip" href="#main">Skip to content</a>
 <div id="site-nav"></div>
 <main id="main">
@@ -64,6 +64,7 @@ def foot():
 <div id="site-footer"></div>
 <script src="/data.js?v={VER}" defer></script>
 <script src="/main.js?v={VER}" defer></script>
+<script src="/fx.js?v={VER}" defer></script>
 </body>
 </html>
 """
@@ -121,6 +122,7 @@ def w(path, html):
 home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
             "Abu Tauhid Md. Mobin Shuvro: Rotaract leader from Dhaka, past club President, RYLA Best Camper, marketer and founder of Electro Tech Inc.",
             "/", [PERSON, WEBSITE, CLUB]) + f"""
+<div class="intro-loader" id="introLoader" aria-hidden="true"><div class="il-in"><img class="il-wheel" src="/img/sdg/sdg-wheel.webp" alt="" width="120" height="120"><svg class="il-mb" viewBox="0 0 120 70"><text x="8" y="56">M</text><text class="b" x="66" y="56">b</text></svg><div class="il-bar"><i></i></div></div></div>
 <section class="hero"><div class="hero-bg"></div><div class="wrap hero-grid">
 <div class="reveal">
 <span class="hero-badge"><img class="dot" src="/img/sdg/sdg-wheel.webp" alt="" width="22" height="22">Rotaract District 3281 · Dhaka, Bangladesh</span>
@@ -147,6 +149,9 @@ home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
 </div></section>
 
 <section class="section" style="padding-bottom:0"><div class="wrap" data-render="club"></div></section>
+<section class="section impact-map-sec" id="impact-map"><div class="wrap map-grid">
+<div><span class="eyebrow">Impact map</span><h2 class="h-sec">Where the work <span class="it">reached</span></h2><p class="lead" style="max-width:440px">From my home club in Dhaka to tours, conferences and partner clubs across South Asia.</p><ul class="impact-list" id="impactList"></ul></div>
+<div class="impact-map" id="impactMap"></div></div></section>
 
 <section class="section" id="sdg"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">SDG impact</span><h2 class="h-sec">Where my work meets <span class="it">the Global Goals</span></h2></div>
