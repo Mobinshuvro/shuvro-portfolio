@@ -257,7 +257,7 @@ window.SITE = {
     { n: "Rotary International", logo: "rotary" },
     { n: "Rotaract", logo: "rotaract" },
     { n: "Rotaract Club of Dhaka Dynamic", logo: "rac-dhaka-dynamic" },
-    { n: "Rotary Club of Dhaka Dynamic" },
+    { n: "Rotary Club of Dhaka Dynamic", logo: "rotary-dhaka-dynamic" },
     { n: "Rotaract District 3281" },
     { n: "Rotary Club of Dhaka MahaNagar" },
     { n: "Rotaract Club of Dhaka Commerce College", logo: "rac-dhaka-commerce-college" },

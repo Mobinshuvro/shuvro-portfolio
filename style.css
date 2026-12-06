@@ -677,3 +677,14 @@ img.sdg-badge:hover{transform:translateY(-3px) scale(1.12)}
 .portrait-frame::after{padding:4px}
 [data-theme="dark"] .portrait::before{opacity:.75}
 .portrait::before{background:conic-gradient(from 200deg,#FF0A78,#8B10D6,#4A0A6B,#B3194E,#F7A81B55,#FF0A78);inset:-8% -10% -6% -10%;border-radius:46% 54% 50% 50%/55% 50% 50% 45%;filter:blur(38px);opacity:.75}
+
+/* ---- brand banner ---- */
+.brand-band{margin:clamp(40px,6vw,80px) 0 0;position:relative;overflow:hidden;line-height:0}
+.brand-band::before,.brand-band::after{content:"";position:absolute;left:0;right:0;height:4px;background:var(--sdg);z-index:2}
+.brand-band::before{top:0}.brand-band::after{bottom:0}
+.brand-band img{width:100%;height:clamp(90px,14vw,190px);object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s}
+.brand-band a{display:block;position:relative}
+.brand-band a::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);background-size:250% 100%;animation:sheen 6s ease-in-out infinite}
+@keyframes sheen{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+.brand-band:hover img{transform:scale(1.04);filter:saturate(1.2)}
+@media (max-width:620px){.brand-band img{object-fit:contain;height:auto;background:#2A0538}}

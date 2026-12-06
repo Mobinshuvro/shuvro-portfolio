@@ -119,7 +119,8 @@ home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
 <div class="float-card two"><b>P</b>Club President,<br>RAC Dhaka Dynamic</div></div>
 </div></section>
 
-<section class="section" style="padding-top:0"><div class="wrap"><div class="stats reveal" data-render="stats"></div></div></section>
+<section class="section" style="padding-top:0;padding-bottom:0"><div class="wrap"><div class="stats reveal" data-render="stats"></div></div></section>
+<section class="brand-band" aria-label="Rotary, Create Hope in the World, Rotaract Club of Dhaka Dynamic"><a href="https://www.facebook.com/racdkdm" target="_blank" rel="noopener"><img src="/img/club-banner-1200.webp" srcset="/img/club-banner-1200.webp 1200w, /img/club-banner-2400.webp 2400w" sizes="100vw" alt="Rotary · Create Hope in the World · Rotaract RID 3281 Club of Dhaka Dynamic" width="1200" height="191" loading="lazy"></a></section>
 
 <section class="section alt" id="journey"><div class="wrap journey">
 <div class="reveal"><span class="eyebrow">My Rotaract journey</span>
@@ -196,7 +197,8 @@ w("rotaract.html", head("Rotaract Journey & Leadership | Mobin Shuvro",
     "From charter member in 2021 to club President and Public Image Chair: Mobin Shuvro's Rotaract timeline and leadership roles.", "/rotaract")
   + page_head("Rotaract", 'Five years of <span class="it">service</span>', "Every role, milestone and lesson from the Rotaract movement, year by year.")
   + """<section class="section" style="padding-top:20px"><div class="wrap"><div class="stats reveal" data-render="stats"></div></div></section>
-<section class="section" id="club" style="padding-top:0"><div class="wrap" data-render="club" data-full></div></section>
+<section class="brand-band" aria-label="Rotary, Create Hope in the World, Rotaract Club of Dhaka Dynamic"><a href="https://www.facebook.com/racdkdm" target="_blank" rel="noopener"><img src="/img/club-banner-1200.webp" srcset="/img/club-banner-1200.webp 1200w, /img/club-banner-2400.webp 2400w" sizes="100vw" alt="Rotary · Create Hope in the World · Rotaract RID 3281 Club of Dhaka Dynamic" width="1200" height="191" loading="lazy"></a></section>
+<section class="section" id="club"><div class="wrap" data-render="club" data-full></div></section>
 <section class="section alt"><div class="wrap"><div class="center"><span class="eyebrow">Timeline</span><h2 class="h-sec">Year by <span class="it">year</span></h2></div>
 <div class="timeline" data-render="timeline"></div></div></section>
 <section class="section"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Leadership roles</span><h2 class="h-sec">Club, district &amp; <span class="it">committee</span></h2></div></div>
