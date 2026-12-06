@@ -50,7 +50,7 @@ def head(title, desc, path, ld=None, og="/img/og.jpg", ogtype="website"):
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="/style.css?v={VER}">
 {'<link rel="modulepreload" href="/vendor/lanyard.min.js"><link rel="preload" as="image" href="/img/lanyard/card-front.webp">' if path == "/" else ""}
-<script>try{{if(localStorage.getItem('theme')==='light'){delete document.documentElement.dataset.theme;document.querySelector('meta[name=theme-color]')&&(document.querySelector('meta[name=theme-color]').content='#D91B5C')}}}catch(e){{}}</script>
+<script>try{{if(localStorage.getItem('theme')==='light'){{delete document.documentElement.dataset.theme;document.querySelector('meta[name=theme-color]')&&(document.querySelector('meta[name=theme-color]').content='#D91B5C')}}}}catch(e){{}}</script>
 {ld_html}
 </head>
 <body>
