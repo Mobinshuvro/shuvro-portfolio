@@ -37,6 +37,9 @@ window.SITE = {
     wins: ["100% Registration Award, Spark 2025 Annual Rotaract Conference", "100% Registration Award, 37th Installation of Rotaract Club of Dhaka Udayan (22 Aug 2025)"]
   },
 
+  /* Photos for the Rotaract page */
+  rotaPhotos: ["rotasia-stage-group", "rotasia-coordinator-memento", "ryla-team-marine", "mr-conference-award", "rotasia-nepal-kopundol", "public-image-chair-2026", "dikkha-stage", "charter-day-5-cake", "meet-ri-president-2022", "spark-2025-awards", "be-clean-team", "sylhet-tour-river", "rcdd-6th-installation-stage"],
+
   /* Impact counters (PLACEHOLDER numbers, update later) */
   stats: [
     { n: 5,     suffix: "+", label: "Years in Rotaract" },
@@ -70,12 +73,12 @@ window.SITE = {
 
   /* Timeline (from CV and certificates) */
   timeline: [
-    { y: "2021", t: "Joined the Rotaract movement", d: "Became a charter member of Rotaract Club of Dhaka Dynamic, chartered in August 2021. Club Service Director, Rotaract Club of Dhaka Commerce College, which won Best Club at the District 3281 Legacy Award Program. Finished HSC at Dhaka Commerce College." },
-    { y: "2022", t: "Stepped up to district level", d: "Cultural Committee Member, Rotaract District 3281. Celebrated the 1st Charter Day of Rotaract Club of Dhaka Dynamic and attended 'IMPACT', the district installation, and Meet the RI President Jennifer E. Jones at Sheraton Dhaka. Started as Sales & Marketing Executive at Square Electronics." },
-    { y: "2023", t: "Mr. Conference, then Club President", d: "Named Best Promising Rotaractor 2022-23 and Mr. Conference 2023 at Delight, the 39th Rotaract District Conference. Co-ordinator of Rotasia Bangladesh 2023, exchanging letterheads with clubs from Nepal, Sri Lanka and India. Attended Dikkha 2.0, the 40th District Training Assembly. President of Rotaract Club of Dhaka Dynamic, launching the year on 28 July 2023. Liaison Officer at Debut 2023, the 39th Rotaract District Installation." },
-    { y: "2024", t: "RYLA Best Camper, and a business", d: "Joined the 6th Installation of Rotary Club of Dhaka Dynamic (18 Oct), ran a World Diabetes Day screening camp (14 Nov) and a Victory Day art competition with RAC Dhaka Udayan (16 Dec). Named Best Camper at RYLA 2024 (27-29 Jan, Team Marine). Joined the Dhaka Paramount club conference in June. IPP & Membership Chair. Founded Electro Tech Inc." },
-    { y: "2025", t: "Supply chain credentials", d: "Joined the club's 4-day Tour to Sylhet (8-11 Jan) and the Ekusher Hashi project for 32 children on 21 February. Performed a dance as IPP at Spark 2025, the Annual Rotaract Conference, where the club won the 100% Registration Award. Rotaract Learning & Reference. Certified Supply Chain Analyst (ISCEA). Scholarship winner, ISCEA Global Case Competition." },
-    { y: "2026", t: "Graduate, global learner, Public Image Chair", d: "Public Image Chair on the 2026-27 board. Joined the four-club World Polio Day Rally and a communication workshop, and celebrated the club's 5th Charter Day. BBA in Marketing, BUBT. Selected for Harvard Business School's Aspire Leaders Program. IELTS 7.5, now teaching IELTS." }
+    { y: "2021", img: "legacy-award-group", t: "Joined the Rotaract movement", d: "Became a charter member of Rotaract Club of Dhaka Dynamic, chartered in August 2021. Club Service Director, Rotaract Club of Dhaka Commerce College, which won Best Club at the District 3281 Legacy Award Program. Finished HSC at Dhaka Commerce College." },
+    { y: "2022", img: "impact-installation-stage", t: "Stepped up to district level", d: "Cultural Committee Member, Rotaract District 3281. Celebrated the 1st Charter Day of Rotaract Club of Dhaka Dynamic and attended 'IMPACT', the district installation, and Meet the RI President Jennifer E. Jones at Sheraton Dhaka. Started as Sales & Marketing Executive at Square Electronics." },
+    { y: "2023", img: "delight-best-promising", t: "Mr. Conference, then Club President", d: "Named Best Promising Rotaractor 2022-23 and Mr. Conference 2023 at Delight, the 39th Rotaract District Conference. Co-ordinator of Rotasia Bangladesh 2023, exchanging letterheads with clubs from Nepal, Sri Lanka and India. Attended Dikkha 2.0, the 40th District Training Assembly. President of Rotaract Club of Dhaka Dynamic, launching the year on 28 July 2023. Liaison Officer at Debut 2023, the 39th Rotaract District Installation." },
+    { y: "2024", img: "ryla-best-camper-award", t: "RYLA Best Camper, and a business", d: "Joined the 6th Installation of Rotary Club of Dhaka Dynamic (18 Oct), ran a World Diabetes Day screening camp (14 Nov) and a Victory Day art competition with RAC Dhaka Udayan (16 Dec). Named Best Camper at RYLA 2024 (27-29 Jan, Team Marine). Joined the Dhaka Paramount club conference in June. IPP & Membership Chair. Founded Electro Tech Inc." },
+    { y: "2025", img: "ekusher-hashi-team", t: "Supply chain credentials", d: "Joined the club's 4-day Tour to Sylhet (8-11 Jan) and the Ekusher Hashi project for 32 children on 21 February. Performed a dance as IPP at Spark 2025, the Annual Rotaract Conference, where the club won the 100% Registration Award. Rotaract Learning & Reference. Certified Supply Chain Analyst (ISCEA). Scholarship winner, ISCEA Global Case Competition." },
+    { y: "2026", img: "polio-rally-2026", t: "Graduate, global learner, Public Image Chair", d: "Public Image Chair on the 2026-27 board. Joined the four-club World Polio Day Rally and a communication workshop, and celebrated the club's 5th Charter Day. BBA in Marketing, BUBT. Selected for Harvard Business School's Aspire Leaders Program. IELTS 7.5, now teaching IELTS." }
   ],
 
   /* SDGs he has worked on (CONFIRM). Keys are goal numbers. */

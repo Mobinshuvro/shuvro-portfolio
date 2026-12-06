@@ -218,6 +218,8 @@ w("rotaract.html", head("Rotaract Journey & Leadership Roles | Mobin Shuvro",
   + """<section class="section" style="padding-top:20px"><div class="wrap"><div class="stats reveal" data-render="stats"></div></div></section>
 <section class="brand-band" aria-label="Rotary, Create Hope in the World, Rotaract Club of Dhaka Dynamic"><a href="https://www.facebook.com/racdkdm" target="_blank" rel="noopener"><span class="bb-bg"></span><img src="/img/club-banner-logos.webp" alt="Rotary · Create Hope in the World · Rotaract RID 3281 · Club of Dhaka Dynamic" width="2353" height="215" loading="lazy"></a></section>
 <section class="section" id="club"><div class="wrap" data-render="club" data-full></div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Rotaract in pictures</span><h2 class="h-sec">Moments that <span class="it">shaped me</span></h2></div><a class="btn btn-ghost" href="/gallery">Full gallery <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="rota-photos" data-render="rotaPhotos"></div></div></section>
 <section class="section alt"><div class="wrap"><div class="center"><span class="eyebrow">Timeline</span><h2 class="h-sec">Year by <span class="it">year</span></h2></div>
 <div class="timeline" data-render="timeline"></div></div></section>
 <section class="section"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Leadership roles</span><h2 class="h-sec">Club, district &amp; <span class="it">committee</span></h2></div></div>
