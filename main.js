@@ -64,10 +64,11 @@
         <div><span class="proud"><span class="wheel">${I.wheel}</span> Proud Rotaractor · District 3281</span></div></div>
       <div class="foot-col"><h4>Explore</h4><ul class="foot-links">${links.map(([h, t]) => `<li><a href="${h}"><span>${t}</span></a></li>`).join("")}</ul></div>
       <div class="foot-col"><h4>Connect</h4><div class="socials">${socialLinks()}</div>
-        <h4 style="margin-top:28px">Resume</h4><a class="foot-cv" href="/resume.pdf" download>${I.download}<span>Download CV</span></a>
-        <h4 style="margin-top:28px">Home club</h4><a class="foot-club" href="${S.club.facebook}" target="_blank" rel="noopener"><img src="/img/logos/rac-dhaka-dynamic.webp" alt="Rotaract Club of Dhaka Dynamic logo" width="40" height="40" loading="lazy"><span>Rotaract Club of<br>Dhaka Dynamic</span></a></div>
+        <div class="foot-pair"><div><h4 style="margin-top:28px">Resume</h4><a class="foot-cv" href="/resume.pdf" download>${I.download}<span>Download CV</span></a></div>
+        <div><h4 style="margin-top:28px">Home club</h4><a class="foot-club" href="${S.club.facebook}" target="_blank" rel="noopener"><img src="/img/logos/rac-dhaka-dynamic.webp" alt="Rotaract Club of Dhaka Dynamic logo" width="40" height="40" loading="lazy"><span>Rotaract Club of<br>Dhaka Dynamic</span></a></div></div></div>
     </div>
     <div class="foot-bottom"><span>&copy; ${new Date().getFullYear()} ${S.name}</span><span class="foot-motto">Service Above Self</span><a href="#main" class="to-top" aria-label="Back to top">Back to top <b>&uarr;</b></a></div>
+    <div class="foot-credit">Made by <a href="https://fardinraafi.com" target="_blank" rel="noopener">fardinraafi</a></div>
   </div></footer>`;
 
   /* nav: sliding hover pill + shrink on scroll */
@@ -358,12 +359,12 @@
         const opts = () => dark()
           ? { dark: 1, baseColor: [0.14, 0.2, 0.45], markerColor: [0.97, 0.72, 0.2], glowColor: [0.18, 0.26, 0.55], mapBrightness: 6, diffuse: 1.2 }
           : { dark: 1, baseColor: [0.42, 0.12, 0.48], markerColor: [1, 0.82, 0.48], glowColor: [0.45, 0.08, 0.32], mapBrightness: 6, diffuse: 1.2 };
-        let phi = 4.0 + (120 * Math.PI) / 180, visible = true;
+        let phi = 4.0 + (120 * Math.PI) / 180, visible = true; const mob = matchMedia('(max-width:860px)').matches;
         const g = createGlobe(fg, { devicePixelRatio: 2, width: 800, height: 800, phi, theta: 0.22, mapSamples: 14000, ...opts(),
           markers: [{ location: [23.8103, 90.4125], size: 0.06 }] });
         new MutationObserver(() => g.update(opts())).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
         new IntersectionObserver((es) => (visible = es[0].isIntersecting)).observe(fg);
-        const tick = () => { if (visible && !document.hidden) { if (!reduce) phi -= 0.0028; g.update({ phi }); } requestAnimationFrame(tick); };
+        const tick = () => { if (visible && !document.hidden) { if (!reduce) phi += mob ? 0.0011 : -0.0028; g.update({ phi }); } requestAnimationFrame(tick); };
         tick(); fg.classList.add("on");
       } catch (e) { fg.closest(".foot-globe").remove(); }
     };

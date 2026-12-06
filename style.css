@@ -1013,3 +1013,28 @@ img.sdg-badge:hover{transform:translateY(-3px) scale(1.12)}
 .event-card .event-logo img{max-height:100%!important;max-width:100%!important;width:100%;height:100%;object-fit:contain}
 @media (max-width:620px){.event-card .event-logo{padding:8px!important}}
 .quote .av-img{object-fit:cover;border-radius:50%;padding:0;background:#fff}
+/* footer credit */
+.foot-credit{position:relative;z-index:1;text-align:center;margin-top:18px;font-size:12px;letter-spacing:.06em;color:rgba(255,255,255,.5)}
+.foot-credit a{color:#FFD27A!important;font-weight:600;border-bottom:1px solid transparent;transition:border-color .25s}
+.foot-credit a:hover{border-color:#FFD27A}
+/* phone footer */
+@media (max-width:860px){
+  .foot-globe{width:min(150vw,760px)!important;height:min(150vw,760px)!important;right:-45vw!important;bottom:-38vw!important;opacity:.5!important}
+  .foot-col .socials{justify-content:center;display:flex;flex-wrap:wrap}
+  .foot-col h4{text-align:left}
+  .foot-col:has(.socials)>h4:first-child{text-align:center}
+  .foot-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .foot-pair .foot-cv,.foot-pair .foot-club{font-size:14px;gap:10px}
+  .foot-pair .foot-club img{width:40px;height:40px}
+  .foot-pair .foot-cv svg{width:18px;height:18px}
+  .foot-links{grid-template-columns:1fr 1fr!important;gap:10px!important}
+  .foot-links a{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.05);font-size:16px!important;position:relative;overflow:hidden;transition:transform .3s,background .3s,border-color .3s;opacity:0;transform:translateY(12px);animation:fl-in .5s forwards}
+  .foot-links a::after{content:"→";opacity:.5;transition:transform .3s,opacity .3s}
+  .foot-links a::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}
+  .foot-links a:active,.foot-links a:hover{background:rgba(255,255,255,.12);border-color:#FFD27A;color:#fff!important;transform:scale(.97)}
+  .foot-links a:active::before,.foot-links a:hover::before{transform:translateX(120%)}
+  .foot-links a:active::after,.foot-links a:hover::after{transform:translateX(4px);opacity:1;color:#FFD27A}
+  .foot-links li:nth-child(1) a{animation-delay:.03s}.foot-links li:nth-child(2) a{animation-delay:.08s}.foot-links li:nth-child(3) a{animation-delay:.13s}.foot-links li:nth-child(4) a{animation-delay:.18s}.foot-links li:nth-child(5) a{animation-delay:.23s}.foot-links li:nth-child(6) a{animation-delay:.28s}.foot-links li:nth-child(7) a{animation-delay:.33s}.foot-links li:nth-child(8) a{animation-delay:.38s}.foot-links li:nth-child(9) a{animation-delay:.43s}
+}
+@keyframes fl-in{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.foot-links a{animation:none!important;opacity:1!important;transform:none!important}}
