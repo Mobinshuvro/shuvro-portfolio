@@ -91,7 +91,7 @@
     const next = root.dataset.theme === "dark" ? "" : "dark";
     if (next) root.dataset.theme = next; else delete root.dataset.theme;
     const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = next ? "#060A18" : "#D91B5C";
-    try { localStorage.setItem("theme", next); } catch (e) {}
+    try { localStorage.setItem("theme", next || "light"); } catch (e) {}
   });
 
   /* ---------- cursor glow ---------- */

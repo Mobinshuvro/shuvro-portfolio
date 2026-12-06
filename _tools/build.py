@@ -18,7 +18,7 @@ def head(title, desc, path, ld=None, og="/img/og.jpg", ogtype="website"):
     ld_html = "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in (ld or []))
     robots = '<meta name="robots" content="noindex">' if NOINDEX else ""
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,7 +26,7 @@ def head(title, desc, path, ld=None, og="/img/og.jpg", ogtype="website"):
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 {robots}
-<meta name="theme-color" content="#D91B5C">
+<meta name="theme-color" content="#060A18">
 <meta name="author" content="Abu Tauhid Md. Mobin Shuvro">
 <meta name="keywords" content="Mobin Shuvro, Abu Tauhid Md. Mobin Shuvro, Rotaract, Rotaract Club of Dhaka Dynamic, District 3281, Rotaractor Dhaka, RYLA, Rotasia, SDG, volunteer Bangladesh, marketing">
 <meta property="og:site_name" content="Mobin Shuvro">
@@ -50,7 +50,7 @@ def head(title, desc, path, ld=None, og="/img/og.jpg", ogtype="website"):
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="/style.css?v={VER}">
 {'<link rel="modulepreload" href="/vendor/lanyard.min.js"><link rel="preload" as="image" href="/img/lanyard/card-front.webp">' if path == "/" else ""}
-<script>try{{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
+<script>try{{if(localStorage.getItem('theme')==='light'){delete document.documentElement.dataset.theme;document.querySelector('meta[name=theme-color]')&&(document.querySelector('meta[name=theme-color]').content='#D91B5C')}}}catch(e){{}}</script>
 {ld_html}
 </head>
 <body>
