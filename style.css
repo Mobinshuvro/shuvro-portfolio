@@ -905,8 +905,19 @@ img.sdg-badge:hover{transform:translateY(-3px) scale(1.12)}
 .portrait.lanyard-on .portrait-frame{opacity:0;transform:scale(.96);transition:opacity .6s,transform .6s;pointer-events:none}
 .portrait.lanyard-on .float-card{display:none}
 .portrait.lanyard-on{transform:none!important}
-.portrait.lanyard-on::after{content:"Drag to swing · tap to flip";position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);z-index:5;pointer-events:none}
+.portrait.lanyard-on::after{content:var(--lan-hint,"Drag to swing · tap to flip");position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);z-index:5;pointer-events:none}
 @media (max-width:860px){.lanyard-stage{top:-70px;left:-14%;right:-14%}.portrait.lanyard-on{margin-bottom:30px}}
 .lanyard-stage{left:-28%;right:-22%}
 @media (max-width:860px){.lanyard-stage{left:calc(50% - 50vw);right:calc(50% - 50vw);top:-80px;bottom:-6%}}
 .lanyard-stage{left:-25%;right:-25%}
+@media (pointer:coarse){.portrait.lanyard-on{--lan-hint:"Drag, tap or shake your phone"}}
+
+/* lanyard background watermark */
+.lanyard-wm{position:absolute;left:50%;top:50%;z-index:3;pointer-events:none;opacity:0;display:flex;flex-direction:column;align-items:center;line-height:.85;transform:translate(-50%,-46%) rotate(-12deg) scale(var(--wm-s,1));white-space:nowrap;
+  background:linear-gradient(100deg,#D91B5C,#8B10D6 50%,#F7A81B);-webkit-background-clip:text;background-clip:text;color:transparent;filter:saturate(1.1)}
+.lanyard-wm .wm-a{font-family:var(--f-display);font-style:italic;font-weight:400;font-size:clamp(90px,11vw,170px);letter-spacing:-.02em}
+.lanyard-wm .wm-b{font-family:var(--f-body);font-weight:800;font-size:clamp(38px,4.4vw,66px);letter-spacing:.14em;text-transform:uppercase;margin-top:.1em}
+.lanyard-wm{mix-blend-mode:multiply}
+[data-theme="dark"] .lanyard-wm{mix-blend-mode:screen;background:linear-gradient(100deg,#F7B733,#4DA3FF 55%,#FF0A78);-webkit-background-clip:text;background-clip:text}
+@media (max-width:860px){.lanyard-wm .wm-a{font-size:96px}.lanyard-wm .wm-b{font-size:38px}}
+.portrait:not(.lanyard-on) .lanyard-wm{display:none}

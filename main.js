@@ -363,6 +363,9 @@
   const portrait = $(".hero .portrait");
   const canGL = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } })();
   if (portrait && S.heroMode === "lanyard" && canGL) {
+    const wm = document.createElement("div"); wm.className = "lanyard-wm"; wm.setAttribute("aria-hidden", "true");
+    wm.innerHTML = '<span class="wm-a">Dynamic</span><span class="wm-b">NFC Card</span>';
+    portrait.append(wm);
     const stage = document.createElement("div"); stage.className = "lanyard-stage"; stage.setAttribute("aria-label", "3D Rotaract ID card of Mobin Shuvro. Drag to swing it, tap to flip it.");
     portrait.append(stage);
     const go = () => import("/vendor/lanyard.min.js").then(({ mountLanyard }) => {
@@ -373,6 +376,24 @@
       });
       if (!kill) { stage.remove(); return; }
       requestAnimationFrame(() => portrait.classList.add("lanyard-on"));
+      /* background watermark: fades in while the card moves */
+      if (kill.motion) { let o = 0; const loop = () => { const t = Math.min(0.4, Math.max(0, kill.motion() - 0.25) * 0.2); o += (t - o) * (t > o ? 0.15 : 0.035); wm.style.opacity = o.toFixed(3); wm.style.setProperty("--wm-s", (0.96 + o * 0.06).toFixed(3)); requestAnimationFrame(loop); }; loop(); }
+      /* shake the phone to swing the card */
+      if (kill.nudge && "DeviceMotionEvent" in window && matchMedia("(pointer:coarse)").matches && !reduce) {
+        let lastT = 0;
+        const onMotion = (e) => {
+          const a = e.acceleration && e.acceleration.x != null ? e.acceleration : null; if (!a) return;
+          const mag = Math.hypot(a.x || 0, a.y || 0, a.z || 0), now = performance.now();
+          if (mag < 4 || now - lastT < 60) return; lastT = now;
+          const k = Math.min(mag, 30) / 30;
+          kill.nudge(-(a.x || 0) * 0.35, (a.y || 0) * 0.15, (a.x > 0 ? 1 : -1) * k * 6);
+        };
+        const enable = () => addEventListener("devicemotion", onMotion, { passive: true });
+        if (typeof DeviceMotionEvent.requestPermission === "function") {
+          const ask = () => { DeviceMotionEvent.requestPermission().then((r) => r === "granted" && enable()).catch(() => {}); };
+          stage.addEventListener("touchend", ask, { once: true });
+        } else enable();
+      }
     }).catch(() => stage.remove());
     if (document.readyState === "complete") setTimeout(go, 150); else addEventListener("load", () => setTimeout(go, 150));
   }
