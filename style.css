@@ -1038,3 +1038,4 @@ img.sdg-badge:hover{transform:translateY(-3px) scale(1.12)}
 }
 @keyframes fl-in{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.foot-links a{animation:none!important;opacity:1!important;transform:none!important}}
+@media (max-width:860px){.hero .hero-ctas,.hero .hero-socials{justify-content:center;display:flex;flex-wrap:wrap}.hero .hero-badge{display:flex;width:fit-content;margin-left:auto;margin-right:auto}}
