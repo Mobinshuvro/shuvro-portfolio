@@ -10,7 +10,7 @@ NOINDEX = True                                       # set False at launch
 VER = datetime.datetime.now().strftime("%Y%m%d%H%M")
 NAME = "Abu Tauhid Md. Mobin Shuvro"
 EMAIL = "atm.mobinshuvro@gmail.com"
-SAME_AS = ["https://www.linkedin.com/in/abu-tauhid-md-mobin-shuvro/", "https://www.facebook.com/mobin.shuvro", "https://github.com/Mobinshuvro"]
+SAME_AS = ["https://www.linkedin.com/in/abu-tauhid-md-mobin-shuvro/", "https://www.facebook.com/mobin.shuvro", "https://github.com/Mobinshuvro", "https://www.instagram.com/mobin__shuvro/"]
 FONTS = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Instrument+Serif:ital@0;1&display=swap"
 
 def head(title, desc, path, ld=None, og="/img/og.jpg", ogtype="website"):

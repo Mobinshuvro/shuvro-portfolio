@@ -15,7 +15,7 @@ window.SITE = {
     linkedin: "https://www.linkedin.com/in/abu-tauhid-md-mobin-shuvro/",
     facebook: "https://www.facebook.com/mobin.shuvro",
     github: "https://github.com/Mobinshuvro",
-    instagram: ""                        // add URL when ready
+    instagram: "https://www.instagram.com/mobin__shuvro/"
   },
 
   /* Impact counters (PLACEHOLDER numbers, update later) */
@@ -114,7 +114,7 @@ window.SITE = {
     { t: "e-GP Registered Tenderer", by: "BPPA", y: "", cat: "Professional" },
     { t: "AI for Marketers Summit", by: "AI for Marketers Summit", y: "", cat: "Trainings & events" },
     { t: "Research Foundation to Quality Publication", by: "BUBT (TAFE)", y: "", cat: "Trainings & events" },
-    { t: "TEDx", by: "TEDx", y: "", cat: "Trainings & events" },
+    { t: "TEDx (Attendee)", by: "TEDx", y: "", cat: "Trainings & events" },
     { t: "IELTS Academic, Band 7.5", by: "IELTS", y: "", cat: "Language" }
   ],
 
