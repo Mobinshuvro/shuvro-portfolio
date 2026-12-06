@@ -107,4 +107,48 @@
   wb.addEventListener("click", (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
   let wt = false; const wu = () => { wt = false; const m = document.documentElement.scrollHeight - innerHeight, p = m > 0 ? scrollY / m : 0; wb.style.setProperty("--p", (p * 100).toFixed(1)); wb.style.setProperty("--rot", (scrollY * .25).toFixed(1) + "deg"); wb.classList.toggle("show", scrollY > 300); };
   addEventListener("scroll", () => { if (!wt) { wt = true; requestAnimationFrame(wu); } }, { passive: true }); wu();
+
+  /* 2. magnetic buttons */
+  if (fine && !reduce) $$(".btn-primary, .btn-gold, .nav-cta, .hero-ctas .btn").forEach((b) => {
+    b.addEventListener("pointermove", (e) => { const r = b.getBoundingClientRect(); b.style.translate = `${((e.clientX - r.left) / r.width - .5) * 14}px ${((e.clientY - r.top) / r.height - .5) * 10}px`; });
+    b.addEventListener("pointerleave", () => { b.style.translate = ""; }); b.classList.add("magnet"); });
+
+  /* 3. text scramble on eyebrows and section titles */
+  if (!reduce) {
+    const CH = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz#%&*+=?";
+    const scr = (el) => { const nodes = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (n.nodeValue.trim()) nodes.push([n, n.nodeValue]);
+      if (!nodes.length) return; const t0 = performance.now(), dur = 900;
+      const f = (t) => { const p = Math.min((t - t0) / dur, 1); nodes.forEach(([nd, orig]) => { const k = Math.floor(orig.length * p); nd.nodeValue = orig.slice(0, k) + orig.slice(k).replace(/[^\s·,&.'’]/g, () => CH[(Math.random() * CH.length) | 0]); }); if (p < 1) requestAnimationFrame(f); else nodes.forEach(([nd, o]) => (nd.nodeValue = o)); };
+      requestAnimationFrame(f); };
+    const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { so.unobserve(e.target); scr(e.target); } }), { threshold: .6 });
+    $$(".eyebrow").forEach((el) => so.observe(el));
+    $$(".h-sec").forEach((el) => { if (!el.querySelector(".ch") && !el.classList.contains("lettered")) so.observe(el); });
+  }
+
+  /* 4. stacking project cards */
+  const stack = $(".stack-cards");
+  if (stack) { const cs = $$(":scope > .card", stack); cs.forEach((c, i) => { c.style.setProperty("--si", i); c.style.zIndex = i + 1; });
+    if (!reduce) { let st = false; const su = () => { st = false; cs.forEach((c, i) => { const nx = cs[i + 1]; if (!nx) return; const a = c.getBoundingClientRect(), b = nx.getBoundingClientRect(); const ov = Math.min(Math.max((a.bottom - b.top) / a.height, 0), 1); c.style.setProperty("--sp", ov.toFixed(3)); }); };
+      addEventListener("scroll", () => { if (!st) { st = true; requestAnimationFrame(su); } }, { passive: true }); su(); } }
+
+  /* 5. spotlight testimonials: cycle focus, highlight words */
+  const tg = $(".t-spot");
+  if (tg) { const qs = $$(".quote", tg); qs.forEach((q) => { const qq = q.querySelector("q"); if (qq) qq.innerHTML = qq.textContent.split(/(\s+)/).map((w) => (w.trim() ? `<span class="w">${w}</span>` : w)).join(""); });
+    if (qs.length > 1 && !reduce) { let i = 0, tmr = 0, vis = false; const show = () => { qs.forEach((q, k) => q.classList.toggle("spot", k === i)); tg.classList.add("spotting"); const ws = $$(".w", qs[i]); ws.forEach((w) => w.classList.remove("lit")); ws.forEach((w, k) => setTimeout(() => w.classList.add("lit"), 200 + k * 140)); tmr = setTimeout(() => { i = (i + 1) % qs.length; if (vis) show(); }, Math.max(4500, 600 + ws.length * 140 + 1800)); };
+      new IntersectionObserver((es) => es.forEach((e) => { vis = e.isIntersecting; clearTimeout(tmr); if (vis) show(); else { tg.classList.remove("spotting"); qs.forEach((q) => q.classList.remove("spot")); } }), { threshold: .3 }).observe(tg);
+      qs.forEach((q, k) => q.addEventListener("pointerenter", () => { if (k !== i) { clearTimeout(tmr); i = k; show(); } })); }
+    else qs.forEach((q) => $$(".w", q).forEach((w) => w.classList.add("lit"))); }
+
+  /* 6. polaroid pile that fans out */
+  const pol = $("#polaroids");
+  if (pol && typeof SITE !== "undefined") { const pick = ["ryla-best-camper-award", "rotasia-team-beach", "polio-rally-2026", "victory-day-art-group", "be-clean-team", "sylhet-tour-river", "mr-conference-award"];
+    const G = SITE.gallery.filter((g) => pick.includes(g.img)).sort((a, b) => pick.indexOf(a.img) - pick.indexOf(b.img));
+    pol.innerHTML = G.map((g, i) => `<button class="pol" style="--k:${i - (G.length - 1) / 2}" data-lb="${g.cap.replace(/"/g, "&quot;")}" data-full="/img/gallery/${g.img}-1200.webp" aria-label="View photo: ${g.cap.replace(/"/g, "&quot;")}"><img src="/img/gallery/${g.img}-600.webp" alt="${g.cap.replace(/"/g, "&quot;")}" loading="lazy" decoding="async"><span>${g.cap.replace(/</g, "&lt;")}</span></button>`).join("");
+    new IntersectionObserver((es) => es.forEach((e) => pol.classList.toggle("fanned", e.isIntersecting)), { threshold: .55 }).observe(pol); }
+
+  /* 9. parallax club banner */
+  const bb = $(".brand-band");
+  if (bb && !reduce) { const img = bb.querySelector("img"), bg = bb.querySelector(".bb-bg"); let pt = false;
+    const pu = () => { pt = false; const r = bb.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; if (img) img.style.transform = `translate3d(${p * -60}px,${p * 18}px,0) scale(1.03)`; if (bg) bg.style.transform = `translate3d(${p * 80}px,0,0) scale(1.2)`; };
+    addEventListener("scroll", () => { if (!pt) { pt = true; requestAnimationFrame(pu); } }, { passive: true }); pu(); }
 })();

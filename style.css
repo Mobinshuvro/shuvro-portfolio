@@ -1244,3 +1244,45 @@ html.menu-open .wheel-prog{opacity:0!important;pointer-events:none!important}
 .tl-item::after{z-index:1}
 @media (max-width:760px){.timeline.tl-draw::after{left:10px}}
 @media (max-width:860px){.impact-map{order:0!important}.impact-map .pin text{font-size:26px}.impact-map .pin .core{r:9}}
+/* ===== FX pack 2 ===== */
+/* 1 marquee band */
+.mq-band{position:relative;overflow:hidden;padding:26px 0;background:var(--club-grad);transform:rotate(-2deg);margin:30px -20px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.mq-row{overflow:hidden;white-space:nowrap}
+.mq-track{display:inline-flex;align-items:center;gap:28px;padding-right:28px;animation:mq 38s linear infinite;will-change:transform}
+.mq-row.rev .mq-track{animation-direction:reverse;animation-duration:46s}
+.mq-row + .mq-row{margin-top:6px;opacity:.9}
+.mq-track span{font-family:var(--f-display);font-size:clamp(34px,5.4vw,72px);line-height:1.05;color:#fff;letter-spacing:-.01em}
+.mq-track span.o{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.85);font-style:italic}
+.mq-track i{font-style:normal;color:#FFD27A;font-size:clamp(20px,2.6vw,34px)}
+.mq-row.rev span{font-size:clamp(22px,3vw,40px)}
+@keyframes mq{to{transform:translate3d(-50%,0,0)}}
+.mq-band:hover .mq-track{animation-play-state:paused}
+/* 2 magnetic */
+.magnet{transition:translate .25s cubic-bezier(.2,.8,.2,1),transform .3s,box-shadow .3s}
+/* 4 stacking cards */
+.stack-cards{display:block!important}
+.stack-cards > .card{position:sticky;top:calc(96px + var(--si) * 18px);margin-bottom:28px;transform-origin:50% 0;transform:scale(calc(1 - var(--sp,0) * .06));filter:brightness(calc(1 - var(--sp,0) * .35));box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+@media (min-width:861px){.stack-cards > .card{display:grid;grid-template-columns:1.1fr 1fr;min-height:340px}.stack-cards > .card .media{aspect-ratio:auto;height:100%}.stack-cards > .card .card-body{padding:34px;display:flex;flex-direction:column;justify-content:center}.stack-cards > .card h3{font-size:26px}}
+@media (max-width:860px){.stack-cards > .card{top:calc(76px + var(--si) * 12px)}}
+.stack-cards > .card.tilting{transform:none!important}
+/* 5 spotlight testimonials */
+.t-spot .quote{transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .5s}
+.t-spot.spotting .quote:not(.spot){opacity:.45;transform:scale(.96)}
+.t-spot .quote.spot{transform:translateY(-6px) scale(1.02);border-color:#F7B733;box-shadow:0 20px 50px rgba(247,183,51,.18)}
+.t-spot q .w{transition:color .35s,opacity .35s;opacity:.35}
+.t-spot q .w.lit{opacity:1}
+.t-spot .quote.spot q .w.lit{color:var(--ink)}
+.t-spot .quote:not(.spot) q .w{opacity:.8}
+/* 6 polaroids */
+.polaroids{position:relative;height:300px;margin:10px auto 34px;max-width:900px;display:flex;justify-content:center}
+.pol{position:absolute;left:50%;top:10px;width:200px;padding:10px 10px 34px;background:#fff;border:0;border-radius:4px;box-shadow:0 14px 34px rgba(0,0,0,.3);cursor:zoom-in;transform:translateX(-50%) rotate(calc(var(--k) * 4deg)) translateY(calc(var(--k) * var(--k) * 1px));transition:transform .9s cubic-bezier(.2,.9,.2,1);z-index:calc(10 - var(--k) * var(--k))}
+.pol img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:2px}
+.pol span{position:absolute;left:10px;right:10px;bottom:8px;font:italic 13px/1.2 var(--f-display);color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.polaroids.fanned .pol{transform:translateX(calc(-50% + var(--k) * 118px)) rotate(calc(var(--k) * 6deg)) translateY(calc(var(--k) * var(--k) * 5px));transition-delay:calc((3 - var(--k) * var(--k) / 3) * 0s)}
+.polaroids.fanned .pol:hover{transform:translateX(calc(-50% + var(--k) * 118px)) rotate(0) translateY(-22px) scale(1.12);z-index:30;transition-duration:.35s}
+@media (max-width:860px){.polaroids{height:230px}.pol{width:140px;padding:7px 7px 26px}.pol span{font-size:11px;bottom:6px}.polaroids.fanned .pol{transform:translateX(calc(-50% + var(--k) * 44px)) rotate(calc(var(--k) * 8deg)) translateY(calc(var(--k) * var(--k) * 4px))}.polaroids.fanned .pol:hover{transform:translateX(calc(-50% + var(--k) * 44px)) translateY(-16px) scale(1.08)}}
+/* 9 parallax banner */
+.brand-band{overflow:hidden}
+.brand-band img,.brand-band .bb-bg{will-change:transform;transition:transform .1s linear}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none}.stack-cards > .card{position:static;transform:none;filter:none}}
+.stack-cards > .card{background:#fff!important;backdrop-filter:none!important}[data-theme="dark"] .stack-cards > .card{background:#0D1530!important}

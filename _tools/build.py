@@ -157,6 +157,8 @@ home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
 <div class="sdg-panel" id="sdgPanel" aria-live="polite"></div>
 </div></section>
 
+<section class="mq-band" aria-hidden="true"><div class="mq-row"><div class="mq-track"><span>Service Above Self</span><i>✦</i><span class="o">50+ projects</span><i>✦</i><span>District 3281</span><i>✦</i><span class="o">Rotaract since 2021</span><i>✦</i><span>Dhaka Dynamic</span><i>✦</i><span class="o">Create Hope in the World</span><i>✦</i><span>Service Above Self</span><i>✦</i><span class="o">50+ projects</span><i>✦</i><span>District 3281</span><i>✦</i><span class="o">Rotaract since 2021</span><i>✦</i><span>Dhaka Dynamic</span><i>✦</i><span class="o">Create Hope in the World</span><i>✦</i></div></div><div class="mq-row rev"><div class="mq-track"><span>Service Above Self</span><i>✦</i><span class="o">50+ projects</span><i>✦</i><span>District 3281</span><i>✦</i><span class="o">Rotaract since 2021</span><i>✦</i><span>Dhaka Dynamic</span><i>✦</i><span class="o">Create Hope in the World</span><i>✦</i><span>Service Above Self</span><i>✦</i><span class="o">50+ projects</span><i>✦</i><span>District 3281</span><i>✦</i><span class="o">Rotaract since 2021</span><i>✦</i><span>Dhaka Dynamic</span><i>✦</i><span class="o">Create Hope in the World</span><i>✦</i></div></div></section>
+
 <section class="section" style="padding-top:0"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Conferences &amp; programs</span><h2 class="h-sec">Where I've <span class="it">shown up</span></h2></div><a class="btn btn-ghost" href="/speaking">Speaking &amp; events {ARROW}</a></div>
 <div class="grid g-4" data-render="events"></div></div></section>
 
@@ -166,12 +168,13 @@ home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
 <section class="section alt" id="work"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Featured projects</span><h2 class="h-sec">Case studies <span class="it">in service</span></h2></div>
 <a class="btn btn-ghost" href="/volunteer">All volunteer work {ARROW}</a></div>
-<div class="grid g-3" data-render="projects"></div>
+<div class="grid g-3 stack-cards" data-render="projects"></div>
 </div></section>
 
 <section class="section" id="gallery-preview" style="overflow:hidden"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Gallery</span><h2 class="h-sec">Moments in <span class="it">motion</span></h2></div>
-<a class="btn btn-primary" href="/gallery">Open the gallery {ARROW}</a></div></div>
+<a class="btn btn-primary" href="/gallery">Open the gallery {ARROW}</a></div>
+<div class="polaroids" id="polaroids"></div></div>
 <div class="photo-rail" data-render="rail" data-row="0"></div>
 <div class="photo-rail reverse" data-render="rail" data-row="1"></div>
 </section>
@@ -197,7 +200,7 @@ home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
 
 <section class="section alt"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Testimonials</span><h2 class="h-sec">In <span class="it">their</span> words</h2></div></div>
-<div class="grid g-3" data-render="testimonials"></div>
+<div class="grid g-3 t-spot" data-render="testimonials"></div>
 </div></section>
 
 
