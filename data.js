@@ -74,7 +74,7 @@ window.SITE = {
     { y: "2022", t: "Stepped up to district level", d: "Cultural Committee Member, Rotaract District 3281. Celebrated the 1st Charter Day of Rotaract Club of Dhaka Dynamic and attended 'IMPACT', the district installation, and Meet the RI President Jennifer E. Jones at Sheraton Dhaka. Started as Sales & Marketing Executive at Square Electronics." },
     { y: "2023", t: "Mr. Conference, then Club President", d: "Named Best Promising Rotaractor 2022-23 and Mr. Conference 2023 at Delight, the 39th Rotaract District Conference. Co-ordinator of Rotasia Bangladesh 2023, exchanging letterheads with clubs from Nepal, Sri Lanka and India. Attended Dikkha 2.0, the 40th District Training Assembly. President of Rotaract Club of Dhaka Dynamic, launching the year on 28 July 2023. Liaison Officer at Debut 2023, the 39th Rotaract District Installation." },
     { y: "2024", t: "RYLA Best Camper, and a business", d: "Named Best Camper at RYLA 2024 (27-29 Jan, Team Marine). Joined the Dhaka Paramount club conference in June. IPP & Membership Chair. Founded Electro Tech Inc." },
-    { y: "2025", t: "Supply chain credentials", d: "Performed a dance as IPP at Spark 2025, the Annual Rotaract Conference, where the club won the 100% Registration Award. Rotaract Learning & Reference. Certified Supply Chain Analyst (ISCEA). Scholarship winner, ISCEA Global Case Competition." },
+    { y: "2025", t: "Supply chain credentials", d: "Joined the club's 4-day Tour to Sylhet (8-11 Jan) and the Ekusher Hashi project for 32 children on 21 February. Performed a dance as IPP at Spark 2025, the Annual Rotaract Conference, where the club won the 100% Registration Award. Rotaract Learning & Reference. Certified Supply Chain Analyst (ISCEA). Scholarship winner, ISCEA Global Case Competition." },
     { y: "2026", t: "Graduate, global learner, Public Image Chair", d: "Public Image Chair on the 2026-27 board. Joined the four-club World Polio Day Rally and a communication workshop, and celebrated the club's 5th Charter Day. BBA in Marketing, BUBT. Selected for Harvard Business School's Aspire Leaders Program. IELTS 7.5, now teaching IELTS." }
   ],
 
@@ -82,12 +82,12 @@ window.SITE = {
   sdgWork: {
     1:  ["Blanket Distribution Projects for winter relief"],
     3:  ["World Polio Day Rally 2026 with four Rotaract clubs", "Dengue Awareness Project"],
-    4:  ["Communication & employability workshop (Sep 2026)", "Rotaract learning sessions for members", "Dikkha 2.0 district training assembly", "IELTS teaching"],
+    4:  ["Ekusher Hashi: 32 children learned about Language Martyrs' Day (Feb 2025)", "Communication & employability workshop (Sep 2026)", "Rotaract learning sessions for members", "Dikkha 2.0 district training assembly", "IELTS teaching"],
     8:  ["Employability skills workshop for young people"],
     11: ["Be Clean: Supporting the Environment, public clean-up drive"],
     12: ["Be Clean waste collection and anti-pollution message"],
     13: ["Be Clean: Supporting the Environment"],
-    16: ["Rotasia 2023 (Co-ordinator): friendship exchanges with clubs from Nepal, Sri Lanka and India"],
+    16: ["Ekusher Hashi: national heritage and identity for children", "Rotasia 2023 (Co-ordinator): friendship exchanges with clubs from Nepal, Sri Lanka and India"],
     17: ["Rotasia Bangladesh 2023, letterhead exchanges with partner clubs abroad", "Debut 2023, 39th Rotaract District Installation (Liaison Officer)", "50+ community and international projects with partner clubs"]
   },
 
@@ -103,6 +103,7 @@ window.SITE = {
 
   /* Volunteer work, filterable by cause */
   volunteer: [
+    { title: "Ekusher Hashi (Smiles of Ekushey)", org: "Rotaract Club of Dhaka Dynamic", cause: "Education", sdgs: [4, 16], yrs: "21 Feb 2025", img: "ekusher-hashi-team", did: "On International Mother Language Day, the club painted the national flag, Shaheed Minar and National Memorial on the cheeks of 32 children for free at the Shaheed Buddhijibi Shaheed Minar, Mirpur, to pass the spirit of Ekushey to the next generation." },
     { title: "World Polio Day Rally 2026", org: "Rotaract Club of Dhaka Dynamic + 3 partner clubs", cause: "Health", sdgs: [3, 17], yrs: "24 Oct 2026", img: "polio-rally-banner", did: "Four-club awareness rally at BUBT for a polio-free Bangladesh." },
     { title: "Communication & Employability Workshop", org: "With RAC Mirpur Dhaka & M. Mohsin's Smart English Academy", cause: "Education", sdgs: [4, 8], yrs: "18 Sep 2026", img: "workshop-2026-session", did: "Workshop on effective communication and employability skills. Better communication, brighter future." },
     { title: "Be Clean: Supporting the Environment", org: "Rotaract Club of Dhaka Dynamic", cause: "Environment", sdgs: [11, 12, 13], yrs: "", img: "be-clean-banner", did: "Clean-up drive implemented by the club, initiated by Rotary Club of Dhaka Dynamic." },
@@ -160,6 +161,15 @@ window.SITE = {
   ],
 
   gallery: [
+    { cat: "Projects", img: "ekusher-hashi-shuvro", w: 590, h: 501, cap: "Ekusher Hashi, International Mother Language Day, 21 February 2025" },
+    { cat: "Projects", img: "ekusher-hashi-team", w: 2048, h: 1536, cap: "Ekusher Hashi team at the Shaheed Buddhijibi Shaheed Minar, Mirpur" },
+    { cat: "Fellowship", img: "sylhet-tour-river", w: 2048, h: 1536, cap: "Rotary in Action: arm in arm at Bholaganj Sada Pathor, Sylhet" },
+    { cat: "Fellowship", img: "sylhet-tour-train", w: 2048, h: 1536, cap: "Tour to Sylhet, 8-11 January 2025" },
+    { cat: "Fellowship", img: "sylhet-tour-rotary-pioneer", w: 2048, h: 1536, cap: "Meeting Rotary Club of Sylhet Pioneer on the Sylhet tour" },
+    { cat: "Fellowship", img: "sylhet-tour-banner", w: 2048, h: 1536, cap: "Tour to Sylhet: tea gardens, waterfalls and more" },
+    { cat: "Fellowship", img: "sylhet-tour-night", w: 2048, h: 1536, cap: "Night departure for the Sylhet tour" },
+    { cat: "Fellowship", img: "sylhet-tour-tickets", w: 1536, h: 2048, cap: "Tickets in hand at Lawachara National Park" },
+    { cat: "Events", img: "regular-meeting-49", w: 2048, h: 1536, cap: "49th Regular Meeting, 24 January 2025" },
     { cat: "Awards", img: "best-club-trophy-2023", w: 756, h: 1008, cap: "Best Club trophy, Rotaract District Award Excellence RY 2022-23" },
     { cat: "Projects", img: "polio-rally-2026", w: 2048, h: 1536, cap: "World Polio Day Rally 2026 with four Rotaract clubs, BUBT, 24 October 2026" },
     { cat: "Awards", img: "ryla-awards-poster", w: 526, h: 526, cap: "RYLA 2024: Best Camper, Man of the Tournament, Best Football Team, 3rd in Cultural Competition" },
@@ -267,6 +277,7 @@ window.SITE = {
     { n: "Rotaract Club of Dhaka Paragon" },
     { n: "Rotaract Club of Dhaka Community Medical College" },
     { n: "Rotaract Club of Mirpur Dhaka" },
+    { n: "Rotary Club of Sylhet Pioneer" },
     { n: "Rotaract Club of Kopundol, Nepal", logo: "rac-kopundol" },
     { n: "Rotaract Club of Geetanjali Kolkata", logo: "rac-geetanjali-kolkata" },
     { n: "Rotaract South Asia MDIO", logo: "south-asia-mdio" },
@@ -293,6 +304,7 @@ window.SITE = {
       { t: "Rotaract Club Assembly", role: "Host", y: "" },
       { t: "Interviews with international guests", role: "Interviewer", y: "" },
       { t: "Rotaract learning sessions", role: "Learning & Reference", y: "2025 - 2026" },
+      { t: "49th Regular Meeting, RAC Dhaka Dynamic", role: "Member", y: "24 Jan 2025" },
       { t: "Spark 2025, Annual Rotaract Conference", role: "Dance performer", y: "28 Feb 2025" },
       { t: "Rotasia Bangladesh 2023", role: "Co-ordinator", y: "2023" },
       { t: "Meet the RI President Jennifer E. Jones", role: "Attendee", y: "2022" },
@@ -324,7 +336,7 @@ window.SITE = {
   },
   personal: {
     hobbies: [
-      { t: "Travelling", d: "Exploring new places and cultures. More stories soon." },
+      { t: "Travelling", d: "Tea gardens, waterfalls and rivers: the club's Tour to Sylhet in January 2025 covered Sreemangal, Lawachara, Bholaganj, Madhabkunda and more.", img: "sylhet-tour-river" },
       { t: "Dance", d: "On stage when it counts: he performed a dance at Spark 2025, the Annual Rotaract Conference." , img: "spark-2025-awards"},
       { t: "More coming", d: "Other interests to be added.", placeholder: true }
     ],
