@@ -42,7 +42,7 @@ def head(title, desc, path, ld=None, og="/img/og.jpg", ogtype="website"):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="/style.css?v={VER}">
-<script>try{{if(localStorage.getItem('theme')==='rotary')document.documentElement.dataset.theme='rotary'}}catch(e){{}}</script>
+<script>try{{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
 {ld_html}
 </head>
 <body>

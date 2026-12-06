@@ -47,7 +47,7 @@
     <a class="logo" href="/" aria-label="Home"><span class="logo-mark">M<i>b</i></span><span>Mobin <em>Shuvro</em></span></a>
     <ul class="nav-links" id="navlinks">${links.map(([h, t]) => `<li><a href="${h}"${isCur(h) ? ' aria-current="page"' : ""}>${t}</a></li>`).join("")}</ul>
     <div class="nav-actions">
-      <button class="icon-btn" id="themeBtn" aria-label="Switch Rotaract / Rotary theme" title="Switch Rotaract / Rotary theme"><span class="theme-dot"></span></button>
+      <button class="icon-btn theme-toggle" id="themeBtn" aria-label="Switch light and dark theme" title="Light: Rotaract · Dark: Rotary"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <a class="btn btn-primary nav-cta" href="/contact" style="padding:10px 18px">Let's talk</a>
       <button class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false">${I.menu}</button>
     </div></div></header>`;
@@ -72,8 +72,9 @@
   const root = document.documentElement;
   const tb = $("#themeBtn");
   tb && tb.addEventListener("click", () => {
-    const next = root.dataset.theme === "rotary" ? "" : "rotary";
+    const next = root.dataset.theme === "dark" ? "" : "dark";
     if (next) root.dataset.theme = next; else delete root.dataset.theme;
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = next ? "#060A18" : "#D91B5C";
     try { localStorage.setItem("theme", next); } catch (e) {}
   });
 
