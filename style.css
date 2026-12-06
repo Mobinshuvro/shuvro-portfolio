@@ -714,3 +714,11 @@ img.sdg-badge:hover{transform:translateY(-3px) scale(1.12)}
 
 .photo-rail:hover .rail-track{animation-play-state:running}
 .rail-track{will-change:transform}
+
+/* ---- video ---- */
+.vid-btn{all:unset;display:block;width:100%;height:100%;position:relative;cursor:pointer}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-style:normal;color:#fff;padding-left:4px;background:linear-gradient(135deg,#FF0A78,#8B10D6);box-shadow:0 0 0 6px rgba(255,255,255,.35),0 12px 30px rgba(139,16,214,.5);z-index:3;transition:transform .3s;pointer-events:none}
+.vid-btn:hover .play,.g-item.is-video:hover .play{transform:translate(-50%,-50%) scale(1.12)}
+.g-item.is-video{cursor:pointer}
+.rail-item .play{width:44px;height:44px;font-size:16px}
+.lightbox video{border-radius:18px;background:#000}

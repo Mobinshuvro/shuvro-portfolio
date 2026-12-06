@@ -120,7 +120,7 @@
       <div class="hero-ctas" style="margin-top:22px">${full ? "" : `<a class="btn btn-gold" href="/rotaract#club">The club story &rarr;</a>`}<a class="btn btn-ghost" href="${c.facebook}" target="_blank" rel="noopener">Club on Facebook</a></div>
       </div></div></div>`; },
     rail: (el) => { const imgs = S.gallery.filter((g) => g.img); const row = +el.dataset.row; const pick = imgs.filter((_, i) => i % 2 === row).slice(0, 16);
-      const items = pick.map((g) => `<a class="rail-item" href="/gallery" aria-label="${esc(g.cap)}"><img src="/img/gallery/${g.img}-600.webp" alt="${esc(g.cap)}" loading="lazy" width="${g.w}" height="${g.h}"><span>${esc(g.cap)}</span></a>`).join("");
+      const items = pick.map((g) => `<a class="rail-item" href="/gallery" aria-label="${esc(g.cap)}">${g.video ? '<i class="play">▶</i>' : ""}<img src="/img/gallery/${g.img}-600.webp" alt="${esc(g.cap)}" loading="lazy" width="${g.w}" height="${g.h}"><span>${esc(g.cap)}</span></a>`).join("");
       return `<div class="rail-track">${items}${items.replace(/<a /g, '<a aria-hidden="true" tabindex="-1" ')}</div>`; },
     hobbies: () => S.personal.hobbies.map((h) => `<article class="card reveal">${soon(h)}<div class="media">${h.img ? pic(h.img, h.t) : ph(h.t)}</div><div class="card-body"><h3>${esc(h.t)}</h3><p>${esc(h.d)}</p></div></article>`).join(""),
     experience: () => S.experience.map((x) => `<div class="xp"><div class="when">${esc(x.when)}${x.logo ? `<img class="xp-logo" src="/img/logos/${x.logo}.webp" alt="" loading="lazy">` : ""}</div><div><h3>${esc(x.role)}</h3><div class="at">${esc(x.at)}</div><ul>${x.pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div></div>`).join(""),
@@ -147,7 +147,7 @@
     const fb = $("#volFilters");
     fb.innerHTML = causes.map((c, i) => `<button class="chip${i ? "" : " on"}" data-f="${esc(c)}">${esc(c)}</button>`).join("");
     const draw = (f) => { vol.innerHTML = S.volunteer.filter((v) => f === "All" || v.cause === f).map((v) =>
-      `<article class="card reveal in">${soon(v)}<div class="media">${v.img ? pic(v.img, v.title) : ph("Photos coming soon")}</div><div class="card-body"><div class="meta"><span class="tag">${esc(v.cause)}</span>${v.yrs ? `<span>${esc(v.yrs)}</span>` : ""}</div><h3>${esc(v.title)}</h3><p><i>${esc(v.org)}</i><br>${esc(v.did)}</p>${sdgBadges(v.sdgs)}</div></article>`).join(""); };
+      `<article class="card reveal in">${soon(v)}<div class="media">${v.video ? `<button class="vid-btn" data-video="/video/${v.video}.mp4" data-poster="/video/${v.video}-poster.webp" data-lb="${esc(v.title)}" aria-label="Play video: ${esc(v.title)}">${pic(v.img, v.title)}<span class="play">▶</span></button>` : v.img ? pic(v.img, v.title) : ph("Photos coming soon")}</div><div class="card-body"><div class="meta"><span class="tag">${esc(v.cause)}</span>${v.yrs ? `<span>${esc(v.yrs)}</span>` : ""}</div><h3>${esc(v.title)}</h3><p><i>${esc(v.org)}</i><br>${esc(v.did)}</p>${sdgBadges(v.sdgs)}</div></article>`).join(""); };
     draw("All");
     fb.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; $$(".chip", fb).forEach((x) => x.classList.toggle("on", x === b)); draw(b.dataset.f); });
   }
@@ -171,21 +171,21 @@
     fb.innerHTML = ["All", ...new Set(S.gallery.map((g) => g.cat))].map((c, i) => `<button class="chip${i ? "" : " on"}" data-f="${c}">${c}</button>`).join("");
     const hs = [260, 340, 220, 300, 380, 240];
     const draw = (f) => { gl.innerHTML = S.gallery.filter((g) => f === "All" || g.cat === f).map((g, i) =>
-      `<button class="g-item" data-lb="${esc(g.cap)}" data-full="${g.img ? `/img/gallery/${g.img}-1200.webp` : ""}">${g.img ? `<img src="/img/gallery/${g.img}-600.webp" srcset="/img/gallery/${g.img}-600.webp 600w, /img/gallery/${g.img}-1200.webp 1200w" sizes="(max-width:620px) 92vw, 380px" alt="${esc(g.cap)}" width="${g.w}" height="${g.h}" loading="lazy">` : `<div class="ph" style="height:${hs[i % hs.length]}px">${I.image}<span>${esc(g.cat)} photo coming soon</span></div>`}<span class="cap">${esc(g.cap)}</span></button>`).join(""); };
+      `<button class="g-item${g.video ? " is-video" : ""}" data-lb="${esc(g.cap)}" data-full="${g.img ? `/img/gallery/${g.img}-1200.webp` : ""}"${g.video ? ` data-video="/video/${g.video}.mp4" data-poster="/video/${g.video}-poster.webp"` : ""}>${g.video ? '<span class="play">▶</span>' : ""}${g.img ? `<img src="/img/gallery/${g.img}-600.webp" srcset="/img/gallery/${g.img}-600.webp 600w, /img/gallery/${g.img}-1200.webp 1200w" sizes="(max-width:620px) 92vw, 380px" alt="${esc(g.cap)}" width="${g.w}" height="${g.h}" loading="lazy">` : `<div class="ph" style="height:${hs[i % hs.length]}px">${I.image}<span>${esc(g.cat)} photo coming soon</span></div>`}<span class="cap">${esc(g.cap)}</span></button>`).join(""); };
     draw("All");
     fb.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; $$(".chip", fb).forEach((x) => x.classList.toggle("on", x === b)); draw(b.dataset.f); });
   }
 
   /* Lightbox */
-  if ($("[data-lb], #galleryList, #certList")) {
+  if ($("[data-lb], #galleryList, #certList, #volunteerList")) {
     const lb = document.createElement("div"); lb.className = "lightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
     lb.innerHTML = `<button class="lb-close" aria-label="Close">&times;</button><figure><div class="lb-media"></div><figcaption></figcaption></figure>`;
     document.body.append(lb);
-    const close = () => lb.classList.remove("open");
+    const close = () => { lb.classList.remove("open"); const v = lb.querySelector("video"); if (v) { v.pause(); v.remove(); } };
     lb.addEventListener("click", (e) => { if (e.target === lb || e.target.closest(".lb-close")) close(); });
     addEventListener("keydown", (e) => e.key === "Escape" && close());
     document.addEventListener("click", (e) => { const t = e.target.closest("[data-lb]"); if (!t) return;
-      const img = t.querySelector("img"); $(".lb-media", lb).innerHTML = img ? `<img src="${t.dataset.full || img.currentSrc || img.src}" alt="${esc(img.alt)}">` : ph(t.dataset.lb + " (image coming soon)");
+      const img = t.querySelector("img"); $(".lb-media", lb).innerHTML = t.dataset.video ? `<video src="${t.dataset.video}" poster="${t.dataset.poster || ""}" controls autoplay playsinline style="max-height:78vh;width:100%"></video>` : img ? `<img src="${t.dataset.full || img.currentSrc || img.src}" alt="${esc(img.alt)}">` : ph(t.dataset.lb + " (image coming soon)");
       $("figcaption", lb).textContent = t.dataset.lb; lb.classList.add("open"); });
   }
 

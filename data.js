@@ -73,7 +73,7 @@ window.SITE = {
     { y: "2021", t: "Joined the Rotaract movement", d: "Became a charter member of Rotaract Club of Dhaka Dynamic, chartered in August 2021. Club Service Director, Rotaract Club of Dhaka Commerce College, which won Best Club at the District 3281 Legacy Award Program. Finished HSC at Dhaka Commerce College." },
     { y: "2022", t: "Stepped up to district level", d: "Cultural Committee Member, Rotaract District 3281. Celebrated the 1st Charter Day of Rotaract Club of Dhaka Dynamic and attended 'IMPACT', the district installation, and Meet the RI President Jennifer E. Jones at Sheraton Dhaka. Started as Sales & Marketing Executive at Square Electronics." },
     { y: "2023", t: "Mr. Conference, then Club President", d: "Named Best Promising Rotaractor 2022-23 and Mr. Conference 2023 at Delight, the 39th Rotaract District Conference. Co-ordinator of Rotasia Bangladesh 2023, exchanging letterheads with clubs from Nepal, Sri Lanka and India. Attended Dikkha 2.0, the 40th District Training Assembly. President of Rotaract Club of Dhaka Dynamic, launching the year on 28 July 2023. Liaison Officer at Debut 2023, the 39th Rotaract District Installation." },
-    { y: "2024", t: "RYLA Best Camper, and a business", d: "Named Best Camper at RYLA 2024 (27-29 Jan, Team Marine). Joined the Dhaka Paramount club conference in June. IPP & Membership Chair. Founded Electro Tech Inc." },
+    { y: "2024", t: "RYLA Best Camper, and a business", d: "Joined the 6th Installation of Rotary Club of Dhaka Dynamic (18 Oct), ran a World Diabetes Day screening camp (14 Nov) and a Victory Day art competition with RAC Dhaka Udayan (16 Dec). Named Best Camper at RYLA 2024 (27-29 Jan, Team Marine). Joined the Dhaka Paramount club conference in June. IPP & Membership Chair. Founded Electro Tech Inc." },
     { y: "2025", t: "Supply chain credentials", d: "Joined the club's 4-day Tour to Sylhet (8-11 Jan) and the Ekusher Hashi project for 32 children on 21 February. Performed a dance as IPP at Spark 2025, the Annual Rotaract Conference, where the club won the 100% Registration Award. Rotaract Learning & Reference. Certified Supply Chain Analyst (ISCEA). Scholarship winner, ISCEA Global Case Competition." },
     { y: "2026", t: "Graduate, global learner, Public Image Chair", d: "Public Image Chair on the 2026-27 board. Joined the four-club World Polio Day Rally and a communication workshop, and celebrated the club's 5th Charter Day. BBA in Marketing, BUBT. Selected for Harvard Business School's Aspire Leaders Program. IELTS 7.5, now teaching IELTS." }
   ],
@@ -81,8 +81,8 @@ window.SITE = {
   /* SDGs he has worked on (CONFIRM). Keys are goal numbers. */
   sdgWork: {
     1:  ["Blanket Distribution Projects for winter relief"],
-    3:  ["World Polio Day Rally 2026 with four Rotaract clubs", "Dengue Awareness Project"],
-    4:  ["Ekusher Hashi: 32 children learned about Language Martyrs' Day (Feb 2025)", "Communication & employability workshop (Sep 2026)", "Rotaract learning sessions for members", "Dikkha 2.0 district training assembly", "IELTS teaching"],
+    3:  ["World Diabetes Day screening campaign (Nov 2024)", "World Polio Day Rally 2026 with four Rotaract clubs", "Dengue Awareness Project"],
+    4:  ["Victory Day art competition & educational materials at Notun Kuri Hate Khori School (Dec 2024)", "Ekusher Hashi: 32 children learned about Language Martyrs' Day (Feb 2025)", "Communication & employability workshop (Sep 2026)", "Rotaract learning sessions for members", "Dikkha 2.0 district training assembly", "IELTS teaching"],
     8:  ["Employability skills workshop for young people"],
     11: ["Be Clean: Supporting the Environment, public clean-up drive"],
     12: ["Be Clean waste collection and anti-pollution message"],
@@ -103,6 +103,8 @@ window.SITE = {
 
   /* Volunteer work, filterable by cause */
   volunteer: [
+    { title: "Victory Day Art Competition & Education Support", org: "With Rotaract Club of Dhaka Udayan", cause: "Education", sdgs: [4, 17], yrs: "16 Dec 2024", img: "victory-day-art-group", video: "victory-day-art-2024", did: "A joint Victory Day art competition at Notun Kuri Hate Khori School, Mirpur-1, where children drew freedom, bravery and national pride, and received educational materials. A great success and a great collaboration between the two clubs." },
+    { title: "World Diabetes Day Campaign", org: "Rotaract Club of Dhaka Dynamic", cause: "Health", sdgs: [3], yrs: "14 Nov 2024", img: "diabetes-campaign-2024", did: "Free diabetes screening and awareness camp at Hal's Udayan Raktakarabi, 9 AM to 12 PM, with blood sugar and blood pressure checks." },
     { title: "Ekusher Hashi (Smiles of Ekushey)", org: "Rotaract Club of Dhaka Dynamic", cause: "Education", sdgs: [4, 16], yrs: "21 Feb 2025", img: "ekusher-hashi-team", did: "On International Mother Language Day, the club painted the national flag, Shaheed Minar and National Memorial on the cheeks of 32 children for free at the Shaheed Buddhijibi Shaheed Minar, Mirpur, to pass the spirit of Ekushey to the next generation." },
     { title: "World Polio Day Rally 2026", org: "Rotaract Club of Dhaka Dynamic + 3 partner clubs", cause: "Health", sdgs: [3, 17], yrs: "24 Oct 2026", img: "polio-rally-banner", did: "Four-club awareness rally at BUBT for a polio-free Bangladesh." },
     { title: "Communication & Employability Workshop", org: "With RAC Mirpur Dhaka & M. Mohsin's Smart English Academy", cause: "Education", sdgs: [4, 8], yrs: "18 Sep 2026", img: "workshop-2026-session", did: "Workshop on effective communication and employability skills. Better communication, brighter future." },
@@ -161,6 +163,13 @@ window.SITE = {
   ],
 
   gallery: [
+    { cat: "Projects", video: "victory-day-art-2024", img: "victory-day-art-group", w: 1600, h: 1200, cap: "Video: Victory Day Art Competition with RAC Dhaka Udayan, 16 December 2024" },
+    { cat: "Projects", img: "diabetes-campaign-2024", w: 1280, h: 960, cap: "World Diabetes Day screening camp, 14 November 2024" },
+    { cat: "Events", img: "rcdd-6th-installation-stage", w: 2048, h: 1366, cap: "6th Installation Ceremony, Rotary Club of Dhaka Dynamic, 18 October 2024" },
+    { cat: "Projects", img: "victory-day-art-poster", w: 1125, h: 913, cap: "Art Competition of the Victory Day, Notun Kuri Hate Khori School" },
+    { cat: "Events", img: "rcdd-6th-installation-team", w: 2048, h: 1366, cap: "Rotaractors with the Rotary Club of Dhaka Dynamic President" },
+    { cat: "Projects", img: "diabetes-campaign-poster", w: 920, h: 554, cap: "Diabetes Campaign, World Diabetes Day 2024" },
+    { cat: "Events", img: "rcdd-installation-rotaractors", w: 2048, h: 1453, cap: "Rotaract Club of Dhaka Dynamic at the Rotary installation, Celebrity Convention Hall, Gulshan" },
     { cat: "Projects", img: "ekusher-hashi-shuvro", w: 590, h: 501, cap: "Ekusher Hashi, International Mother Language Day, 21 February 2025" },
     { cat: "Projects", img: "ekusher-hashi-team", w: 2048, h: 1536, cap: "Ekusher Hashi team at the Shaheed Buddhijibi Shaheed Minar, Mirpur" },
     { cat: "Fellowship", img: "sylhet-tour-river", w: 2048, h: 1536, cap: "Rotary in Action: arm in arm at Bholaganj Sada Pathor, Sylhet" },
@@ -304,6 +313,7 @@ window.SITE = {
       { t: "Rotaract Club Assembly", role: "Host", y: "" },
       { t: "Interviews with international guests", role: "Interviewer", y: "" },
       { t: "Rotaract learning sessions", role: "Learning & Reference", y: "2025 - 2026" },
+      { t: "6th Installation Ceremony, Rotary Club of Dhaka Dynamic", role: "Rotaract delegation", y: "18 Oct 2024" },
       { t: "49th Regular Meeting, RAC Dhaka Dynamic", role: "Member", y: "24 Jan 2025" },
       { t: "Spark 2025, Annual Rotaract Conference", role: "Dance performer", y: "28 Feb 2025" },
       { t: "Rotasia Bangladesh 2023", role: "Co-ordinator", y: "2023" },
