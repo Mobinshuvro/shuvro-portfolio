@@ -55,9 +55,8 @@
       <button class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false">${I.menu}</button>
     </div></div></header>`;
   const footer = $("#site-footer");
-  const globe = `<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2"><defs><clipPath id="gc"><circle cx="100" cy="100" r="90"/></clipPath></defs><circle cx="100" cy="100" r="90"/><g clip-path="url(#gc)"><g class="meridians">${[0,1,2,3,4,5].map((k) => `<ellipse cx="100" cy="100" rx="${(90 * Math.abs(Math.cos(k * Math.PI / 6))).toFixed(1)}" ry="90"/>`).join("")}${[0,1,2,3,4,5].map((k) => `<ellipse cx="${100 + 180}" cy="100" rx="${(90 * Math.abs(Math.cos(k * Math.PI / 6))).toFixed(1)}" ry="90"/>`).join("")}</g><ellipse cx="100" cy="100" rx="90" ry="22"/><ellipse cx="100" cy="55" rx="78" ry="16"/><ellipse cx="100" cy="145" rx="78" ry="16"/><line x1="10" y1="100" x2="190" y2="100"/></g></svg>`;
   if (footer) footer.outerHTML = `
-  <footer class="footer"><div class="sdg-stripe"></div><div class="foot-globe" aria-hidden="true">${globe}</div><div class="wrap">
+  <footer class="footer"><div class="sdg-stripe"></div><div class="foot-globe" aria-hidden="true"><canvas id="footGlobe" width="800" height="800"></canvas></div><div class="wrap">
     <div class="foot-top">
       <div class="foot-brand"><a class="logo foot-logo" href="/"><span class="logo-mark">M<i>b</i></span><span>Mobin <em>Shuvro</em></span></a>
         <p class="foot-big">Let's build <em>something good</em> together.</p>
@@ -313,6 +312,30 @@
     });
     cl.addEventListener("pointerleave", () => { cl.style.setProperty("--px", 0); cl.style.setProperty("--py", 0); });
   });
+
+  /* footer globe (cobe): auto-spin only, no interaction, loads when footer is near */
+  const fg = $("#footGlobe");
+  if (fg) {
+    let started = false;
+    const start = async () => {
+      if (started) return; started = true;
+      try {
+        const { default: createGlobe } = await import("/vendor/cobe.min.js");
+        const dark = () => root.dataset.theme === "dark";
+        const opts = () => dark()
+          ? { dark: 1, baseColor: [0.16, 0.24, 0.55], markerColor: [0.97, 0.72, 0.2], glowColor: [0.3, 0.45, 0.95], mapBrightness: 10, diffuse: 1.6 }
+          : { dark: 1, baseColor: [0.55, 0.12, 0.6], markerColor: [1, 0.82, 0.48], glowColor: [0.85, 0.1, 0.5], mapBrightness: 9, diffuse: 1.5 };
+        let phi = 4.0, visible = true;
+        const g = createGlobe(fg, { devicePixelRatio: 2, width: 800, height: 800, phi, theta: 0.22, mapSamples: 14000, ...opts(),
+          markers: [{ location: [23.8103, 90.4125], size: 0.06 }] });
+        new MutationObserver(() => g.update(opts())).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+        new IntersectionObserver((es) => (visible = es[0].isIntersecting)).observe(fg);
+        const tick = () => { if (visible && !document.hidden) { if (!reduce) phi += 0.0035; g.update({ phi }); } requestAnimationFrame(tick); };
+        tick(); fg.classList.add("on");
+      } catch (e) { fg.closest(".foot-globe").remove(); }
+    };
+    new IntersectionObserver((es) => es[0].isIntersecting && start(), { rootMargin: "300px" }).observe(fg);
+  }
 
   /* gold glow following the mouse over "Shuvro" */
   $$(".shimmer").forEach((sh) => {

@@ -807,3 +807,11 @@ img.sdg-badge:hover{transform:translateY(-3px) scale(1.12)}
 @media (max-width:860px){.foot-top{grid-template-columns:1fr;gap:34px}.foot-globe{width:220px;height:220px;right:-50px;bottom:-40px}}
 @media (prefers-reduced-motion:reduce){.foot-globe svg,.foot-globe .meridians{animation:none}}
 .logo{white-space:nowrap;flex:none}
+
+/* footer cobe globe */
+.foot-globe{right:-60px!important;bottom:-90px!important;width:380px!important;height:380px!important;color:inherit!important;opacity:.85;pointer-events:none!important;-webkit-mask-image:radial-gradient(circle,#000 50%,transparent 66%);mask-image:radial-gradient(circle,#000 50%,transparent 66%)}
+.foot-globe canvas{width:100%;height:100%;opacity:0;transition:opacity 1.2s;pointer-events:none}
+.foot-globe canvas.on{opacity:1}
+.foot-globe svg{display:none}
+@media (max-width:860px){.foot-globe{width:240px!important;height:240px!important;right:-50px!important;bottom:-60px!important}}
+.foot-big em{color:#FFD27A!important;text-shadow:none!important}.footer .proud .wheel{background:#F7A81B!important}
