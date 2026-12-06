@@ -400,7 +400,6 @@ main{position:relative;z-index:1}
 .club .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
 @media (max-width:760px){.club-in{grid-template-columns:1fr;text-align:left}.club-logo{width:140px}}
 .club-bg{background:radial-gradient(900px 500px at 0% 0%,#B3194E,transparent 60%),radial-gradient(700px 500px at 100% 100%,#FF0A78,transparent 60%),radial-gradient(600px 400px at 85% 0%,#8B10D6,transparent 60%),linear-gradient(135deg,#2A0538,#15093F 45%,#4A0A6B)}
-[data-theme="dark"] .club-bg{background:radial-gradient(900px 500px at 0% 0%,#17458F,transparent 60%),radial-gradient(700px 500px at 100% 100%,#F7A81B55,transparent 60%),linear-gradient(135deg,#0C2D63,#0A1A3D)}
 
 /* ---- Mb logo ---- */
 .logo-mark{font-family:var(--f-display);font-style:normal;font-size:20px;letter-spacing:-.04em;gap:0;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:transform .4s}
@@ -585,3 +584,96 @@ img.sdg-badge:hover{transform:translateY(-3px) scale(1.12)}
 @media (max-width:1060px){.nav-links{visibility:hidden;transition:transform .35s,visibility 0s .35s}.nav-links.open{visibility:visible;transition:transform .35s}}
 @media (max-width:520px){.sdg-logo{aspect-ratio:auto!important;padding:14px 16px}.sdg-logo b{font-size:22px}}
 @media (max-width:900px) and (min-width:521px){.sdg-logo{aspect-ratio:auto!important}}
+
+/* =========== Signature club gradient =========== */
+:root{
+  --club-grad:radial-gradient(900px 500px at 0% 0%,#B3194E,transparent 60%),radial-gradient(700px 500px at 100% 100%,#FF0A78,transparent 60%),radial-gradient(600px 400px at 85% 0%,#8B10D6,transparent 60%),linear-gradient(135deg,#2A0538,#15093F 45%,#4A0A6B);
+  --club-line:linear-gradient(90deg,#B3194E,#8B10D6,#FF0A78,#B3194E);
+}
+
+/* Hero: animated aura + gradient ring around portrait */
+.portrait::before{content:"";position:absolute;inset:-12% -14%;z-index:-1;border-radius:50%;
+  background:radial-gradient(closest-side,#FF0A78 0%,transparent 70%) 10% 70%/60% 60% no-repeat,radial-gradient(closest-side,#8B10D6 0%,transparent 70%) 90% 20%/60% 60% no-repeat,radial-gradient(closest-side,#B3194E 0%,transparent 70%) 50% 50%/70% 70% no-repeat;
+  filter:blur(40px);opacity:.55;animation:aura 12s ease-in-out infinite alternate}
+@keyframes aura{0%{transform:rotate(0) scale(1)}50%{transform:rotate(25deg) scale(1.08)}100%{transform:rotate(-15deg) scale(.96)}}
+.portrait-frame::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;pointer-events:none;
+  background:conic-gradient(from var(--ang,0deg),#B3194E,#8B10D6,#FF0A78,#F7A81B,#B3194E);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ring 6s linear infinite}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes ring{to{--ang:360deg}}
+.hero-badge{position:relative}
+.hero-title{background:var(--club-line);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite;font-weight:700}
+@keyframes flow{to{background-position:300% 0}}
+[data-theme="dark"] .hero-title{background:linear-gradient(90deg,#F7B733,#4DA3FF,#FF0A78,#F7B733);background-size:300% 100%;-webkit-background-clip:text;background-clip:text}
+
+/* Stats bar in the signature gradient */
+.stats{background:var(--club-grad);border:0;color:#fff;box-shadow:0 30px 80px rgba(74,10,107,.35)}
+.stat{border-color:rgba(255,255,255,.14)!important}
+.stat .num{color:#fff!important;text-shadow:0 0 30px rgba(255,10,120,.45)!important}
+.stat .num sup{color:#FFD27A!important}
+.stat .lbl{color:rgba(255,255,255,.82)}
+.stat{transition:background .3s}
+.stat:hover{background:rgba(255,255,255,.07)}
+
+/* Footer in the signature gradient */
+.footer{background:var(--club-grad)!important}
+
+/* Primary CTA band uses it too (light theme) */
+.cta-band{background:var(--club-grad)}
+
+/* =========== Club section: alive =========== */
+.club{--mx:50%;--my:50%;--px:0;--py:0;transform-style:preserve-3d}
+.club-bg{background:var(--club-grad);background-size:140% 140%;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{0%{background-position:0% 0%}100%{background-position:100% 100%}}
+.club .spot{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(500px circle at var(--mx) var(--my),rgba(255,10,120,.35),rgba(139,16,214,.18) 35%,transparent 60%);transition:opacity .4s;opacity:0}
+.club:hover .spot{opacity:1}
+.club .blob{position:absolute;border-radius:50%;filter:blur(50px);z-index:-1;pointer-events:none;opacity:.55;mix-blend-mode:screen}
+.club .blob.b1{width:340px;height:340px;background:#FF0A78;left:-80px;bottom:-120px;animation:float1 14s ease-in-out infinite}
+.club .blob.b2{width:300px;height:300px;background:#8B10D6;right:-60px;top:-100px;animation:float2 16s ease-in-out infinite}
+.club .blob.b3{width:220px;height:220px;background:#F7A81B;right:22%;bottom:-140px;opacity:.25;animation:float1 20s ease-in-out infinite reverse}
+@keyframes float1{50%{transform:translate(80px,-60px) scale(1.15)}}
+@keyframes float2{50%{transform:translate(-90px,70px) scale(.9)}}
+.club .gear{position:absolute;z-index:-1;color:rgba(255,255,255,.07);pointer-events:none;transform:translate(calc(var(--px) * -30px),calc(var(--py) * -30px))}
+.club .gear svg{width:100%;height:100%;animation:spin 40s linear infinite}
+.club .gear.g1{width:320px;height:320px;right:-70px;bottom:-90px}
+.club .gear.g2{width:160px;height:160px;right:30%;top:-50px}
+.club .gear.g2 svg{animation-direction:reverse;animation-duration:28s}
+.club .gear.g3{width:110px;height:110px;left:34%;bottom:20px}
+.club .sparks{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.club .sparks i{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:#FFD27A;box-shadow:0 0 10px #FFD27A;opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-560px) translateX(30px);opacity:0}}
+
+.club-logo-wrap{position:relative;transform:translate(calc(var(--px) * 18px),calc(var(--py) * 18px)) rotateY(calc(var(--px) * 18deg)) rotateX(calc(var(--py) * -18deg));transition:transform .2s ease-out;transform-style:preserve-3d}
+.club-logo-wrap::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(from var(--ang,0deg),#FF0A78,#8B10D6,#F7A81B,#FF0A78);animation:ring 5s linear infinite;filter:blur(2px)}
+.club-logo-wrap::after{content:"";position:absolute;inset:-34px;border-radius:50%;background:radial-gradient(circle,rgba(255,10,120,.45),transparent 65%);z-index:-1;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.6}}
+.club-logo{position:relative;animation:bob 6s ease-in-out infinite}
+.club:hover .club-logo{transform:none}
+.club-logo img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.club-logo-wrap:hover .club-logo img{transform:scale(1.08) rotate(-4deg)}
+.club-tag{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#4A0A6B;font-weight:700;font-size:12.5px;padding:7px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:2}
+
+.club h2 .w>span{background:linear-gradient(90deg,#fff,#FFD6EA,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+.club-meta span{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);margin:0 6px 6px 0;font-size:13.5px;transition:background .3s}
+.club-meta span:hover{background:rgba(255,255,255,.22)}
+
+.club-path{position:relative;counter-reset:step}
+.club-path li{position:relative;overflow:hidden;cursor:default;opacity:0;transform:translateY(20px) scale(.96);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s,border-color .3s;transition-delay:calc(var(--d) * 110ms + .3s)}
+.club.in .club-path li{opacity:1;transform:none}
+.club-path li::before{content:"";position:absolute;inset:0;background:radial-gradient(160px circle at var(--lx,50%) var(--ly,50%),rgba(255,210,122,.35),transparent 60%);opacity:0;transition:opacity .3s}
+.club-path li:hover::before{opacity:1}
+.club-path li:hover{transform:translateY(-6px) scale(1.04)!important;border-color:rgba(255,210,122,.7);box-shadow:0 14px 40px rgba(255,10,120,.35),0 0 0 1px rgba(255,210,122,.4);transition-delay:0s}
+.club-path li.now{border-color:rgba(255,210,122,.8);background:rgba(255,210,122,.16)}
+.club-path li.now::after{content:"Now";position:absolute;top:8px;right:10px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#FFD27A;color:#4A0A6B;padding:2px 7px;border-radius:999px;animation:pulse 2.4s ease-in-out infinite}
+.club-path b,.club-path span{position:relative}
+.club-progress{height:4px;border-radius:4px;background:rgba(255,255,255,.12);margin-top:16px;overflow:hidden;max-width:640px}
+.club-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFD27A,#FF0A78,#8B10D6);border-radius:4px;transition:width 2.2s cubic-bezier(.2,.8,.2,1) .6s;box-shadow:0 0 14px rgba(255,10,120,.7)}
+.club.in .club-progress i{width:100%}
+.club-wins li{transition:transform .3s}
+.club-wins li:hover{transform:translateX(6px);color:#fff}
+.club .btn-gold{background:linear-gradient(90deg,#F7A81B,#FFD27A,#F7A81B);background-size:200% 100%;animation:flow 4s linear infinite;color:#2A0538}
+@media (prefers-reduced-motion:reduce){.club-path li{opacity:1;transform:none}.club-progress i{width:100%}}
+.portrait::before{opacity:.9;inset:-18% -20%;filter:blur(46px)}
+.portrait-frame::after{padding:4px}
+[data-theme="dark"] .portrait::before{opacity:.75}
+.portrait::before{background:conic-gradient(from 200deg,#FF0A78,#8B10D6,#4A0A6B,#B3194E,#F7A81B55,#FF0A78);inset:-8% -10% -6% -10%;border-radius:46% 54% 50% 50%/55% 50% 50% 45%;filter:blur(38px);opacity:.75}

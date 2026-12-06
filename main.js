@@ -106,19 +106,19 @@
     events: () => S.events.map((e) => `<article class="card event-card reveal"><div class="event-logo"><img src="/img/logos/${e.logo}.webp" alt="${esc(e.n)} logo" loading="lazy"></div><div class="card-body"><h3>${esc(e.n)}</h3>${e.y ? `<p>${esc(e.y)}</p>` : ""}</div></article>`).join(""),
     media: () => S.media.map((m) => `<article class="card reveal">${soon(m)}<div class="media">${ph("Press clipping")}</div><div class="card-body"><div class="meta">${esc(m.by)}</div><h3>${esc(m.t)}</h3></div></article>`).join(""),
     posts: (el) => { const n = +el.dataset.limit || 99; return S.posts.slice(0, n).map(postCard).join(""); },
-    club: (el) => { const c = S.club; const full = el.dataset.full !== undefined;
-      return `<div class="club reveal"><div class="club-bg"></div>
-      <div class="club-in"><div class="club-logo"><img src="/img/gallery/${c.logo}-600.webp" alt="${esc(c.name)} logo" width="600" height="600" loading="lazy"></div>
+    club: (el) => { const c = S.club; const full = el.dataset.full !== undefined; const W = I.wheel;
+      const sparks = Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 7.3 + 3) % 100}%;animation-duration:${6 + (i % 5) * 1.6}s;animation-delay:${(i * .9) % 7}s;transform:scale(${.5 + (i % 3) * .35})"></i>`).join("");
+      return `<div class="club reveal"><div class="club-bg"></div><div class="spot"></div><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <span class="gear g1">${W}</span><span class="gear g2">${W}</span><span class="gear g3">${W}</span><div class="sparks">${sparks}</div>
+      <div class="club-in"><div class="club-logo-wrap"><div class="club-logo"><img src="/img/gallery/${c.logo}-600.webp" alt="${esc(c.name)} logo" width="600" height="600" loading="lazy"></div><span class="club-tag">Charter member since 2021</span></div>
       <div class="club-text"><span class="eyebrow" style="color:#fff">My home club</span><h2>${esc(c.name)}</h2>
-      <p class="club-meta">${esc(c.district)} · ${esc(c.sponsor)} · Chartered ${esc(c.chartered)}</p>
+      <p class="club-meta"><span>${esc(c.district)}</span><span>${esc(c.sponsor)}</span><span>Chartered ${esc(c.chartered)}</span></p>
       ${full ? `<p class="club-story">${esc(c.story)}</p>` : ""}
-      <ol class="club-path">${c.path.map((x) => `<li><b>${esc(x.y)}</b><span>${esc(x.t)}</span></li>`).join("")}</ol>
+      <ol class="club-path">${c.path.map((x, i) => `<li style="--d:${i}"${i === c.path.length - 1 ? ' class="now"' : ""}><b>${esc(x.y)}</b><span>${esc(x.t)}</span></li>`).join("")}</ol>
+      <div class="club-progress"><i></i></div>
       ${full ? `<ul class="club-wins">${c.wins.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
       <div class="hero-ctas" style="margin-top:22px">${full ? "" : `<a class="btn btn-gold" href="/rotaract#club">The club story &rarr;</a>`}<a class="btn btn-ghost" href="${c.facebook}" target="_blank" rel="noopener">Club on Facebook</a></div>
       </div></div></div>`; },
-    rail: (el) => { const imgs = S.gallery.filter((g) => g.img); const row = +el.dataset.row; const pick = imgs.filter((_, i) => i % 2 === row).slice(0, 14);
-      const items = pick.map((g) => `<a class="rail-item" href="/gallery" aria-label="${esc(g.cap)}"><img src="/img/gallery/${g.img}-600.webp" alt="${esc(g.cap)}" loading="lazy" width="${g.w}" height="${g.h}"><span>${esc(g.cap)}</span></a>`).join("");
-      return `<div class="rail-track">${items}${items.replace(/<a /g, '<a aria-hidden="true" tabindex="-1" ')}</div>`; },
     hobbies: () => S.personal.hobbies.map((h) => `<article class="card reveal">${soon(h)}<div class="media">${h.img ? pic(h.img, h.t) : ph(h.t)}</div><div class="card-body"><h3>${esc(h.t)}</h3><p>${esc(h.d)}</p></div></article>`).join(""),
     experience: () => S.experience.map((x) => `<div class="xp"><div class="when">${esc(x.when)}${x.logo ? `<img class="xp-logo" src="/img/logos/${x.logo}.webp" alt="" loading="lazy">` : ""}</div><div><h3>${esc(x.role)}</h3><div class="at">${esc(x.at)}</div><ul>${x.pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div></div>`).join(""),
     education: () => S.education.map((x) => `<div class="xp"><div class="when">${esc(x.when)}${x.logo ? `<img class="xp-logo" src="/img/logos/${x.logo}.webp" alt="" loading="lazy">` : ""}</div><div><h3>${esc(x.role)}</h3><div class="at">${esc(x.at)}</div></div></div>`).join(""),
@@ -250,6 +250,19 @@
       b.style.transform = `translate(${((e.clientX - r.left) / r.width - .5) * 10}px, ${((e.clientY - r.top) / r.height - .5) * 8}px)`;
     }, { passive: true });
   }
+
+  /* club section: spotlight, parallax, chip glow */
+  $$(".club").forEach((cl) => {
+    if (reduce) return;
+    cl.addEventListener("pointermove", (e) => {
+      const r = cl.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      cl.style.setProperty("--mx", `${x * 100}%`); cl.style.setProperty("--my", `${y * 100}%`);
+      cl.style.setProperty("--px", (x - .5).toFixed(3)); cl.style.setProperty("--py", (y - .5).toFixed(3));
+      const li = e.target.closest(".club-path li");
+      if (li) { const lr = li.getBoundingClientRect(); li.style.setProperty("--lx", `${e.clientX - lr.left}px`); li.style.setProperty("--ly", `${e.clientY - lr.top}px`); }
+    });
+    cl.addEventListener("pointerleave", () => { cl.style.setProperty("--px", 0); cl.style.setProperty("--py", 0); });
+  });
 
   /* gold glow following the mouse over "Shuvro" */
   $$(".shimmer").forEach((sh) => {
