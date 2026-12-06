@@ -1117,3 +1117,12 @@ img.sdg-badge:hover{transform:translateY(-3px) scale(1.12)}
   .nav-links li.mn-foot .mn-soc a{width:44px;height:44px;display:grid!important;place-items:center;border-radius:12px!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.18)!important}
   .nav-links li.mn-foot a span{transform:none!important}
 }
+/* menu fix: real viewport-fixed overlay */
+html.menu-open{overflow:visible!important}
+@media (max-width:1060px){
+  html.menu-open .nav{position:fixed!important;top:0;left:0;right:0;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#060A18!important}
+  html.menu-open:not([data-theme="dark"]) .nav{background:#fff!important}
+  .nav-links{top:0!important;bottom:0;height:auto!important;padding-top:calc(var(--navh,71px) + 22px)!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;z-index:-1}
+  .nav.scrolled{--navh:61px}
+}
+@media (max-width:1060px){.nav-links{max-height:none!important}}

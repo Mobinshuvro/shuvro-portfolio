@@ -83,7 +83,19 @@
   let lastY = 0; addEventListener("scroll", () => { const y = scrollY; navEl && navEl.classList.toggle("scrolled", y > 30); lastY = y; }, { passive: true });
 
   const burger = $("#burger"), nl = $("#navlinks");
-  burger && burger.addEventListener("click", () => { const o = nl.classList.toggle("open"); burger.setAttribute("aria-expanded", o); document.documentElement.classList.toggle("menu-open", o); });
+  let menuY = 0;
+  const setMenu = (o) => {
+    if (!nl || !burger || nl.classList.contains("open") === o) return;
+    nl.classList.toggle("open", o); burger.setAttribute("aria-expanded", o);
+    const b = document.body;
+    if (o) { menuY = scrollY; document.documentElement.classList.add("menu-open"); b.style.position = "fixed"; b.style.top = -menuY + "px"; b.style.left = "0"; b.style.right = "0"; }
+    else { document.documentElement.classList.remove("menu-open"); b.style.position = b.style.top = b.style.left = b.style.right = ""; scrollTo(0, menuY); }
+  };
+  burger && burger.addEventListener("click", (e) => { e.stopPropagation(); setMenu(!nl.classList.contains("open")); });
+  nl && nl.addEventListener("click", (e) => { if (e.target.closest("a") || !e.target.closest("li")) setMenu(false); });
+  document.addEventListener("click", (e) => { if (nl && nl.classList.contains("open") && !nl.contains(e.target) && !e.target.closest(".theme-toggle")) setMenu(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  addEventListener("resize", () => { if (innerWidth > 1060) setMenu(false); });
 
   /* ---------- theme toggle (Rotaract / Rotary) ---------- */
   const root = document.documentElement;
