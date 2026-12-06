@@ -1126,3 +1126,14 @@ html.menu-open{overflow:visible!important}
   .nav.scrolled{--navh:61px}
 }
 @media (max-width:1060px){.nav-links{max-height:none!important}}
+/* menu perf: GPU-only fade/slide, no clip-path, no blur */
+@media (max-width:1060px){
+  .nav-links{clip-path:none!important;opacity:0;transform:translate3d(0,-14px,0)!important;will-change:opacity,transform;transition:opacity .28s ease,transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s!important;contain:paint}
+  .nav-links.open{opacity:1;transform:none!important;transition:opacity .28s ease,transform .32s cubic-bezier(.2,.8,.2,1)!important}
+  .mn-blob{filter:none!important;animation:none!important;opacity:.5!important}
+  .mn-blob.b1{background:radial-gradient(circle,rgba(255,46,136,.55),transparent 70%)!important}
+  .mn-blob.b2{background:radial-gradient(circle,rgba(247,168,27,.4),transparent 70%)!important}
+  .nav-links li{transform:translate3d(0,14px,0)!important;transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1)!important}
+  .nav-links.open li{transition-delay:calc(.04s + var(--i) * .03s)!important}
+  html.menu-open #heroCard canvas{visibility:hidden}
+}
