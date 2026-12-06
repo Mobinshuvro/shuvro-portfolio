@@ -815,3 +815,4 @@ img.sdg-badge:hover{transform:translateY(-3px) scale(1.12)}
 .foot-globe svg{display:none}
 @media (max-width:860px){.foot-globe{width:240px!important;height:240px!important;right:-50px!important;bottom:-60px!important}}
 .foot-big em{color:#FFD27A!important;text-shadow:none!important}.footer .proud .wheel{background:#F7A81B!important}
+.foot-globe{opacity:.55!important}

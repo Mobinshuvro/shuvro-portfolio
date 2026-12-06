@@ -323,14 +323,14 @@
         const { default: createGlobe } = await import("/vendor/cobe.min.js");
         const dark = () => root.dataset.theme === "dark";
         const opts = () => dark()
-          ? { dark: 1, baseColor: [0.16, 0.24, 0.55], markerColor: [0.97, 0.72, 0.2], glowColor: [0.3, 0.45, 0.95], mapBrightness: 10, diffuse: 1.6 }
-          : { dark: 1, baseColor: [0.55, 0.12, 0.6], markerColor: [1, 0.82, 0.48], glowColor: [0.85, 0.1, 0.5], mapBrightness: 9, diffuse: 1.5 };
-        let phi = 4.0, visible = true;
+          ? { dark: 1, baseColor: [0.14, 0.2, 0.45], markerColor: [0.97, 0.72, 0.2], glowColor: [0.18, 0.26, 0.55], mapBrightness: 6, diffuse: 1.2 }
+          : { dark: 1, baseColor: [0.42, 0.12, 0.48], markerColor: [1, 0.82, 0.48], glowColor: [0.45, 0.08, 0.32], mapBrightness: 6, diffuse: 1.2 };
+        let phi = 4.0 + (120 * Math.PI) / 180, visible = true;
         const g = createGlobe(fg, { devicePixelRatio: 2, width: 800, height: 800, phi, theta: 0.22, mapSamples: 14000, ...opts(),
           markers: [{ location: [23.8103, 90.4125], size: 0.06 }] });
         new MutationObserver(() => g.update(opts())).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
         new IntersectionObserver((es) => (visible = es[0].isIntersecting)).observe(fg);
-        const tick = () => { if (visible && !document.hidden) { if (!reduce) phi += 0.0035; g.update({ phi }); } requestAnimationFrame(tick); };
+        const tick = () => { if (visible && !document.hidden) { if (!reduce) phi -= 0.0028; g.update({ phi }); } requestAnimationFrame(tick); };
         tick(); fg.classList.add("on");
       } catch (e) { fg.closest(".foot-globe").remove(); }
     };
