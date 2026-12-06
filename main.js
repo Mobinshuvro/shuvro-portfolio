@@ -378,19 +378,33 @@
       requestAnimationFrame(() => portrait.classList.add("lanyard-on"));
       /* background watermark: fades in while the card moves */
       if (kill.motion) { let o = 0; const loop = () => { const t = Math.min(0.4, Math.max(0, kill.motion() - 0.25) * 0.2); o += (t - o) * (t > o ? 0.15 : 0.035); wm.style.opacity = o.toFixed(3); wm.style.setProperty("--wm-s", (0.96 + o * 0.06).toFixed(3)); requestAnimationFrame(loop); }; loop(); }
-      /* shake the phone to swing the card */
-      if (kill.nudge && "DeviceMotionEvent" in window && matchMedia("(pointer:coarse)").matches && !reduce) {
+      /* phone: shake to swing, tilt to change gravity (upside down = card falls up) */
+      if (kill.nudge && matchMedia("(pointer:coarse)").matches && !reduce) {
         let lastT = 0;
         const onMotion = (e) => {
           const a = e.acceleration && e.acceleration.x != null ? e.acceleration : null; if (!a) return;
           const mag = Math.hypot(a.x || 0, a.y || 0, a.z || 0), now = performance.now();
-          if (mag < 4 || now - lastT < 60) return; lastT = now;
-          const k = Math.min(mag, 30) / 30;
-          kill.nudge(-(a.x || 0) * 0.35, (a.y || 0) * 0.15, (a.x > 0 ? 1 : -1) * k * 6);
+          if (mag < 1.8 || now - lastT < 40) return; lastT = now;
+          const k = Math.min(mag, 25) / 25;
+          kill.nudge(-(a.x || 0) * 0.6, (a.y || 0) * 0.3, (a.x > 0 ? 1 : -1) * (2 + k * 10));
         };
-        const enable = () => addEventListener("devicemotion", onMotion, { passive: true });
-        if (typeof DeviceMotionEvent.requestPermission === "function") {
-          const ask = () => { DeviceMotionEvent.requestPermission().then((r) => r === "granted" && enable()).catch(() => {}); };
+        const onTilt = (e) => {
+          if (e.beta == null || !kill.setGravity) return;
+          const b = (e.beta * Math.PI) / 180, g = ((e.gamma || 0) * Math.PI) / 180;
+          let x = Math.cos(b) * Math.sin(g), y = -Math.sin(b);
+          const ang = ((screen.orientation && screen.orientation.angle) || window.orientation || 0) * Math.PI / 180;
+          const rx = x * Math.cos(ang) + y * Math.sin(ang), ry = -x * Math.sin(ang) + y * Math.cos(ang);
+          const m = Math.hypot(rx, ry);
+          if (m < 0.3) kill.setGravity(rx * m, -1 + m); else kill.setGravity(rx, ry);
+        };
+        const enable = () => { addEventListener("devicemotion", onMotion, { passive: true }); addEventListener("deviceorientation", onTilt, { passive: true }); };
+        const needAsk = typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function";
+        if (needAsk) {
+          const ask = () => {
+            const reqs = [DeviceMotionEvent.requestPermission()];
+            if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") reqs.push(DeviceOrientationEvent.requestPermission());
+            Promise.all(reqs).then((r) => r.every((x) => x === "granted") && enable()).catch(() => {});
+          };
           stage.addEventListener("touchend", ask, { once: true });
         } else enable();
       }
