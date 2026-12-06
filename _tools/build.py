@@ -166,6 +166,17 @@ home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
 <div class="grid g-3" data-render="projects"></div>
 </div></section>
 
+<section class="section" id="gallery-preview" style="overflow:hidden"><div class="wrap">
+<div class="sec-head"><div><span class="eyebrow">Gallery</span><h2 class="h-sec">Moments in <span class="it">motion</span></h2></div>
+<a class="btn btn-primary" href="/gallery">Open the gallery {ARROW}</a></div></div>
+<div class="photo-rail" data-render="rail" data-row="0"></div>
+<div class="photo-rail reverse" data-render="rail" data-row="1"></div>
+</section>
+
+<section class="section" style="padding-bottom:40px"><div class="wrap center"><span class="eyebrow">Partners &amp; clubs</span><h2 class="h-sec" style="font-size:clamp(28px,3.4vw,40px)">Working <span class="it">alongside</span></h2></div>
+<div class="marquee mt-l" data-render="partners"></div></section>
+
+
 <section class="section"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Leadership</span><h2 class="h-sec">Roles I've <span class="it">held</span></h2></div>
 <p class="lead" style="max-width:380px">Hover a card to see what each role involved.</p></div>
@@ -188,15 +199,7 @@ home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
 <div class="grid g-3" data-render="testimonials"></div>
 </div></section>
 
-<section class="section" id="gallery-preview" style="overflow:hidden"><div class="wrap">
-<div class="sec-head"><div><span class="eyebrow">Gallery</span><h2 class="h-sec">Moments in <span class="it">motion</span></h2></div>
-<a class="btn btn-primary" href="/gallery">Open the gallery {ARROW}</a></div></div>
-<div class="photo-rail" data-render="rail" data-row="0"></div>
-<div class="photo-rail reverse" data-render="rail" data-row="1"></div>
-</section>
 
-<section class="section" style="padding-bottom:40px"><div class="wrap center"><span class="eyebrow">Partners &amp; clubs</span><h2 class="h-sec" style="font-size:clamp(28px,3.4vw,40px)">Working <span class="it">alongside</span></h2></div>
-<div class="marquee mt-l" data-render="partners"></div></section>
 
 <section class="section alt"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Blog &amp; reflections</span><h2 class="h-sec">Latest <span class="it">writing</span></h2></div>

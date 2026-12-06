@@ -56,7 +56,7 @@
     </div></div></header>`;
   const footer = $("#site-footer");
   if (footer) footer.outerHTML = `
-  <footer class="footer"><div class="sdg-stripe"></div><div class="foot-globe" aria-hidden="true"><canvas id="footGlobe" width="800" height="800"></canvas></div><div class="wrap">
+  <footer class="footer"><div class="sdg-stripe"></div><div class="foot-dots" aria-hidden="true"></div><div class="foot-grid-reveal" aria-hidden="true"></div><div class="foot-globe" aria-hidden="true"><canvas id="footGlobe" width="800" height="800"></canvas></div><div class="wrap">
     <div class="foot-top">
       <div class="foot-brand"><a class="logo foot-logo" href="/"><span class="logo-mark">M<i>b</i></span><span>Mobin <em>Shuvro</em></span></a>
         <p class="foot-big">Let's build <em>something good</em> together.</p>
@@ -110,10 +110,10 @@
     socials: () => socialLinks(),
     stats: () => S.stats.map((s) => `<div class="stat"><div class="num"><span data-count="${s.n}">0</span>${s.suffix ? `<sup>${s.suffix}</sup>` : ""}</div><div class="lbl">${esc(s.label)}</div></div>`).join(""),
     timeline: () => S.timeline.map((t) => `<div class="tl-item reveal"><div class="tl-year">${t.y}</div><div class="card no-stripe"><div class="card-body"><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></div></div></div>`).join(""),
-    roles: () => S.roles.map((r) => `<article class="card role reveal" tabindex="0"><div class="card-body"><span class="lvl">${esc(r.lvl)} role</span><h3>${esc(r.title)}</h3><div class="org">${esc(r.org)}</div>${r.yrs ? `<div class="yrs">${esc(r.yrs)}</div>` : ""}<p class="more">${esc(r.more)}</p></div></article>`).join(""),
+    roles: () => S.roles.map((r) => `<article class="card role reveal" tabindex="0"><div class="card-body"><span class="lvl">${esc(r.lvl)} role</span><h3>${esc(r.title)}</h3><div class="org">${esc(r.org)}</div>${r.yrs ? `<div class="yrs">${esc(r.yrs)}</div>` : ""}<p class="more">${esc(r.more)}</p><span class="role-hint" aria-hidden="true"><i>+</i><b class="h-desk">Hover to read more</b><b class="h-tap">Tap to read more</b></span></div></article>`).join(""),
     sdgs: () => `<div class="sdg-logo"><img src="/img/sdg/sdg-wheel.webp" alt="SDG wheel" width="64" height="64"><b>17 goals.<br><span class="it">My share.</span></b><small>Tap a goal in colour to see my work on it.</small></div>` +
       SDG.map(([n, t, c]) => { const on = S.sdgWork[n]; return `<button class="sdg${on ? " on" : ""}" style="--c:${c}" data-sdg="${n}" ${on ? "" : 'aria-disabled="true" tabindex="-1"'} aria-label="SDG ${n}: ${esc(t)}"><img src="${sdgIcon(n)}" alt="SDG ${n} ${esc(t)} icon" loading="lazy" width="300" height="300"></button>`; }).join(""),
-    projects: () => S.projects.map((p) => `<article class="card reveal">${soon(p)}<div class="media">${p.img ? pic(p.img, p.title) : ph("Project photos coming soon")}</div><div class="card-body"><div class="meta"><span class="tag">${esc(p.cause)}</span></div><h3>${esc(p.title)}</h3><p><b>Problem.</b> ${esc(p.problem)}<br><b>Action.</b> ${esc(p.action)}<br><b>Result.</b> ${esc(p.result)}</p>${sdgBadges(p.sdgs)}</div></article>`).join(""),
+    projects: () => S.projects.map((p) => `<article class="card reveal">${soon(p)}<div class="media"${p.pos ? ` style="--pos:${p.pos}"` : ""}>${p.img ? pic(p.img, p.title) : ph("Project photos coming soon")}</div><div class="card-body"><div class="meta"><span class="tag">${esc(p.cause)}</span></div><h3>${esc(p.title)}</h3><p><b>Problem.</b> ${esc(p.problem)}<br><b>Action.</b> ${esc(p.action)}<br><b>Result.</b> ${esc(p.result)}</p>${sdgBadges(p.sdgs)}</div></article>`).join(""),
     causes: () => S.causes.map((c) => `<article class="card cause reveal"><div class="ico">${I[c.ico]}</div><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>${sdgBadges(c.sdgs)}</article>`).join(""),
     awards: () => S.awards.map((a) => `<article class="card award reveal"><div class="medal">${I.medal}</div><div><h3>${esc(a.t)}</h3><p>${esc(a.by)}${a.y ? " · " + a.y : ""}</p></div></article>`).join(""),
     testimonials: () => S.testimonials.map((t) => `<article class="card quote reveal">${soon(t)}<q>${esc(t.q)}</q><div class="who"><span class="av">${esc(t.who[0])}</span><div><b>${esc(t.who)}</b><span>${esc(t.role)}</span></div></div></article>`).join(""),
@@ -299,6 +299,13 @@
     };
     requestAnimationFrame(step);
   });
+
+  /* roles: tap to open on touch */
+  document.addEventListener("click", (e) => { const r = e.target.closest(".role"); if (!r) return; $$(".role.open").forEach((x) => x !== r && x.classList.remove("open")); r.classList.toggle("open"); });
+
+  /* footer grid reveal */
+  const ft = $(".footer");
+  if (ft && !reduce) ft.addEventListener("pointermove", (e) => { const r = ft.getBoundingClientRect(); ft.style.setProperty("--fx", `${e.clientX - r.left}px`); ft.style.setProperty("--fy", `${e.clientY - r.top}px`); });
 
   /* club section: spotlight, parallax, chip glow */
   $$(".club").forEach((cl) => {

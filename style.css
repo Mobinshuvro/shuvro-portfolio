@@ -816,3 +816,68 @@ img.sdg-badge:hover{transform:translateY(-3px) scale(1.12)}
 @media (max-width:860px){.foot-globe{width:240px!important;height:240px!important;right:-50px!important;bottom:-60px!important}}
 .foot-big em{color:#FFD27A!important;text-shadow:none!important}.footer .proud .wheel{background:#F7A81B!important}
 .foot-globe{opacity:.55!important}
+
+/* ===== mobile menu fix ===== */
+@media (max-width:1060px){.nav-links{position:fixed!important;left:0;right:0;top:71px;width:auto}.nav.scrolled .nav-links{top:61px}}
+
+/* ===== stats: smaller ===== */
+.stat{padding:24px 16px}
+.stat .num{font-size:clamp(36px,4vw,52px)}
+.stat .lbl{font-size:13px;margin-top:4px}
+@media (max-width:860px){.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:16px 8px;border-bottom:1px solid rgba(255,255,255,.14)}.stat:nth-child(2n){border-right:1px solid rgba(255,255,255,.14)!important}.stat:nth-child(3n){border-right:0!important}.stat:nth-child(n+4){border-bottom:0}.stat:last-child{grid-column:auto}.stat .num{font-size:30px}.stat .lbl{font-size:11.5px;line-height:1.3}.stats{grid-template-columns:repeat(3,1fr);border-radius:20px}}
+@media (max-width:860px){.stats .stat:nth-child(4),.stats .stat:nth-child(5){grid-column:span 1}.stats{grid-template-columns:repeat(6,1fr)}.stats .stat:nth-child(-n+3){grid-column:span 2}.stats .stat:nth-child(n+4){grid-column:span 3}.stats .stat:nth-child(3){border-right:0!important}.stats .stat:nth-child(4){border-right:1px solid rgba(255,255,255,.14)!important}.stats .stat:nth-child(5){border-right:0!important}}
+
+/* ===== journey: tighter ===== */
+#journey .prose{font-size:16px;line-height:1.6}
+#journey .prose p{margin-bottom:.8em}
+#journey blockquote{font-size:clamp(26px,3vw,38px);line-height:1.15}
+@media (max-width:620px){#journey .prose{font-size:15px;line-height:1.55}#journey blockquote{font-size:26px}}
+
+/* ===== club section mobile ===== */
+@media (max-width:760px){
+  .club-in{padding:34px 22px 28px;gap:30px}
+  .club-logo-wrap{width:150px;height:150px;margin:6px 0 10px 6px}
+  .club-logo{width:150px!important;height:150px}
+  .club-logo-wrap::before{inset:-8px}
+  .club-logo-wrap::after{inset:-20px}
+  .club-tag{font-size:11px;padding:5px 10px;bottom:-14px}
+  .club h2{font-size:28px}
+  .club-meta span{font-size:12px;padding:3px 9px}
+  .club-path{gap:8px}
+  .club-path li{min-width:0;padding:8px 12px;flex:1 1 calc(50% - 8px)}
+  .club-path b{font-size:18px}
+  .club-path span{font-size:12px}
+  .club .gear.g1{width:200px;height:200px}
+  .club .blob{width:200px!important;height:200px!important}
+}
+
+/* ===== events: 2 per row on phone ===== */
+@media (max-width:620px){[data-render="events"]{grid-template-columns:repeat(2,1fr)!important;gap:12px}.event-card .event-logo{height:96px;padding:12px}.event-card .event-logo img{max-height:70px}.event-card .card-body{padding:12px 14px}.event-card h3{font-size:13.5px;margin-bottom:2px}.event-card p{font-size:12px}}
+
+/* ===== project image focus ===== */
+.card .media img{object-position:var(--pos,center)}
+
+/* ===== roles: thinner + hint ===== */
+.role{min-height:0!important}
+.role .card-body{padding:20px 22px}
+.role .lvl{margin-bottom:6px}
+.role h3{margin-top:6px!important;font-size:20px!important;margin-bottom:2px}
+.role .org{font-size:17px}
+.role-hint{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--brand)}
+.role-hint i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--brand-soft);font-style:normal;font-size:15px;line-height:1;transition:transform .35s}
+.role-hint .h-tap{display:none}
+@media (hover:none){.role-hint .h-desk{display:none}.role-hint .h-tap{display:inline}}
+.role:hover .role-hint i,.role.open .role-hint i{transform:rotate(45deg)}
+.role.open .more{max-height:200px;opacity:1;margin-top:10px}
+.role.open{background:linear-gradient(180deg,var(--card),var(--brand-soft))}
+.role{cursor:pointer}
+@media (max-width:620px){.role .card-body{padding:16px 18px}.role h3{font-size:18px!important}}
+
+/* ===== footer pattern + grid reveal ===== */
+.foot-dots{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.35));mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.35))}
+.foot-grid-reveal{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .4s;
+  background-image:linear-gradient(rgba(255,210,122,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(255,210,122,.55) 1px,transparent 1px);background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(220px circle at var(--fx,50%) var(--fy,50%),#000,transparent 70%);mask-image:radial-gradient(220px circle at var(--fx,50%) var(--fy,50%),#000,transparent 70%)}
+.footer:hover .foot-grid-reveal{opacity:.7}
+.footer::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(500px circle at var(--fx,-999px) var(--fy,-999px),rgba(255,10,120,.18),transparent 60%)}
+.footer .wrap{position:relative;z-index:1}

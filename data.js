@@ -97,7 +97,7 @@ window.SITE = {
       problem: "Polio is nearly gone, but awareness and vaccination still need constant public support to keep Bangladesh polio-free.", action: "Rotaract Club of Dhaka Dynamic joined forces with Rotaract Clubs of Dhaka Udayan, Dhaka Paragon and Dhaka Community Medical College for a rally at BUBT on 24 October 2026.", result: "Four clubs, one message: Together for a Polio-Free Bangladesh. Immunize today, healthier children, brighter tomorrows." },
     { title: "Be Clean: Supporting the Environment", cause: "Environment", sdgs: [11, 12, 13], img: "be-clean-team",
       problem: "Litter and plastic waste piling up in shared public spaces.", action: "Rotaract Club of Dhaka Dynamic implemented the clean-up drive initiated by Rotary Club of Dhaka Dynamic, with Rotarians and Rotaractors working side by side.", result: "Bags of waste collected and a public message: go green, breathe clean. Full numbers to be added." },
-    { title: "Rotasia 2023: Building Bridges Across South Asia", cause: "International understanding", sdgs: [16, 17], img: "rotasia-nepal-kopundol",
+    { title: "Rotasia 2023: Building Bridges Across South Asia", cause: "International understanding", sdgs: [16, 17], img: "rotasia-nepal-kopundol", pos: "center 22%",
       problem: "Clubs in different countries rarely get to work together or learn from each other.", action: "Served as a Co-ordinator of Rotasia Bangladesh 2023 in Cox's Bazar, hosted by Districts 3281 and 3282, and exchanged official club letterheads with Rotaract clubs from Nepal, Sri Lanka and India.", result: "New partner clubs, including Rotaract Club of Kopundol (Nepal) and Rotaract Club of Geetanjali Kolkata (India), and friendships across borders." }
   ],
 
