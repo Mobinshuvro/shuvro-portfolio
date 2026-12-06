@@ -130,9 +130,11 @@
     speakingUp: () => S.speaking.upcoming.length ? S.speaking.upcoming.map((s) => `<article class="card cause"><h3>${esc(s.t)}</h3><p>${esc(s.when)}</p></article>`).join("")
       : `<article class="card cause"><span class="soon">Coming soon</span><h3>No public events announced yet</h3><p>Want him at yours? Send an invite below.</p></article>`
   };
+  const unsp = (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&h=${Math.round(w * .525)}&q=72`;
+  window.unsp = unsp;
   function postCard(p) {
     const d = new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-    return `<a class="card post-card reveal" href="/blog/${p.slug}" data-search="${esc((p.title + " " + p.excerpt + " " + p.cat).toLowerCase())}"><div class="media"><img src="/blogs/opt/blog-${p.n}-600.webp" srcset="/blogs/opt/blog-${p.n}-600.webp 600w, /blogs/opt/blog-${p.n}-1200.webp 1200w" sizes="(max-width:620px) 92vw, 380px" alt="${esc(p.title)}" width="600" height="315" loading="lazy"></div><div class="card-body"><div class="meta"><span class="tag">${esc(p.cat)}</span><span>${d}</span><span>${p.read} min read</span></div><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p></div></a>`;
+    return `<a class="card post-card reveal" href="/blog/${p.slug}" data-search="${esc((p.title + " " + p.excerpt + " " + p.cat).toLowerCase())}"><div class="media">${p.photo ? `<img src="${unsp(p.photo, 700)}" srcset="${unsp(p.photo, 700)} 700w, ${unsp(p.photo, 1200)} 1200w" sizes="(max-width:620px) 92vw, 380px" alt="${esc(p.title)}" width="700" height="368" loading="lazy" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/blogs/opt/blog-${p.n}-600.webp'">` : `<img src="/blogs/opt/blog-${p.n}-600.webp" srcset="/blogs/opt/blog-${p.n}-600.webp 600w, /blogs/opt/blog-${p.n}-1200.webp 1200w" sizes="(max-width:620px) 92vw, 380px" alt="${esc(p.title)}" width="600" height="315" loading="lazy">`}</div><div class="card-body"><div class="meta"><span class="tag">${esc(p.cat)}</span><span>${d}</span><span>${p.read} min read</span></div><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p></div></a>`;
   }
   window.postCard = postCard;
 
@@ -201,6 +203,13 @@
   const bs = $("#blogSearch");
   bs && bs.addEventListener("input", () => { const q = bs.value.trim().toLowerCase();
     $$("#postGrid .post-card").forEach((c) => (c.style.display = c.dataset.search.includes(q) ? "" : "none")); });
+
+  /* Stock cover on post pages */
+  const cov = $(".article .cover img");
+  if (cov) { const slug = location.pathname.split("/").pop().replace(/\.html$/, ""); const p = S.posts.find((x) => x.slug === slug);
+    if (p && p.photo) { const fb = cov.getAttribute("src"); cov.onerror = () => { cov.onerror = null; cov.removeAttribute("srcset"); cov.src = fb; };
+      cov.srcset = `${unsp(p.photo, 800)} 800w, ${unsp(p.photo, 1400)} 1400w`; cov.src = unsp(p.photo, 1400);
+      cov.insertAdjacentHTML("afterend", '<span class="credit">Photo: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span>'); } }
 
   /* Keep reading (on posts) */
   const kr = $("#keepReading");

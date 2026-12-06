@@ -333,15 +333,15 @@ window.SITE = {
   },
 
   posts: [
-    { slug: "5-leadership-lessons-from-rotaract", title: "From Club Service Director to President: 5 Leadership Lessons from Rotaract", cat: "Leadership", date: "2026-12-06", read: 5, n: 1,
+    { slug: "5-leadership-lessons-from-rotaract", photo: "photo-1790725673687-e1641269f06c", title: "From Club Service Director to President: 5 Leadership Lessons from Rotaract", cat: "Leadership", date: "2026-12-06", read: 5, n: 1,
       excerpt: "Five years, five roles, and the lessons that only come from leading volunteers who don't have to show up." },
-    { slug: "what-is-ryla", title: "What Is RYLA, and Why Every Young Leader Should Apply", cat: "Rotary programs", date: "2026-12-05", read: 5, n: 2,
+    { slug: "what-is-ryla", photo: "photo-1591115765373-5207764f72e7", title: "What Is RYLA, and Why Every Young Leader Should Apply", cat: "Rotary programs", date: "2026-12-05", read: 5, n: 2,
       excerpt: "Rotary's youth leadership program is one of the best free leadership trainings a young person can get. Here's how it works." },
-    { slug: "dengue-awareness-bangladesh", title: "Dengue in Bangladesh: Why Awareness Projects Still Matter", cat: "Community health", date: "2026-12-04", read: 5, n: 3,
+    { slug: "dengue-awareness-bangladesh", photo: "photo-1707943768453-7850f916ebde", title: "Dengue in Bangladesh: Why Awareness Projects Still Matter", cat: "Community health", date: "2026-12-04", read: 5, n: 3,
       excerpt: "2023 was Bangladesh's worst dengue year on record. Volunteers can't fix that alone, but awareness work still saves lives." },
-    { slug: "ai-personalization-research", title: "AI Personalization Isn't Enough: What My Research Found", cat: "Marketing research", date: "2026-12-03", read: 5, n: 4,
+    { slug: "ai-personalization-research", photo: "photo-1551288049-bebda4e38f71", title: "AI Personalization Isn't Enough: What My Research Found", cat: "Marketing research", date: "2026-12-03", read: 5, n: 4,
       excerpt: "My study on AI-based content marketing found something marketers don't want to hear, and one result they should." },
-    { slug: "rotary-areas-of-focus-sdgs", title: "Rotary's 7 Areas of Focus and the SDGs: A Map for Young Volunteers", cat: "SDGs", date: "2026-12-02", read: 5, n: 5,
+    { slug: "rotary-areas-of-focus-sdgs", photo: "photo-1589519160732-57fc498494f8", title: "Rotary's 7 Areas of Focus and the SDGs: A Map for Young Volunteers", cat: "SDGs", date: "2026-12-02", read: 5, n: 5,
       excerpt: "How Rotary's seven causes line up with the UN's 17 goals, and how to use that map to plan better projects." }
   ]
 };
