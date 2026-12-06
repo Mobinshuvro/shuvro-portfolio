@@ -370,3 +370,12 @@ main{position:relative;z-index:1}
 .sdg-logo b{font-size:clamp(18px,1.9vw,26px)}
 .sdg-logo small{font-size:11.5px}
 @media (max-width:900px) and (min-width:521px){.sdg-logo{grid-column:span 3;aspect-ratio:auto}}
+.float-card.two{top:46%;bottom:auto}
+.float-card.three{left:-28px;bottom:6%;animation-delay:-1.5s}
+@media (max-width:860px){
+  .float-card{font-size:11.5px;padding:8px 12px;gap:8px}
+  .float-card b{font-size:21px}
+  .float-card.two{display:none}
+  .float-card.one{top:auto;bottom:22%;left:-8px}
+  .float-card.three{bottom:4%;left:auto;right:-8px}
+}

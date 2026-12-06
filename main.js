@@ -147,7 +147,7 @@
   const gl = $("#galleryList");
   if (gl) {
     const fb = $("#galFilters");
-    fb.innerHTML = ["All", "Projects", "Events", "Awards"].map((c, i) => `<button class="chip${i ? "" : " on"}" data-f="${c}">${c}</button>`).join("");
+    fb.innerHTML = ["All", ...new Set(S.gallery.map((g) => g.cat))].map((c, i) => `<button class="chip${i ? "" : " on"}" data-f="${c}">${c}</button>`).join("");
     const hs = [260, 340, 220, 300, 380, 240];
     const draw = (f) => { gl.innerHTML = S.gallery.filter((g) => f === "All" || g.cat === f).map((g, i) =>
       `<button class="g-item" data-lb="${esc(g.cap)}" data-full="${g.img ? `/img/gallery/${g.img}-1200.webp` : ""}">${g.img ? `<img src="/img/gallery/${g.img}-600.webp" srcset="/img/gallery/${g.img}-600.webp 600w, /img/gallery/${g.img}-1200.webp 1200w" sizes="(max-width:620px) 92vw, 380px" alt="${esc(g.cap)}" width="${g.w}" height="${g.h}" loading="lazy">` : `<div class="ph" style="height:${hs[i % hs.length]}px">${I.image}<span>${esc(g.cat)} photo coming soon</span></div>`}<span class="cap">${esc(g.cap)}</span></button>`).join(""); };

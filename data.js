@@ -47,7 +47,7 @@ window.SITE = {
   timeline: [
     { y: "2021", t: "Joined the Rotaract movement", d: "Club Service Director, Rotaract Club of Dhaka Commerce College. Finished HSC at Dhaka Commerce College." },
     { y: "2022", t: "Stepped up to district level", d: "Cultural Committee Member, Rotaract District 3281. Started as Sales & Marketing Executive at Square Electronics." },
-    { y: "2023", t: "Club President", d: "President of Rotaract Club of Dhaka Dynamic, launching the year on 28 July 2023. Liaison Officer at Debut 2023, the 39th Rotaract District Installation. Attended Rotasia 2023." },
+    { y: "2023", t: "Mr. Conference, then Club President", d: "Named Best Promising Rotaractor 2022-23 and Mr. Conference 2023 at Delight, the 39th Rotaract District Conference. Represented District 3281 at Rotasia Bangladesh 2023, exchanging letterheads with clubs from Nepal, Sri Lanka and India. Attended Dikkha 2.0, the 40th District Training Assembly. President of Rotaract Club of Dhaka Dynamic, launching the year on 28 July 2023. Liaison Officer at Debut 2023, the 39th Rotaract District Installation." },
     { y: "2024", t: "RYLA Best Camper, and a business", d: "Named Best Camper at RYLA 2024 (27-29 Jan, Team Marine). Joined the Dhaka Paramount club conference in June. IPP & Membership Chair. Founded Electro Tech Inc." },
     { y: "2025", t: "Supply chain credentials", d: "Certified Supply Chain Analyst (ISCEA). Scholarship winner, ISCEA Global Case Competition. Rotaract Learning Facilitator." },
     { y: "2026", t: "Graduate and global learner", d: "BBA in Marketing, BUBT. Selected for Harvard Business School's Aspire Leaders Program. IELTS 7.5, now teaching IELTS." }
@@ -57,19 +57,20 @@ window.SITE = {
   sdgWork: {
     1:  ["Blanket Distribution Projects for winter relief"],
     3:  ["Dengue Awareness Project"],
-    4:  ["Rotaract learning sessions for members", "IELTS teaching"],
+    4:  ["Rotaract learning sessions for members", "Dikkha 2.0 district training assembly", "IELTS teaching"],
     11: ["Be Clean: Supporting the Environment, public clean-up drive"],
     12: ["Be Clean waste collection and anti-pollution message"],
     13: ["Be Clean: Supporting the Environment"],
-    17: ["Debut 2023, 39th Rotaract District Installation (Liaison Officer)", "Cultural Exchange Program with Nepal", "50+ community and international projects with partner clubs"]
+    16: ["Rotasia 2023: friendship exchanges with clubs from Nepal, Sri Lanka and India"],
+    17: ["Rotasia Bangladesh 2023, letterhead exchanges with partner clubs abroad", "Debut 2023, 39th Rotaract District Installation (Liaison Officer)", "50+ community and international projects with partner clubs"]
   },
 
   /* Featured projects: placeholders until details arrive */
   projects: [
     { title: "Be Clean: Supporting the Environment", cause: "Environment", sdgs: [11, 12, 13], img: "be-clean-team",
       problem: "Litter and plastic waste piling up in shared public spaces.", action: "Rotaract Club of Dhaka Dynamic implemented the clean-up drive initiated by Rotary Club of Dhaka Dynamic, with Rotarians and Rotaractors working side by side.", result: "Bags of waste collected and a public message: go green, breathe clean. Full numbers to be added." },
-    { title: "Featured project", cause: "Health", sdgs: [3], placeholder: true,
-      problem: "Problem to be added.", action: "What he did, to be added.", result: "Result to be added." },
+    { title: "Rotasia 2023: Building Bridges Across South Asia", cause: "International understanding", sdgs: [16, 17], img: "rotasia-nepal-kopundol",
+      problem: "Clubs in different countries rarely get to work together or learn from each other.", action: "Represented RI District 3281 at Rotasia Bangladesh 2023 in Cox's Bazar and exchanged official club letterheads with Rotaract clubs from Nepal, Sri Lanka and India.", result: "New partner clubs, including Rotaract Club of Kopundol (Nepal) and Rotaract Club of Geetanjali Kolkata (India), and friendships across borders." },
     { title: "Featured project", cause: "Poverty relief", sdgs: [1], placeholder: true,
       problem: "Problem to be added.", action: "What he did, to be added.", result: "Result to be added." }
   ],
@@ -80,9 +81,10 @@ window.SITE = {
     { title: "Debut 2023, 39th Rotaract District Installation", org: "Rotaract District 3281", cause: "Club & leadership", sdgs: [17], yrs: "14 July 2023", img: "debut-2023", did: "Liaison Officer for Rotaract Club of Dhaka Dynamic at the district installation in Narayanganj." },
     { title: "Dengue Awareness Project", org: "Rotaract Club of Dhaka Dynamic", cause: "Health", sdgs: [3], yrs: "", did: "Community awareness on dengue prevention. Details coming soon.", placeholder: true },
     { title: "Blanket Distribution Projects", org: "Rotaract Club of Dhaka Dynamic", cause: "Poverty relief", sdgs: [1], yrs: "", did: "Winter blanket drives for people in need. Details coming soon.", placeholder: true },
-    { title: "Cultural Exchange Program with Nepal", org: "Rotaract Club of Dhaka Dynamic", cause: "International understanding", sdgs: [17, 16], yrs: "", did: "International exchange with Rotaractors from Nepal. Details coming soon.", placeholder: true },
+    { title: "Rotasia 2023: Exchange with Nepal, Sri Lanka & India", org: "Rotasia Bangladesh 2023, Rotaract South Asia MDIO", cause: "International understanding", sdgs: [17, 16], yrs: "2023", img: "rotasia-srilanka-letterhead", did: "Exchanged club letterheads with Rotaract Club of Kopundol (Nepal), a Sri Lankan club and Rotaract Club of Geetanjali Kolkata (India) at the biggest South Asian Rotaract conference." },
     { title: "Ecclesia, Club Installation & Charter Day", org: "Rotaract Club of Dhaka Dynamic", cause: "Club & leadership", sdgs: [17], yrs: "", img: "ecclesia-souvenir-launch", did: "Club installation and charter day celebration, including the souvenir launch." },
     { title: "Rotaract Learning Facilitator", org: "Rotaract Club of Dhaka Dynamic", cause: "Education", sdgs: [4], yrs: "2025 - Present", did: "Trains members on Rotaract knowledge and project leadership." },
+    { title: "Dikkha 2.0, 40th District Training Assembly", org: "Rotaract District 3281", cause: "Education", sdgs: [4, 17], yrs: "2023", img: "dikkha-team", did: "Took part in the district's leadership training assembly in Cox's Bazar." },
     { title: "Interviews with international personnel", org: "Rotaract", cause: "International understanding", sdgs: [17], yrs: "", did: "Held interviews with international guests and leaders.", placeholder: true }
   ],
 
@@ -99,7 +101,8 @@ window.SITE = {
 
   awards: [
     { t: "RYLA Best Camper", by: "RI District 3281", y: "2024" },
-    { t: "Best Promising Rotaractor", by: "Rotaract Conference Delight", y: "" },
+    { t: "Best Promising Rotaractor 2022-23", by: "Delight, 39th Rotaract District Conference, D3281", y: "2023" },
+    { t: "Mr. Conference 2023", by: "Delight & Rotaract District Award Excellence", y: "2023" },
     { t: "Dynamic Achiever", by: "Rotaract Club of Dhaka Dynamic", y: "" },
     { t: "Scholarship Winner", by: "ISCEA Global Case Competition", y: "2025" },
     { t: "Aspire Leaders Program (ALP'26)", by: "Harvard Business School", y: "2026" },
@@ -124,6 +127,26 @@ window.SITE = {
   ],
 
   gallery: [
+    { cat: "Awards", img: "delight-best-promising", w: 1280, h: 1280, cap: "Best Promising Rotaractor 2022-23, Delight, 39th Rotaract District Conference" },
+    { cat: "International", img: "rotasia-nepal-kopundol", w: 1536, h: 2048, cap: "Letterhead exchange with Rotaract Club of Kopundol, Nepal, at Rotasia 2023" },
+    { cat: "Awards", img: "mr-conference-award", w: 960, h: 960, cap: "Crowned Mr. Conference 2023 at Delight" },
+    { cat: "International", img: "rotasia-srilanka-letterhead", w: 1536, h: 2048, cap: "Letterhead exchange with a Sri Lankan Rotaract club, Rotasia 2023" },
+    { cat: "Events", img: "podium-speech", w: 800, h: 800, cap: "Speaking at a Rotaract Club of Dhaka Dynamic event" },
+    { cat: "International", img: "rotasia-kolkata-letterhead", w: 1536, h: 2048, cap: "Letterhead exchange with Rotaract Club of Geetanjali Kolkata, India" },
+    { cat: "Events", img: "rotasia-stage-3281", w: 1156, h: 867, cap: "Representing RI District 3281 at Rotasia Bangladesh 2023" },
+    { cat: "International", img: "rotasia-nepal-delegate", w: 1536, h: 2048, cap: "With a Nepali delegate at Rotasia Bangladesh 2023" },
+    { cat: "Awards", img: "mr-conference-night", w: 1440, h: 1440, cap: "Mr. Conference, Rotaract District Award Excellence RY 2022-23" },
+    { cat: "Events", img: "dikkha-stage", w: 1200, h: 1200, cap: "On stage at Dikkha 2.0, the 40th Rotaract District Training Assembly 2023" },
+    { cat: "International", img: "rotasia-srilanka-flag", w: 736, h: 1000, cap: "Exchanging flags and letterheads with Sri Lankan Rotaractors" },
+    { cat: "Events", img: "delight-debut-flyer-launch", w: 2048, h: 1536, cap: "Launching the Debut 2023 flyer at Delight" },
+    { cat: "Events", img: "dikkha-team", w: 1440, h: 1440, cap: "With fellow Rotaractors at Dikkha 2.0, Cox's Bazar" },
+    { cat: "International", img: "rotasia-delegates", w: 1200, h: 1600, cap: "Meeting delegates from across South Asia at Rotasia 2023" },
+    { cat: "Events", img: "dikkha-backdrop", w: 1440, h: 1440, cap: "Dikkha 2.0, 40th Rotaract District Training Assembly" },
+    { cat: "Events", img: "delight-flyer", w: 1536, h: 2048, cap: "Promoting Debut 2023 at the Delight conference" },
+    { cat: "International", img: "rotasia-selfie", w: 736, h: 1000, cap: "Fellowship night at Rotasia Bangladesh 2023" },
+    { cat: "Events", img: "dikkha-rotarians", w: 1440, h: 1440, cap: "With Rotary leaders at Dikkha 2.0" },
+    { cat: "Events", img: "delight-debut-promo", w: 1536, h: 2048, cap: "Debut 2023 promotion with fellow Rotaractors" },
+    { cat: "Events", img: "with-rotarian", w: 960, h: 960, cap: "With a Rotary leader at a district event" },
     { cat: "Awards", img: "ryla-best-camper-award", w: 1440, h: 960, cap: "Receiving the RYLA Best Camper award, RYLA 2024, District 3281" },
     { cat: "Projects", img: "be-clean-team", w: 1200, h: 1200, cap: "Be Clean environment project with Rotarians and Rotaractors" },
     { cat: "Events", img: "ryla-team-marine", w: 2048, h: 1536, cap: "Team Marine at RYLA 2024, CCULB Resort" },
@@ -159,7 +182,7 @@ window.SITE = {
     { t: "Interview", by: "Outlet to be added", placeholder: true }
   ],
 
-  partners: ["Rotaract Club of Dhaka Dynamic", "Rotaract District 3281", "Rotary District 3281", "Rotary Club of Dhaka Dynamic", "Rotary Club of Dhaka MahaNagar", "Rotaract Club of Dhaka Paramount", "Rotaract Club of Dhaka Commerce College", "Leo Club of Dhaka Greenbay", "BUBT Business Club", "ISCEA"],
+  partners: ["Rotaract Club of Dhaka Dynamic", "Rotaract District 3281", "Rotary District 3281", "Rotary Club of Dhaka Dynamic", "Rotary Club of Dhaka MahaNagar", "Rotaract Club of Dhaka Paramount", "Rotaract Club of Dhaka Commerce College", "Leo Club of Dhaka Greenbay", "BUBT Business Club", "Rotaract South Asia MDIO", "Rotaract Club of Kopundol, Nepal", "Rotaract Club of Geetanjali Kolkata", "Rotaract Club of Eskaton North", "ISCEA"],
 
   speaking: {
     past: [
@@ -168,7 +191,9 @@ window.SITE = {
       { t: "Debut 2023, District Installation", role: "Liaison Officer", y: "14 July 2023" },
       { t: "Rotaract Club Assembly", role: "Host", y: "" },
       { t: "Interviews with international guests", role: "Interviewer", y: "" },
-      { t: "Rotaract learning sessions", role: "Facilitator", y: "2025 - Present" }
+      { t: "Rotaract learning sessions", role: "Facilitator", y: "2025 - Present" },
+      { t: "Rotasia Bangladesh 2023", role: "District 3281 delegate", y: "2023" },
+      { t: "Delight, 39th Rotaract District Conference", role: "Mr. Conference 2023", y: "2023" }
     ],
     upcoming: []
   },
