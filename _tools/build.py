@@ -125,7 +125,7 @@ home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
 <blockquote>"I came for the projects. I stayed for the <em>people</em>, and for who they helped me become."</blockquote></div>
 <div class="prose reveal">
 <p>It started in 2021 at Dhaka Commerce College, when a friend pulled me into a Rotaract meeting. I took the role of Club Service Director almost by accident, and found out that keeping a team of volunteers together is a skill of its own.</p>
-<p>A year later I was on the Cultural Committee of Rotaract District 3281, meeting Rotaractors from clubs across the district. In 2023 I was named Best Promising Rotaractor and Mr. Conference at the district conference, met Rotaractors from Nepal, Sri Lanka and India at Rotasia, and became President of the Rotaract Club of Dhaka Dynamic, leading the board through a full year of service.</p>
+<p>A year later I was on the Cultural Committee of Rotaract District 3281, meeting Rotaractors from clubs across the district. In 2023 I was named Best Promising Rotaractor and Mr. Conference at the district conference, helped coordinate Rotasia Bangladesh, welcoming Rotaractors from Nepal, Sri Lanka and India, and became President of the Rotaract Club of Dhaka Dynamic, leading the board through a full year of service.</p>
 <p>Since then: RYLA, where I was named Best Camper, a year as Immediate Past President and Membership Chair, and now Learning Facilitator, helping new members find their own way in. More than 50 projects later, Rotaract is still the place where I learn the most.</p>
 <a class="btn btn-ghost" href="/rotaract" style="margin-top:8px">Full timeline {ARROW}</a></div>
 </div></section>
