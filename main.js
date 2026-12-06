@@ -234,6 +234,31 @@
   if (kr) { const cur = kr.dataset.slug; kr.innerHTML = S.posts.filter((p) => p.slug !== cur).slice(0, 3).map(postCard).join(""); }
 
 
+  /* ---------- section entrance + title styles ---------- */
+  if (!reduce) {
+    const styles = ["rise", "blur", "flip", "slide"];
+    $$("main > section").forEach((sec, i) => {
+      if (sec.classList.contains("hero")) return;
+      sec.classList.add("fx");
+      const t = sec.querySelector(".h-sec, .page-head h1, .club h2, .cta-band h2");
+      if (t) t.dataset.anim = sec.classList.contains("page-head") ? "letters" : styles[i % styles.length];
+      $$(".grid, .rota-photos, .stats, .club-path, .sdg-grid, .filters, .hero-socials, .skills, .timeline", sec).forEach((g) =>
+        [...g.children].forEach((c, k) => c.style.setProperty("--d", Math.min(k, 12))));
+    });
+    /* page titles: split into letters for a cascade */
+    $$("[data-anim='letters']").forEach((h) => {
+      let n = 0;
+      const walk = (node) => [...node.childNodes].forEach((c) => {
+        if (c.nodeType === 3) {
+          const f = document.createDocumentFragment();
+          [...c.textContent].forEach((ch) => { if (ch === " ") { f.append(" "); return; } const sp = document.createElement("span"); sp.className = "ch"; sp.textContent = ch; sp.style.setProperty("--c", n++); f.append(sp); });
+          c.replaceWith(f);
+        } else if (c.nodeType === 1) walk(c);
+      });
+      walk(h); h.classList.add("lettered");
+    });
+  }
+
   /* ---------- text animation: split titles into words ---------- */
   if (!reduce) {
     const splitEl = (el) => {
@@ -253,7 +278,7 @@
       });
       walk(el); el.classList.add("split");
     };
-    $$(".hero h1, .h-sec, .page-head h1, .article h1, .club h2, .cta-band h2").forEach(splitEl);
+    $$(".hero h1, .h-sec, .page-head h1, .article h1, .club h2, .cta-band h2").forEach((h) => { if (!h.classList.contains("lettered")) splitEl(h); });
   }
 
   /* ---------- 3D tilt + glare on cards ---------- */
@@ -411,8 +436,8 @@
   }
 
   /* Reveal + counters */
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; e.target.classList.add("in"); io.unobserve(e.target); }), { rootMargin: "0px 0px -8% 0px" });
-  $$(".reveal, .split").forEach((el) => io.observe(el));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; e.target.classList.add("in"); io.unobserve(e.target); }), { rootMargin: "0px 0px -12% 0px", threshold: 0.05 });
+  $$(".reveal, .split, .fx, .lettered, .eyebrow").forEach((el) => io.observe(el));
   const fmt = (n) => n.toLocaleString("en-US");
   const co = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; co.unobserve(e.target);
     const el = e.target, end = +el.dataset.count; if (reduce) { el.textContent = fmt(end); return; }
