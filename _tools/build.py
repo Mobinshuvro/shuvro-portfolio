@@ -49,6 +49,7 @@ def head(title, desc, path, ld=None, og="/img/og.jpg", ogtype="website"):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="/style.css?v={VER}">
+{'<link rel="modulepreload" href="/vendor/lanyard.min.js"><link rel="preload" as="image" href="/img/lanyard/card-front.webp">' if path == "/" else ""}
 <script>try{{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
 {ld_html}
 </head>
@@ -129,10 +130,7 @@ home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
 <div class="hero-ctas"><a class="btn btn-primary" href="/contact">Contact me {ARROW}</a><a class="btn btn-ghost" href="#work">See my work</a></div>
 <div class="hero-socials" data-render="socials"></div>
 </div>
-<div class="portrait reveal"><div class="portrait-frame"><div class="portrait-ph">S</div><div data-photo style="position:absolute;inset:0"><img src="/img/shuvro-600.webp" srcset="/img/shuvro-600.webp 600w, /img/shuvro-1200.webp 1200w" sizes="(max-width:860px) 340px, 440px" alt="Portrait of Abu Tauhid Md. Mobin Shuvro, Rotaractor from Dhaka, wearing the Rotaract President's collar" width="600" height="750" fetchpriority="high" decoding="async"></div><div class="sdg-stripe"></div></div>
-<div class="float-card one"><b>50+</b>community &amp;<br>international projects</div>
-<div class="float-card three"><b>'23</b>Mr. Conference &amp;<br>Best Promising Rotaractor</div>
-<div class="float-card two"><b>P</b>Club President,<br>RAC Dhaka Dynamic</div></div>
+<div class="portrait lanyard-on" id="heroCard"><noscript><img src="/img/lanyard/card-front.webp" alt="Rotaract ID card of Abu Tauhid Md. Mobin Shuvro, Rotaract Club of Dhaka Dynamic" width="1024" height="1536" style="width:70%;margin:0 auto;border-radius:16px"></noscript></div>
 </div></section>
 
 <section class="section" style="padding-top:0;padding-bottom:0"><div class="wrap"><div class="stats reveal" data-render="stats"></div></div></section>

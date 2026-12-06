@@ -921,3 +921,13 @@ img.sdg-badge:hover{transform:translateY(-3px) scale(1.12)}
 [data-theme="dark"] .lanyard-wm{mix-blend-mode:screen;background:linear-gradient(100deg,#F7B733,#4DA3FF 55%,#FF0A78);-webkit-background-clip:text;background-clip:text}
 @media (max-width:860px){.lanyard-wm .wm-a{font-size:96px}.lanyard-wm .wm-b{font-size:38px}}
 .portrait:not(.lanyard-on) .lanyard-wm{display:none}
+
+/* ---- hero card only ---- */
+#heroCard{aspect-ratio:4/5;max-width:440px;width:100%;justify-self:end;position:relative}
+#heroCard .lanyard-stage{opacity:0;transition:opacity .5s ease}
+#heroCard.ready .lanyard-stage{opacity:1}
+#heroCard::after{content:var(--lan-hint,"Drag to swing · tap to flip")}
+#heroCard.no-gl::after{display:none}
+#heroCard .card-flat{width:70%;margin:6% auto 0;display:block;border-radius:16px;box-shadow:var(--shadow-hover);transform:rotate(-3deg)}
+@media (pointer:coarse){#heroCard{--lan-hint:"Drag, tap, shake or tilt your phone"}}
+@media (max-width:860px){#heroCard{justify-self:center;max-width:340px;order:-1;margin-bottom:30px}}

@@ -233,8 +233,6 @@
   const kr = $("#keepReading");
   if (kr) { const cur = kr.dataset.slug; kr.innerHTML = S.posts.filter((p) => p.slug !== cur).slice(0, 3).map(postCard).join(""); }
 
-  /* Hero photo */
-  $$("[data-photo]").forEach((el) => { if (el.querySelector("img")) return; if (S.photo) el.innerHTML = `<img src="${S.photo}" srcset="${S.photoSmall} 600w, ${S.photo} 1200w" sizes="(max-width:860px) 340px, 440px" alt="Portrait of ${esc(S.name)}" width="600" height="750" fetchpriority="high" onerror="this.remove()">`; });
 
   /* ---------- text animation: split titles into words ---------- */
   if (!reduce) {
@@ -359,57 +357,57 @@
     sh.addEventListener("pointerleave", () => sh.classList.remove("hot"));
   });
 
-  /* ---------- hero lanyard (3D ID card) ---------- */
-  const portrait = $(".hero .portrait");
-  const canGL = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } })();
-  if (portrait && S.heroMode === "lanyard" && canGL) {
-    const wm = document.createElement("div"); wm.className = "lanyard-wm"; wm.setAttribute("aria-hidden", "true");
-    wm.innerHTML = '<span class="wm-a">Dynamic</span><span class="wm-b">NFC Card</span>';
-    portrait.append(wm);
-    const stage = document.createElement("div"); stage.className = "lanyard-stage"; stage.setAttribute("aria-label", "3D Rotaract ID card of Mobin Shuvro. Drag to swing it, tap to flip it.");
-    portrait.append(stage);
-    const go = () => import("/vendor/lanyard.min.js").then(({ mountLanyard }) => {
-      const kill = mountLanyard(stage, {
-        frontImage: "/img/lanyard/card-front.webp", backImage: "/img/lanyard/card-back.webp", strapImage: "/img/lanyard/strap.webp",
-        cardColor: "#F8F7FA", finish: "glossy", cornerRadius: 0.25, size: innerWidth < 860 ? 0.62 : 0.74, strapLength: 0.24, strapWidth: 0.75,
-        strapColor: "#000000", metal: "silver", breeze: reduce ? 0 : 0.18, damping: 0.72, intro: false, anchor: "center"
-      });
-      if (!kill) { stage.remove(); return; }
-      requestAnimationFrame(() => portrait.classList.add("lanyard-on"));
-      /* background watermark: fades in while the card moves */
-      if (kill.motion) { let o = 0; const loop = () => { const t = Math.min(0.4, Math.max(0, kill.motion() - 0.25) * 0.2); o += (t - o) * (t > o ? 0.15 : 0.035); wm.style.opacity = o.toFixed(3); wm.style.setProperty("--wm-s", (0.96 + o * 0.06).toFixed(3)); requestAnimationFrame(loop); }; loop(); }
-      /* phone: shake to swing, tilt to change gravity (upside down = card falls up) */
-      if (kill.nudge && matchMedia("(pointer:coarse)").matches && !reduce) {
-        let lastT = 0;
-        const onMotion = (e) => {
-          const a = e.acceleration && e.acceleration.x != null ? e.acceleration : null; if (!a) return;
-          const mag = Math.hypot(a.x || 0, a.y || 0, a.z || 0), now = performance.now();
-          if (mag < 1.8 || now - lastT < 40) return; lastT = now;
-          const k = Math.min(mag, 25) / 25;
-          kill.nudge(-(a.x || 0) * 0.6, (a.y || 0) * 0.3, (a.x > 0 ? 1 : -1) * (2 + k * 10));
-        };
-        const onTilt = (e) => {
-          if (e.beta == null || !kill.setGravity) return;
-          const b = (e.beta * Math.PI) / 180, g = ((e.gamma || 0) * Math.PI) / 180;
-          let x = Math.cos(b) * Math.sin(g), y = -Math.sin(b);
-          const ang = ((screen.orientation && screen.orientation.angle) || window.orientation || 0) * Math.PI / 180;
-          const rx = x * Math.cos(ang) + y * Math.sin(ang), ry = -x * Math.sin(ang) + y * Math.cos(ang);
-          const m = Math.hypot(rx, ry);
-          if (m < 0.3) kill.setGravity(rx * m, -1 + m); else kill.setGravity(rx, ry);
-        };
-        const enable = () => { addEventListener("devicemotion", onMotion, { passive: true }); addEventListener("deviceorientation", onTilt, { passive: true }); };
-        const needAsk = typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function";
-        if (needAsk) {
-          const ask = () => {
-            const reqs = [DeviceMotionEvent.requestPermission()];
-            if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") reqs.push(DeviceOrientationEvent.requestPermission());
-            Promise.all(reqs).then((r) => r.every((x) => x === "granted") && enable()).catch(() => {});
+  /* ---------- hero: 3D Rotaract ID card ---------- */
+  const portrait = $("#heroCard");
+  if (portrait) {
+    const canGL = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } })();
+    const flat = () => { portrait.insertAdjacentHTML("beforeend", '<img class="card-flat" src="/img/lanyard/card-front.webp" alt="Rotaract ID card of Abu Tauhid Md. Mobin Shuvro" width="1024" height="1536">'); portrait.classList.add("no-gl"); };
+    if (!canGL) flat();
+    else {
+      const wm = document.createElement("div"); wm.className = "lanyard-wm"; wm.setAttribute("aria-hidden", "true");
+      wm.innerHTML = '<span class="wm-a">Dynamic</span><span class="wm-b">NFC Card</span>';
+      const stage = document.createElement("div"); stage.className = "lanyard-stage"; stage.setAttribute("role", "img");
+      stage.setAttribute("aria-label", "3D Rotaract ID card of Abu Tauhid Md. Mobin Shuvro. Drag to swing it, tap to flip it.");
+      portrait.append(wm, stage);
+      import("/vendor/lanyard.min.js").then(({ mountLanyard }) => {
+        const kill = mountLanyard(stage, {
+          frontImage: "/img/lanyard/card-front.webp", backImage: "/img/lanyard/card-back.webp", strapImage: "/img/lanyard/strap.webp",
+          cardColor: "#F8F7FA", finish: "glossy", cornerRadius: 0.25, size: innerWidth < 860 ? 0.62 : 0.74, strapLength: 0.24, strapWidth: 0.75,
+          strapColor: "#000000", metal: "silver", breeze: reduce ? 0 : 0.18, damping: 0.72, intro: false, anchor: "center"
+        });
+        if (!kill) { stage.remove(); wm.remove(); flat(); return; }
+        requestAnimationFrame(() => portrait.classList.add("ready"));
+        if (kill.motion) { let o = 0; const loop = () => { const t = Math.min(0.4, Math.max(0, kill.motion() - 0.25) * 0.2); o += (t - o) * (t > o ? 0.15 : 0.035); wm.style.opacity = o.toFixed(3); wm.style.setProperty("--wm-s", (0.96 + o * 0.06).toFixed(3)); requestAnimationFrame(loop); }; loop(); }
+        /* phone sensors: shake to swing, tilt to change gravity. Listen from the start. */
+        if (kill.nudge && matchMedia("(pointer:coarse)").matches && !reduce) {
+          let lastT = 0;
+          const onMotion = (e) => {
+            const a = e.acceleration && e.acceleration.x != null ? e.acceleration : null; if (!a) return;
+            const mag = Math.hypot(a.x || 0, a.y || 0, a.z || 0), now = performance.now();
+            if (mag < 1.8 || now - lastT < 40) return; lastT = now;
+            const k = Math.min(mag, 25) / 25;
+            kill.nudge(-(a.x || 0) * 0.6, (a.y || 0) * 0.3, (a.x > 0 ? 1 : -1) * (2 + k * 10));
           };
-          stage.addEventListener("touchend", ask, { once: true });
-        } else enable();
-      }
-    }).catch(() => stage.remove());
-    if (document.readyState === "complete") setTimeout(go, 150); else addEventListener("load", () => setTimeout(go, 150));
+          const onTilt = (e) => {
+            if (e.beta == null || !kill.setGravity) return;
+            const bt = (e.beta * Math.PI) / 180, gm = ((e.gamma || 0) * Math.PI) / 180;
+            const x = Math.cos(bt) * Math.sin(gm), y = -Math.sin(bt);
+            const ang = ((screen.orientation && screen.orientation.angle) || window.orientation || 0) * Math.PI / 180;
+            const rx = x * Math.cos(ang) + y * Math.sin(ang), ry = -x * Math.sin(ang) + y * Math.cos(ang);
+            const mm = Math.hypot(rx, ry);
+            if (mm < 0.3) kill.setGravity(rx * mm, -1 + mm); else kill.setGravity(rx, ry);
+          };
+          addEventListener("devicemotion", onMotion, { passive: true });
+          addEventListener("deviceorientation", onTilt, { passive: true });
+          /* iPhone only: Apple blocks sensors until the visitor touches the page once (any touch, anywhere) */
+          const DM = window.DeviceMotionEvent, DO = window.DeviceOrientationEvent;
+          if (DM && typeof DM.requestPermission === "function" && /iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) && "ontouchend" in document) {
+            const ask = () => { DM.requestPermission().catch(() => {}); if (DO && typeof DO.requestPermission === "function") DO.requestPermission().catch(() => {}); };
+            addEventListener("touchend", ask, { once: true, passive: true });
+          }
+        }
+      }).catch(() => { stage.remove(); wm.remove(); flat(); });
+    }
   }
 
   /* Reveal + counters */

@@ -9,8 +9,6 @@ window.SITE = {
   title: "Rotaractor · Marketer · Entrepreneur",
   mission: "Turning young energy into community impact, one project at a time.",
   email: "atm.mobinshuvro@gmail.com",
-  /* Hero style: "lanyard" = 3D ID card you can drag and flip, "photo" = the static portrait */
-  heroMode: "lanyard",
   photo: "/img/shuvro-1200.webp",       // set to "" to show the monogram
   photoSmall: "/img/shuvro-600.webp",
   socials: {
