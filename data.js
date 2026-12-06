@@ -263,7 +263,7 @@ window.SITE = {
 
   testimonials: [
     { q: "Shuvro has demonstrated remarkable leadership through his involvement with the Rotaract movement.",
-      who: "Omar Faruck Ansari", role: "Assistant Professor & Chairman (Acting), Dept. of Marketing, BUBT" },
+      who: "Omar Faruck Ansari", img: "/img/people/omar-faruck.webp", role: "Assistant Professor & Chairman (Acting), Dept. of Marketing, BUBT" },
     { q: "I particularly appreciate his ability to balance academic responsibilities with professional and extracurricular commitments.",
       who: "Dr. Md. Aslam Uddin", role: "Associate Professor, Dept. of Marketing, BUBT" },
     { q: "Testimonial from a Rotary leader coming soon.", who: "Rotary leader", role: "To be added", placeholder: true }
