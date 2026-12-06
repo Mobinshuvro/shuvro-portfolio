@@ -101,7 +101,8 @@
     causes: () => S.causes.map((c) => `<article class="card cause reveal"><div class="ico">${I[c.ico]}</div><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>${sdgBadges(c.sdgs)}</article>`).join(""),
     awards: () => S.awards.map((a) => `<article class="card award reveal"><div class="medal">${I.medal}</div><div><h3>${esc(a.t)}</h3><p>${esc(a.by)}${a.y ? " · " + a.y : ""}</p></div></article>`).join(""),
     testimonials: () => S.testimonials.map((t) => `<article class="card quote reveal">${soon(t)}<q>${esc(t.q)}</q><div class="who"><span class="av">${esc(t.who[0])}</span><div><b>${esc(t.who)}</b><span>${esc(t.role)}</span></div></div></article>`).join(""),
-    partners: () => { const chips = S.partners.map((p) => `<div class="logo-chip">${esc(p)}</div>`).join(""); return `<div class="marquee-track">${chips}${chips}</div>`; },
+    partners: () => { const chips = S.partners.map((p) => `<div class="logo-chip${p.logo ? " has-logo" : ""}" title="${esc(p.n)}">${p.logo ? `<img src="/img/logos/${p.logo}.webp" alt="${esc(p.n)}" loading="lazy">` : ""}<span>${esc(p.n)}</span></div>`).join(""); return `<div class="marquee-track">${chips}${chips.replace(/<div class="logo-chip/g, '<div aria-hidden="true" class="logo-chip')}</div>`; },
+    events: () => S.events.map((e) => `<article class="card event-card reveal"><div class="event-logo"><img src="/img/logos/${e.logo}.webp" alt="${esc(e.n)} logo" loading="lazy"></div><div class="card-body"><h3>${esc(e.n)}</h3>${e.y ? `<p>${esc(e.y)}</p>` : ""}</div></article>`).join(""),
     media: () => S.media.map((m) => `<article class="card reveal">${soon(m)}<div class="media">${ph("Press clipping")}</div><div class="card-body"><div class="meta">${esc(m.by)}</div><h3>${esc(m.t)}</h3></div></article>`).join(""),
     posts: (el) => { const n = +el.dataset.limit || 99; return S.posts.slice(0, n).map(postCard).join(""); },
     club: (el) => { const c = S.club; const full = el.dataset.full !== undefined;
@@ -118,8 +119,8 @@
       const items = pick.map((g) => `<a class="rail-item" href="/gallery" aria-label="${esc(g.cap)}"><img src="/img/gallery/${g.img}-600.webp" alt="${esc(g.cap)}" loading="lazy" width="${g.w}" height="${g.h}"><span>${esc(g.cap)}</span></a>`).join("");
       return `<div class="rail-track">${items}${items.replace(/<a /g, '<a aria-hidden="true" tabindex="-1" ')}</div>`; },
     hobbies: () => S.personal.hobbies.map((h) => `<article class="card reveal">${soon(h)}<div class="media">${h.img ? pic(h.img, h.t) : ph(h.t)}</div><div class="card-body"><h3>${esc(h.t)}</h3><p>${esc(h.d)}</p></div></article>`).join(""),
-    experience: () => S.experience.map((x) => `<div class="xp"><div class="when">${esc(x.when)}</div><div><h3>${esc(x.role)}</h3><div class="at">${esc(x.at)}</div><ul>${x.pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div></div>`).join(""),
-    education: () => S.education.map((x) => `<div class="xp"><div class="when">${esc(x.when)}</div><div><h3>${esc(x.role)}</h3><div class="at">${esc(x.at)}</div></div></div>`).join(""),
+    experience: () => S.experience.map((x) => `<div class="xp"><div class="when">${esc(x.when)}${x.logo ? `<img class="xp-logo" src="/img/logos/${x.logo}.webp" alt="" loading="lazy">` : ""}</div><div><h3>${esc(x.role)}</h3><div class="at">${esc(x.at)}</div><ul>${x.pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div></div>`).join(""),
+    education: () => S.education.map((x) => `<div class="xp"><div class="when">${esc(x.when)}${x.logo ? `<img class="xp-logo" src="/img/logos/${x.logo}.webp" alt="" loading="lazy">` : ""}</div><div><h3>${esc(x.role)}</h3><div class="at">${esc(x.at)}</div></div></div>`).join(""),
     skills: () => Object.entries(S.skills).map(([k, v]) => `<div class="card no-stripe reveal"><div class="card-body"><h3>${esc(k)}</h3><div class="skills">${v.map((s) => `<span>${esc(s)}</span>`).join("")}</div></div></div>`).join(""),
     speakingPast: () => S.speaking.past.map((s) => `<article class="card cause reveal"><div class="ico">${I.mic}</div><h3>${esc(s.t)}</h3><p>${esc(s.role)}${s.y ? " · " + esc(s.y) : ""}</p></article>`).join(""),
     speakingUp: () => S.speaking.upcoming.length ? S.speaking.upcoming.map((s) => `<article class="card cause"><h3>${esc(s.t)}</h3><p>${esc(s.when)}</p></article>`).join("")
@@ -152,7 +153,7 @@
     const fb = $("#certFilters");
     fb.innerHTML = cats.map((c, i) => `<button class="chip${i ? "" : " on"}" data-f="${esc(c)}">${esc(c)}</button>`).join("");
     const draw = (f) => { cl.innerHTML = S.certificates.filter((c) => f === "All" || c.cat === f).map((c) =>
-      `<article class="card reveal in"><button class="g-item" style="border:0;border-radius:0;margin:0" data-lb="${esc(c.t)}" aria-label="View ${esc(c.t)}"><div class="media" style="aspect-ratio:4/3">${ph("Certificate image")}</div></button><div class="card-body"><div class="meta"><span class="tag gold">${esc(c.cat)}</span>${c.y ? `<span>${c.y}</span>` : ""}</div><h3>${esc(c.t)}</h3><p>${esc(c.by)}</p></div></article>`).join(""); };
+      `<article class="card reveal in"><button class="g-item" style="border:0;border-radius:0;margin:0" data-lb="${esc(c.t)}" aria-label="View ${esc(c.t)}"><div class="media cert-media" style="aspect-ratio:4/3">${c.logo ? `<img class="cert-logo" src="/img/logos/${c.logo}.webp" alt="${esc(c.by)} logo" loading="lazy">` : ph("Certificate image")}</div></button><div class="card-body"><div class="meta"><span class="tag gold">${esc(c.cat)}</span>${c.y ? `<span>${c.y}</span>` : ""}</div><h3>${esc(c.t)}</h3><p>${esc(c.by)}</p></div></article>`).join(""); };
     draw("All");
     fb.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; $$(".chip", fb).forEach((x) => x.classList.toggle("on", x === b)); draw(b.dataset.f); });
   }
@@ -248,6 +249,18 @@
       b.style.transform = `translate(${((e.clientX - r.left) / r.width - .5) * 10}px, ${((e.clientY - r.top) / r.height - .5) * 8}px)`;
     }, { passive: true });
   }
+
+  /* gold glow following the mouse over "Shuvro" */
+  $$(".shimmer").forEach((sh) => {
+    sh.addEventListener("pointermove", (e) => {
+      $$(".w > span", sh).concat(sh.querySelector(".w") ? [] : [sh]).forEach((t) => {
+        const r = t.getBoundingClientRect();
+        t.style.setProperty("--mx", `${e.clientX - r.left}px`); t.style.setProperty("--my", `${e.clientY - r.top}px`);
+      });
+      sh.classList.add("hot");
+    });
+    sh.addEventListener("pointerleave", () => sh.classList.remove("hot"));
+  });
 
   /* Reveal + counters */
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; e.target.classList.add("in"); io.unobserve(e.target); }), { rootMargin: "0px 0px -8% 0px" });

@@ -140,6 +140,9 @@ home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
 <div class="sdg-panel" id="sdgPanel" aria-live="polite"></div>
 </div></section>
 
+<section class="section" style="padding-top:0"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Conferences &amp; programs</span><h2 class="h-sec">Where I've <span class="it">shown up</span></h2></div><a class="btn btn-ghost" href="/speaking">Speaking &amp; events {ARROW}</a></div>
+<div class="grid g-4" data-render="events"></div></div></section>
+
 <section class="section alt" id="work"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Featured projects</span><h2 class="h-sec">Case studies <span class="it">in service</span></h2></div>
 <a class="btn btn-ghost" href="/volunteer">All volunteer work {ARROW}</a></div>
@@ -239,6 +242,8 @@ w("speaking.html", head("Speaking, Events & Media | Mobin Shuvro",
 <div class="grid g-2" data-render="speakingUp"></div></div></section>
 <section class="section"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Media &amp; press</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">In the <span class="it">news</span></h2></div></div>
 <div class="grid g-3" data-render="media"></div></div></section>
+<section class="section"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Conferences &amp; programs</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">Where I've <span class="it">shown up</span></h2></div></div>
+<div class="grid g-4" data-render="events"></div></div></section>
 <section class="section alt" style="padding-bottom:40px"><div class="wrap center"><span class="eyebrow">Partners</span></div><div class="marquee mt-l" data-render="partners"></div></section>""" + booking() + foot())
 
 # ---------------- ABOUT (resume + personal) ----------------

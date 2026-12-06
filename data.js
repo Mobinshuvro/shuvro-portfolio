@@ -144,22 +144,23 @@ window.SITE = {
 
   /* Certificates (no licence or certificate numbers on the site) */
   certificates: [
-    { t: "Rotary Youth Leadership Awards (RYLA)", by: "Rotary District 3281", y: "2024", cat: "Rotary & Rotaract" },
-    { t: "Rotasia 2023", by: "Rotasia", y: "2023", cat: "Rotary & Rotaract" },
-    { t: "IPP & Membership Chair, Appreciation", by: "Rotaract Club of Dhaka Dynamic", y: "2025", cat: "Rotary & Rotaract" },
-    { t: "Rotaract Learning & Reference", by: "Rotaract Club of Dhaka Dynamic", y: "", cat: "Rotary & Rotaract" },
-    { t: "Rotaract Membership 2024-25", by: "Rotaract Club of Dhaka Dynamic", y: "2024", cat: "Rotary & Rotaract" },
-    { t: "Rotaract Membership 2025-26", by: "Rotaract Club of Dhaka Dynamic", y: "2025", cat: "Rotary & Rotaract" },
-    { t: "Certified Supply Chain Analyst (CSCA)", by: "ISCEA", y: "2025", cat: "Professional" },
-    { t: "ISCEA Prize Scholarship", by: "ISCEA", y: "2025", cat: "Professional" },
-    { t: "e-GP Registered Tenderer", by: "BPPA", y: "", cat: "Professional" },
+    { logo: "ryla-2024", t: "Rotary Youth Leadership Awards (RYLA)", by: "Rotary District 3281", y: "2024", cat: "Rotary & Rotaract" },
+    { logo: "rotasia-2023", t: "Rotasia 2023", by: "Rotasia", y: "2023", cat: "Rotary & Rotaract" },
+    { logo: "rac-dhaka-dynamic", t: "IPP & Membership Chair, Appreciation", by: "Rotaract Club of Dhaka Dynamic", y: "2025", cat: "Rotary & Rotaract" },
+    { logo: "rac-dhaka-dynamic", t: "Rotaract Learning & Reference", by: "Rotaract Club of Dhaka Dynamic", y: "", cat: "Rotary & Rotaract" },
+    { logo: "rac-dhaka-dynamic", t: "Rotaract Membership 2024-25", by: "Rotaract Club of Dhaka Dynamic", y: "2024", cat: "Rotary & Rotaract" },
+    { logo: "rac-dhaka-dynamic", t: "Rotaract Membership 2025-26", by: "Rotaract Club of Dhaka Dynamic", y: "2025", cat: "Rotary & Rotaract" },
+    { logo: "iscea", t: "Certified Supply Chain Analyst (CSCA)", by: "ISCEA", y: "2025", cat: "Professional" },
+    { logo: "iscea", t: "ISCEA Prize Scholarship", by: "ISCEA", y: "2025", cat: "Professional" },
+    { logo: "bppa-egp", t: "e-GP Registered Tenderer", by: "BPPA", y: "", cat: "Professional" },
     { t: "AI for Marketers Summit", by: "AI for Marketers Summit", y: "", cat: "Trainings & events" },
-    { t: "Research Foundation to Quality Publication", by: "BUBT (TAFE)", y: "", cat: "Trainings & events" },
+    { logo: "bubt", t: "Research Foundation to Quality Publication", by: "BUBT (TAFE)", y: "", cat: "Trainings & events" },
     { t: "TEDx (Attendee)", by: "TEDx", y: "", cat: "Trainings & events" },
     { t: "IELTS Academic, Band 7.5", by: "IELTS", y: "", cat: "Language" }
   ],
 
   gallery: [
+    { cat: "Awards", img: "best-club-trophy-2023", w: 756, h: 1008, cap: "Best Club trophy, Rotaract District Award Excellence RY 2022-23" },
     { cat: "Projects", img: "polio-rally-2026", w: 2048, h: 1536, cap: "World Polio Day Rally 2026 with four Rotaract clubs, BUBT, 24 October 2026" },
     { cat: "Awards", img: "ryla-awards-poster", w: 526, h: 526, cap: "RYLA 2024: Best Camper, Man of the Tournament, Best Football Team, 3rd in Cultural Competition" },
     { cat: "Events", img: "public-image-chair-2026", w: 2048, h: 2048, cap: "Public Image Chair, Board of Directors 2026-27" },
@@ -252,7 +253,37 @@ window.SITE = {
     { t: "Interview", by: "Outlet to be added", placeholder: true }
   ],
 
-  partners: ["Rotaract Club of Dhaka Dynamic", "Rotaract District 3281", "Rotary District 3281", "Rotary Club of Dhaka Dynamic", "Rotary Club of Dhaka MahaNagar", "Rotaract Club of Dhaka Paramount", "Rotaract Club of Dhaka Commerce College", "Leo Club of Dhaka Greenbay", "BUBT Business Club", "Rotaract Club of Dhaka Udayan", "Rotaract Club of Dhaka Paragon", "Rotaract Club of Dhaka Community Medical College", "Rotaract Club of Mirpur Dhaka", "M. Mohsin's Smart English Academy", "Rotaract South Asia MDIO", "Rotaract Club of Kopundol, Nepal", "Rotaract Club of Geetanjali Kolkata", "Rotaract Club of Eskaton North", "ISCEA"],
+  partners: [
+    { n: "Rotary International", logo: "rotary" },
+    { n: "Rotaract", logo: "rotaract" },
+    { n: "Rotaract Club of Dhaka Dynamic", logo: "rac-dhaka-dynamic" },
+    { n: "Rotary Club of Dhaka Dynamic" },
+    { n: "Rotaract District 3281" },
+    { n: "Rotary Club of Dhaka MahaNagar" },
+    { n: "Rotaract Club of Dhaka Commerce College", logo: "rac-dhaka-commerce-college" },
+    { n: "Rotaract Club of Dhaka Udayan", logo: "rac-dhaka-udayan" },
+    { n: "Rotaract Club of Eskaton North", logo: "eskaton-north" },
+    { n: "Rotaract Club of Dhaka Paramount" },
+    { n: "Rotaract Club of Dhaka Paragon" },
+    { n: "Rotaract Club of Dhaka Community Medical College" },
+    { n: "Rotaract Club of Mirpur Dhaka" },
+    { n: "Rotaract Club of Kopundol, Nepal", logo: "rac-kopundol" },
+    { n: "Rotaract Club of Geetanjali Kolkata", logo: "rac-geetanjali-kolkata" },
+    { n: "Rotaract South Asia MDIO", logo: "south-asia-mdio" },
+    { n: "Rotasia Bangladesh 2023", logo: "rotasia-2023" },
+    { n: "Leo Club of Dhaka Green Bay", logo: "leo-dhaka-greenbay" },
+    { n: "BUBT Business Club", logo: "bubt-business-club" },
+    { n: "M. Mohsin's Smart English Academy", logo: "mohsins-academy" }
+  ],
+  events: [
+    { n: "RYLA 2024, District 3281", logo: "ryla-2024", y: "27-29 Jan 2024" },
+    { n: "Rotasia Bangladesh 2023", logo: "rotasia-2023", y: "2023" },
+    { n: "Delight, 39th Rotaract District Conference", logo: "delight", y: "2023" },
+    { n: "Debut 2023, 39th Rotaract District Installation", logo: "debut-2023", y: "14 Jul 2023" },
+    { n: "Dikkha 2.0, 40th District Training Assembly", logo: "dikkha", y: "2023" },
+    { n: "Ecclesia, Club Installation & Charter Day", logo: "ecclesia", y: "" },
+    { n: "Spark 2025, Annual Rotaract Conference", logo: "spark-2025", y: "28 Feb 2025" }
+  ],
 
   speaking: {
     past: [
@@ -271,16 +302,16 @@ window.SITE = {
   },
 
   experience: [
-    { when: "Sept 2026 - Present", role: "IELTS Instructor", at: "A2 English Academy",
+    { when: "Sept 2026 - Present", role: "IELTS Instructor", at: "A2 English Academy", logo: "a2-english",
       pts: ["Teaches IELTS Listening and Reading through structured lessons and practice.", "Evaluates student performance and gives feedback to raise band scores."] },
-    { when: "Sept 2024 - Present", role: "Owner & CEO", at: "Electro Tech Inc",
+    { when: "Sept 2024 - Present", role: "Owner & CEO", at: "Electro Tech Inc", logo: "electro-tech",
       pts: ["Built B2B go-to-market strategies to grow the sales pipeline.", "Runs sourcing, vendor negotiation and procurement.", "Leads recruitment and team management.", "Delivered RMG sector projects: CAD drawing, LPS and wiring."] },
     { when: "Aug 2022 - Aug 2024", role: "Sales & Marketing Executive", at: "Square Electronics Inc",
       pts: ["Created digital marketing content for domestic and international clients.", "Led client communication and end-to-end project workflows.", "Used Meta Business Suite for scheduling, targeting and tracking."] }
   ],
   education: [
-    { when: "2026", role: "BBA, Major in Marketing", at: "Bangladesh University of Business and Technology (BUBT)" },
-    { when: "2025", role: "Certified Supply Chain Analyst (CSCA)", at: "International Supply Chain Education Alliance (ISCEA)" },
+    { when: "2026", role: "BBA, Major in Marketing", at: "Bangladesh University of Business and Technology (BUBT)", logo: "bubt" },
+    { when: "2025", role: "Certified Supply Chain Analyst (CSCA)", at: "International Supply Chain Education Alliance (ISCEA)", logo: "iscea" },
     { when: "2021", role: "Higher Secondary Certificate, Commerce", at: "Dhaka Commerce College" },
     { when: "2019", role: "Secondary School Certificate, Commerce", at: "Monipur High School and College" }
   ],

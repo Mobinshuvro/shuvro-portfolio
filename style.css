@@ -538,3 +538,30 @@ html{color-scheme:light}
 html,body,.card,.nav,.section.alt,.btn,.chip{transition:background-color .4s,color .4s,border-color .4s}
 [data-theme="dark"] .btn-gold{background:#F7B733;color:#07102A;box-shadow:0 0 24px rgba(247,183,51,.3)}
 [data-theme="dark"] .btn-gold:hover{background:#FFCB5C}
+
+/* ---- Shuvro gold hover ---- */
+.shimmer{--shim:linear-gradient(100deg,var(--brand) 0%,var(--brand) 38%,var(--accent) 50%,var(--brand) 62%,var(--brand) 100%);background:none!important;color:var(--brand)!important;-webkit-background-clip:border-box;animation:none;cursor:default}
+.shimmer .w>span,.shimmer:not(:has(.w)){background:var(--shim);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 5s ease-in-out infinite}
+.shimmer.hot .w>span,.shimmer.hot:not(:has(.w)){background:radial-gradient(circle 140px at var(--mx,50%) var(--my,50%),#FFF1C2 0%,#FFD25A 22%,#F7A81B 42%,var(--brand) 78%);-webkit-background-clip:text;background-clip:text;animation:none;filter:drop-shadow(0 0 18px rgba(247,168,27,.35))}
+[data-theme="dark"] .shimmer{--shim:linear-gradient(100deg,#F7B733 0%,#F7B733 36%,#FFF3D1 50%,#4DA3FF 58%,#F7B733 70%,#F7B733 100%)}
+[data-theme="dark"] .shimmer.hot .w>span{background:radial-gradient(circle 140px at var(--mx,50%) var(--my,50%),#FFFFFF 0%,#FFE7A3 18%,#F7B733 40%,#4DA3FF 85%);-webkit-background-clip:text;background-clip:text}
+
+/* ---- logos ---- */
+.logo-chip{gap:12px;display:flex;align-items:center;justify-content:center;min-width:0;padding:0 22px;white-space:nowrap}
+.logo-chip img{height:54px;width:auto;max-width:150px;object-fit:contain;filter:grayscale(.35);transition:filter .3s,transform .3s}
+.logo-chip.has-logo span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.logo-chip.has-logo{position:relative;min-width:160px}
+.logo-chip:hover img{filter:none;transform:scale(1.08)}
+[data-theme="dark"] .logo-chip{background:rgba(255,255,255,.92)}
+[data-theme="dark"] .logo-chip:not(.has-logo){background:rgba(14,23,51,.8);color:var(--ink-2)}
+.event-card .event-logo{aspect-ratio:16/9;background:#fff;display:grid;place-items:center;padding:22px;border-bottom:1px solid var(--line)}
+.event-card .event-logo img{max-height:100%;max-width:100%;object-fit:contain;transition:transform .5s}
+.event-card:hover .event-logo img{transform:scale(1.06)}
+.event-card h3{font-size:17px}
+.cert-media{background:#fff;display:grid;place-items:center}
+.cert-media .cert-logo{width:auto!important;height:auto!important;max-width:55%;max-height:70%;object-fit:contain}
+.xp .when{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.xp-logo{width:54px;height:54px;object-fit:contain;border-radius:12px;background:#fff;border:1px solid var(--line);padding:4px}
+.event-card .event-logo{aspect-ratio:auto;height:150px;padding:20px 24px}
+.event-card .event-logo img{max-height:110px;width:auto;height:auto}
+.event-card{display:flex;flex-direction:column}
