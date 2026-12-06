@@ -67,7 +67,7 @@
         <div class="foot-pair"><div><h4 style="margin-top:28px">Resume</h4><a class="foot-cv" href="/resume.pdf" download>${I.download}<span>Download CV</span></a></div>
         <div><h4 style="margin-top:28px">Home club</h4><a class="foot-club" href="${S.club.facebook}" target="_blank" rel="noopener"><img src="/img/logos/rac-dhaka-dynamic.webp" alt="Rotaract Club of Dhaka Dynamic logo" width="40" height="40" loading="lazy"><span>Rotaract Club of<br>Dhaka Dynamic</span></a></div></div></div>
     </div>
-    <div class="foot-bottom"><span>&copy; ${new Date().getFullYear()} ${S.name}</span><span class="foot-motto">Service Above Self</span><a href="#main" class="to-top" aria-label="Back to top">Back to top <b>&uarr;</b></a></div>
+    <div class="foot-bottom"><span>&copy; ${new Date().getFullYear()} ${S.name}</span><span class="foot-motto">Service Above Self</span></div>
     <div class="foot-credit">Made by <a href="https://fardinraafi.com" target="_blank" rel="noopener">fardinraafi</a></div>
   </div></footer>`;
 
