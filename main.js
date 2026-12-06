@@ -1,6 +1,8 @@
 /* Shared nav, footer, effects and section renderers */
 (function () {
   const S = window.SITE, SDG = window.SDGS;
+  /* best quality first: sort gallery by resolution (stable) */
+  S.gallery = S.gallery.map((g, i) => [g, i]).sort((a, b) => ((b[0].w || 0) * (b[0].h || 0)) - ((a[0].w || 0) * (a[0].h || 0)) || a[1] - b[1]).map((x) => x[0]);
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -97,7 +99,7 @@
     timeline: () => S.timeline.map((t) => `<div class="tl-item reveal"><div class="tl-year">${t.y}</div><div class="card no-stripe"><div class="card-body"><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></div></div></div>`).join(""),
     roles: () => S.roles.map((r) => `<article class="card role reveal" tabindex="0"><div class="card-body"><span class="lvl">${esc(r.lvl)} role</span><h3>${esc(r.title)}</h3><div class="org">${esc(r.org)}</div>${r.yrs ? `<div class="yrs">${esc(r.yrs)}</div>` : ""}<p class="more">${esc(r.more)}</p></div></article>`).join(""),
     sdgs: () => `<div class="sdg-logo"><img src="/img/sdg/sdg-wheel.webp" alt="SDG wheel" width="64" height="64"><b>17 goals.<br><span class="it">His share.</span></b><small>Tap a goal in colour to see related work.</small></div>` +
-      SDG.map(([n, t, c]) => { const on = S.sdgWork[n]; return `<button class="sdg${on ? " on" : ""}" style="--c:${c}" data-sdg="${n}" ${on ? "" : 'aria-disabled="true" tabindex="-1"'} aria-label="SDG ${n}: ${esc(t)}"><img src="${sdgIcon(n)}" alt="" loading="lazy" width="300" height="300"></button>`; }).join(""),
+      SDG.map(([n, t, c]) => { const on = S.sdgWork[n]; return `<button class="sdg${on ? " on" : ""}" style="--c:${c}" data-sdg="${n}" ${on ? "" : 'aria-disabled="true" tabindex="-1"'} aria-label="SDG ${n}: ${esc(t)}"><img src="${sdgIcon(n)}" alt="SDG ${n} ${esc(t)} icon" loading="lazy" width="300" height="300"></button>`; }).join(""),
     projects: () => S.projects.map((p) => `<article class="card reveal">${soon(p)}<div class="media">${p.img ? pic(p.img, p.title) : ph("Project photos coming soon")}</div><div class="card-body"><div class="meta"><span class="tag">${esc(p.cause)}</span></div><h3>${esc(p.title)}</h3><p><b>Problem.</b> ${esc(p.problem)}<br><b>Action.</b> ${esc(p.action)}<br><b>Result.</b> ${esc(p.result)}</p>${sdgBadges(p.sdgs)}</div></article>`).join(""),
     causes: () => S.causes.map((c) => `<article class="card cause reveal"><div class="ico">${I[c.ico]}</div><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>${sdgBadges(c.sdgs)}</article>`).join(""),
     awards: () => S.awards.map((a) => `<article class="card award reveal"><div class="medal">${I.medal}</div><div><h3>${esc(a.t)}</h3><p>${esc(a.by)}${a.y ? " · " + a.y : ""}</p></div></article>`).join(""),
@@ -123,8 +125,8 @@
       const items = pick.map((g) => `<a class="rail-item" href="/gallery" aria-label="${esc(g.cap)}">${g.video ? '<i class="play">▶</i>' : ""}<img src="/img/gallery/${g.img}-600.webp" alt="${esc(g.cap)}" loading="lazy" width="${g.w}" height="${g.h}"><span>${esc(g.cap)}</span></a>`).join("");
       return `<div class="rail-track">${items}${items.replace(/<a /g, '<a aria-hidden="true" tabindex="-1" ')}</div>`; },
     hobbies: () => S.personal.hobbies.map((h) => `<article class="card reveal">${soon(h)}<div class="media">${h.img ? pic(h.img, h.t) : ph(h.t)}</div><div class="card-body"><h3>${esc(h.t)}</h3><p>${esc(h.d)}</p></div></article>`).join(""),
-    experience: () => S.experience.map((x) => `<div class="xp"><div class="when">${esc(x.when)}${x.logo ? `<img class="xp-logo" src="/img/logos/${x.logo}.webp" alt="" loading="lazy">` : ""}</div><div><h3>${esc(x.role)}</h3><div class="at">${esc(x.at)}</div><ul>${x.pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div></div>`).join(""),
-    education: () => S.education.map((x) => `<div class="xp"><div class="when">${esc(x.when)}${x.logo ? `<img class="xp-logo" src="/img/logos/${x.logo}.webp" alt="" loading="lazy">` : ""}</div><div><h3>${esc(x.role)}</h3><div class="at">${esc(x.at)}</div></div></div>`).join(""),
+    experience: () => S.experience.map((x) => `<div class="xp"><div class="when">${esc(x.when)}${x.logo ? `<img class="xp-logo" src="/img/logos/${x.logo}.webp" alt="${esc(x.at)} logo" width="54" height="54" loading="lazy">` : ""}</div><div><h3>${esc(x.role)}</h3><div class="at">${esc(x.at)}</div><ul>${x.pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div></div>`).join(""),
+    education: () => S.education.map((x) => `<div class="xp"><div class="when">${esc(x.when)}${x.logo ? `<img class="xp-logo" src="/img/logos/${x.logo}.webp" alt="${esc(x.at)} logo" width="54" height="54" loading="lazy">` : ""}</div><div><h3>${esc(x.role)}</h3><div class="at">${esc(x.at)}</div></div></div>`).join(""),
     skills: () => Object.entries(S.skills).map(([k, v]) => `<div class="card no-stripe reveal"><div class="card-body"><h3>${esc(k)}</h3><div class="skills">${v.map((s) => `<span>${esc(s)}</span>`).join("")}</div></div></div>`).join(""),
     speakingPast: () => S.speaking.past.map((s) => `<article class="card cause reveal"><div class="ico">${I.mic}</div><h3>${esc(s.t)}</h3><p>${esc(s.role)}${s.y ? " · " + esc(s.y) : ""}</p></article>`).join(""),
     speakingUp: () => S.speaking.upcoming.length ? S.speaking.upcoming.map((s) => `<article class="card cause"><h3>${esc(s.t)}</h3><p>${esc(s.when)}</p></article>`).join("")
@@ -171,7 +173,7 @@
     fb.innerHTML = ["All", ...new Set(S.gallery.map((g) => g.cat))].map((c, i) => `<button class="chip${i ? "" : " on"}" data-f="${c}">${c}</button>`).join("");
     const hs = [260, 340, 220, 300, 380, 240];
     const draw = (f) => { gl.innerHTML = S.gallery.filter((g) => f === "All" || g.cat === f).map((g, i) =>
-      `<button class="g-item${g.video ? " is-video" : ""}" data-lb="${esc(g.cap)}" data-full="${g.img ? `/img/gallery/${g.img}-1200.webp` : ""}"${g.video ? ` data-video="/video/${g.video}.mp4" data-poster="/video/${g.video}-poster.webp"` : ""}>${g.video ? '<span class="play">▶</span>' : ""}${g.img ? `<img src="/img/gallery/${g.img}-600.webp" srcset="/img/gallery/${g.img}-600.webp 600w, /img/gallery/${g.img}-1200.webp 1200w" sizes="(max-width:620px) 92vw, 380px" alt="${esc(g.cap)}" width="${g.w}" height="${g.h}" loading="lazy">` : `<div class="ph" style="height:${hs[i % hs.length]}px">${I.image}<span>${esc(g.cat)} photo coming soon</span></div>`}<span class="cap">${esc(g.cap)}</span></button>`).join(""); };
+      `<button class="g-item${g.video ? " is-video" : ""}" data-lb="${esc(g.cap)}" data-full="${g.img ? `/img/gallery/${g.img}-1200.webp` : ""}"${g.video ? ` data-video="/video/${g.video}.mp4" data-poster="/video/${g.video}-poster.webp"` : ""}>${g.video ? '<span class="play">▶</span>' : ""}${g.img ? `<img src="/img/gallery/${g.img}-600.webp" srcset="/img/gallery/${g.img}-600.webp 600w, /img/gallery/${g.img}-1200.webp 1200w" sizes="(max-width:620px) 92vw, 380px" alt="${esc(g.cap)}, Mobin Shuvro, Rotaract Club of Dhaka Dynamic" width="${g.w}" height="${g.h}" loading="lazy" decoding="async">` : `<div class="ph" style="height:${hs[i % hs.length]}px">${I.image}<span>${esc(g.cat)} photo coming soon</span></div>`}<span class="cap">${esc(g.cap)}</span></button>`).join(""); };
     draw("All");
     fb.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; $$(".chip", fb).forEach((x) => x.classList.toggle("on", x === b)); draw(b.dataset.f); });
   }
@@ -193,7 +195,7 @@
   const sg = $("#sdgGrid"), sp = $("#sdgPanel");
   if (sg && sp) {
     const show = (n) => { const w = S.sdgWork[n]; sp.style.setProperty("--c", sdgColor(n));
-      sp.innerHTML = `<img class="sdg-panel-icon" src="${sdgIcon(n)}" alt="" width="84" height="84"><div><h3>SDG ${n}: ${esc(sdgName(n))}</h3><ul>${w.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+      sp.innerHTML = `<img class="sdg-panel-icon" src="${sdgIcon(n)}" alt="UN Sustainable Development Goal ${n} icon: ${esc(sdgName(n))}" width="84" height="84"><div><h3>SDG ${n}: ${esc(sdgName(n))}</h3><ul>${w.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
       $$(".sdg", sg).forEach((b) => b.classList.toggle("active", +b.dataset.sdg === n)); };
     sg.addEventListener("click", (e) => { const b = e.target.closest(".sdg.on"); if (b) show(+b.dataset.sdg); });
     const first = +Object.keys(S.sdgWork)[0]; first && show(first);
@@ -216,7 +218,7 @@
   if (kr) { const cur = kr.dataset.slug; kr.innerHTML = S.posts.filter((p) => p.slug !== cur).slice(0, 3).map(postCard).join(""); }
 
   /* Hero photo */
-  $$("[data-photo]").forEach((el) => { if (S.photo) el.innerHTML = `<img src="${S.photo}" srcset="${S.photoSmall} 600w, ${S.photo} 1200w" sizes="(max-width:860px) 340px, 440px" alt="Portrait of ${esc(S.name)}" width="600" height="750" fetchpriority="high" onerror="this.remove()">`; });
+  $$("[data-photo]").forEach((el) => { if (el.querySelector("img")) return; if (S.photo) el.innerHTML = `<img src="${S.photo}" srcset="${S.photoSmall} 600w, ${S.photo} 1200w" sizes="(max-width:860px) 340px, 440px" alt="Portrait of ${esc(S.name)}" width="600" height="750" fetchpriority="high" onerror="this.remove()">`; });
 
   /* ---------- text animation: split titles into words ---------- */
   if (!reduce) {

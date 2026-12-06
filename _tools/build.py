@@ -27,6 +27,13 @@ def head(title, desc, path, ld=None, og="/img/og.jpg", ogtype="website"):
 <link rel="canonical" href="{url}">
 {robots}
 <meta name="theme-color" content="#D91B5C">
+<meta name="author" content="Abu Tauhid Md. Mobin Shuvro">
+<meta name="keywords" content="Mobin Shuvro, Abu Tauhid Md. Mobin Shuvro, Rotaract, Rotaract Club of Dhaka Dynamic, District 3281, Rotaractor Dhaka, RYLA, Rotasia, SDG, volunteer Bangladesh, marketing">
+<meta property="og:site_name" content="Mobin Shuvro">
+<meta property="og:locale" content="en_US">
+<meta property="og:image:alt" content="{title}">
+<meta name="twitter:image:alt" content="{title}">
+<link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="{ogtype}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -89,7 +96,16 @@ def cta_join():
 <a class="btn btn-ghost" href="https://www.rotary.org/en/get-involved/rotaract-clubs" target="_blank" rel="noopener">Join Rotaract</a></div>
 </div></div></section>"""
 
-PERSON = {"@context": "https://schema.org", "@type": "Person", "name": NAME, "alternateName": "Mobin Shuvro",
+def crumbs(name, path):
+    return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Home","item":BASE},
+        {"@type":"ListItem","position":2,"name":name,"item":BASE+path}]}
+def webpage(name, path, desc, typ="WebPage"):
+    return {"@context":"https://schema.org","@type":typ,"name":name,"url":BASE+path,"description":desc,
+            "isPartOf":{"@type":"WebSite","name":"Mobin Shuvro","url":BASE},"about":{"@id":BASE+"/#person"},"inLanguage":"en"}
+WEBSITE = {"@context":"https://schema.org","@type":"WebSite","name":"Mobin Shuvro","alternateName":"Abu Tauhid Md. Mobin Shuvro","url":BASE,"inLanguage":"en","publisher":{"@id":BASE+"/#person"}}
+CLUB = {"@context":"https://schema.org","@type":"NGO","name":"Rotaract Club of Dhaka Dynamic","url":"https://www.facebook.com/racdkdm","foundingDate":"2021-08-31","logo":BASE+"/img/logos/rac-dhaka-dynamic.webp","areaServed":"Dhaka, Bangladesh","parentOrganization":{"@type":"Organization","name":"Rotary International"}}
+PERSON = {"@context": "https://schema.org", "@type": "Person", "@id": BASE + "/#person", "name": NAME, "givenName": "Mobin", "familyName": "Shuvro", "description": "Rotaract leader from Dhaka, Bangladesh: charter member and past President of Rotaract Club of Dhaka Dynamic, RYLA Best Camper, Co-ordinator of Rotasia Bangladesh 2023, marketer and founder of Electro Tech Inc.", "homeLocation": {"@type": "Place", "name": "Dhaka, Bangladesh"}, "nationality": "Bangladeshi", "knowsLanguage": ["Bengali", "English"], "award": ["RYLA Best Camper 2024", "Best Promising Rotaractor 2022-23", "Mr. Conference 2023", "Scholarship Winner, ISCEA Global Case Competition 2025"], "hasCredential": "Certified Supply Chain Analyst (CSCA), ISCEA", "worksFor": {"@type": "Organization", "name": "Electro Tech Inc"}, "knowsAbout": ["Rotaract", "Community service", "Sustainable Development Goals", "Marketing", "B2B lead generation", "Supply chain"], "alternateName": "Mobin Shuvro",
           "url": BASE, "image": BASE + "/img/shuvro-1200.webp", "jobTitle": "Rotaractor, Marketer, Entrepreneur",
           "email": "mailto:" + EMAIL, "sameAs": SAME_AS,
           "alumniOf": {"@type": "CollegeOrUniversity", "name": "Bangladesh University of Business and Technology"},
@@ -103,7 +119,7 @@ def w(path, html):
 # ---------------- HOME ----------------
 home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
             "Abu Tauhid Md. Mobin Shuvro: Rotaract leader from Dhaka, past club President, RYLA Best Camper, marketer and founder of Electro Tech Inc.",
-            "/", [PERSON]) + f"""
+            "/", [PERSON, WEBSITE, CLUB]) + f"""
 <section class="hero"><div class="hero-bg"></div><div class="wrap hero-grid">
 <div class="reveal">
 <span class="hero-badge"><img class="dot" src="/img/sdg/sdg-wheel.webp" alt="" width="22" height="22">Rotaract District 3281 · Dhaka, Bangladesh</span>
@@ -113,7 +129,7 @@ home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
 <div class="hero-ctas"><a class="btn btn-primary" href="/contact">Contact me {ARROW}</a><a class="btn btn-ghost" href="#work">See my work</a></div>
 <div class="hero-socials" data-render="socials"></div>
 </div>
-<div class="portrait reveal"><div class="portrait-frame"><div class="portrait-ph">S</div><div data-photo style="position:absolute;inset:0"></div><div class="sdg-stripe"></div></div>
+<div class="portrait reveal"><div class="portrait-frame"><div class="portrait-ph">S</div><div data-photo style="position:absolute;inset:0"><img src="/img/shuvro-600.webp" srcset="/img/shuvro-600.webp 600w, /img/shuvro-1200.webp 1200w" sizes="(max-width:860px) 340px, 440px" alt="Portrait of Abu Tauhid Md. Mobin Shuvro, Rotaractor from Dhaka, wearing the Rotaract President's collar" width="600" height="750" fetchpriority="high" decoding="async"></div><div class="sdg-stripe"></div></div>
 <div class="float-card one"><b>50+</b>community &amp;<br>international projects</div>
 <div class="float-card three"><b>'23</b>Mr. Conference &amp;<br>Best Promising Rotaractor</div>
 <div class="float-card two"><b>P</b>Club President,<br>RAC Dhaka Dynamic</div></div>
@@ -193,8 +209,8 @@ home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
 w("index.html", home)
 
 # ---------------- ROTARACT ----------------
-w("rotaract.html", head("Rotaract Journey & Leadership | Mobin Shuvro",
-    "From charter member in 2021 to club President and Public Image Chair: Mobin Shuvro's Rotaract timeline and leadership roles.", "/rotaract")
+w("rotaract.html", head("Rotaract Journey & Leadership Roles | Mobin Shuvro",
+    "From charter member in 2021 to club President and Public Image Chair: Mobin Shuvro's Rotaract timeline and leadership roles.", "/rotaract", [crumbs("Rotaract Journey", "/rotaract"), webpage("Rotaract Journey", "/rotaract", "From charter member in 2021 to club President and Public Image Chair: Mobin Shuvro's Rotaract timeline and leadership roles.", "WebPage")])
   + page_head("Rotaract", 'Five years of <span class="it">service</span>', "Every role, milestone and lesson from the Rotaract movement, year by year.")
   + """<section class="section" style="padding-top:20px"><div class="wrap"><div class="stats reveal" data-render="stats"></div></div></section>
 <section class="brand-band" aria-label="Rotary, Create Hope in the World, Rotaract Club of Dhaka Dynamic"><a href="https://www.facebook.com/racdkdm" target="_blank" rel="noopener"><span class="bb-bg"></span><img src="/img/club-banner-logos.webp" alt="Rotary · Create Hope in the World · Rotaract RID 3281 · Club of Dhaka Dynamic" width="2353" height="215" loading="lazy"></a></section>
@@ -207,8 +223,8 @@ w("rotaract.html", head("Rotaract Journey & Leadership | Mobin Shuvro",
 <div class="grid g-4" data-render="causes"></div></div></section>""" + cta_join() + foot())
 
 # ---------------- VOLUNTEER ----------------
-w("volunteer.html", head("Volunteer Work | Mobin Shuvro",
-    "Mobin Shuvro's volunteer work with Rotaract: health awareness, winter relief, international exchange and education, filterable by cause.", "/volunteer")
+w("volunteer.html", head("Volunteer Work & Rotaract Projects | Mobin Shuvro",
+    "Mobin Shuvro's volunteer work with Rotaract: health awareness, winter relief, international exchange and education, filterable by cause.", "/volunteer", [crumbs("Volunteer Work", "/volunteer"), webpage("Volunteer Work", "/volunteer", "Mobin Shuvro's volunteer work with Rotaract: health awareness, winter relief, international exchange and education, filterable by cause.", "WebPage")])
   + page_head("Volunteering", 'Work that <span class="it">matters</span>', "50+ community and international projects. Filter by the cause you care about.")
   + """<section class="section" style="padding-top:10px"><div class="wrap">
 <div class="filters sticky" id="volFilters"></div>
@@ -218,8 +234,8 @@ w("volunteer.html", head("Volunteer Work | Mobin Shuvro",
 <div class="sdg-grid reveal" id="sdgGrid" data-render="sdgs"></div><div class="sdg-panel" id="sdgPanel" aria-live="polite"></div></div></section>""" + cta_join() + foot())
 
 # ---------------- CERTIFICATES ----------------
-w("certificates.html", head("Certificates & Awards | Mobin Shuvro",
-    "Awards, certificates and trainings: RYLA Best Camper, CSCA from ISCEA, Harvard Aspire Leaders Program, Rotasia 2023 and more.", "/certificates")
+w("certificates.html", head("Awards & Certificates: RYLA, CSCA | Mobin Shuvro",
+    "Awards, certificates and trainings: RYLA Best Camper, CSCA from ISCEA, Harvard Aspire Leaders Program, Rotasia 2023 and more.", "/certificates", [crumbs("Certificates & Awards", "/certificates"), webpage("Certificates & Awards", "/certificates", "Awards, certificates and trainings: RYLA Best Camper, CSCA from ISCEA, Harvard Aspire Leaders Program, Rotasia 2023 and more.", "WebPage")])
   + page_head("Certificates &amp; awards", 'Proof of <span class="it">the journey</span>', "Recognition, credentials and trainings, from RYLA to supply chain analytics.")
   + """<section class="section" style="padding-top:10px"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Awards</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">Awards &amp; <span class="it">recognition</span></h2></div></div>
 <div class="grid g-3" data-render="awards"></div></div></section>
@@ -228,14 +244,14 @@ w("certificates.html", head("Certificates & Awards | Mobin Shuvro",
 <p class="empty-note">Certificate images are being added. Tap any card to preview.</p></div></section>""" + foot())
 
 # ---------------- GALLERY ----------------
-w("gallery.html", head("Gallery | Mobin Shuvro",
-    "Photos from Mobin Shuvro's Rotaract projects, events and award moments.", "/gallery")
+w("gallery.html", head("Rotaract Photo Gallery, Dhaka | Mobin Shuvro",
+    "Photos and video from Mobin Shuvro's Rotaract life in Dhaka: service projects, RYLA, Rotasia 2023, district conferences, awards and club fellowship.", "/gallery", [crumbs("Gallery", "/gallery"), webpage("Gallery", "/gallery", "Photos and video from Mobin Shuvro's Rotaract life in Dhaka: service projects, RYLA, Rotasia 2023, district conferences, awards and club fellowship.", "ImageGallery")])
   + page_head("Gallery", 'Moments from <span class="it">the field</span>', "Projects, events and award moments from five years of Rotaract. Tap any photo to view it full size.")
   + """<section class="section" style="padding-top:10px"><div class="wrap"><div class="filters" id="galFilters"></div><div class="gallery" id="galleryList"></div></div></section>""" + foot())
 
 # ---------------- SPEAKING ----------------
 w("speaking.html", head("Speaking, Events & Media | Mobin Shuvro",
-    "Talks, hosted events and press features. Invite Mobin Shuvro to speak or host at your event.", "/speaking")
+    "Events Mobin Shuvro has hosted and attended: Rotasia 2023 (Co-ordinator), Delight, RYLA 2024, Spark 2025 and more. Invite him to speak at your event.", "/speaking", [crumbs("Speaking & Events", "/speaking"), webpage("Speaking & Events", "/speaking", "Events Mobin Shuvro has hosted and attended: Rotasia 2023 (Co-ordinator), Delight, RYLA 2024, Spark 2025 and more. Invite him to speak at your event.", "WebPage")])
   + page_head("Speaking &amp; media", 'On stage, <span class="it">on record</span>', "Events he has hosted, sessions he has led, and where Rotary press has featured his work.")
   + f"""<section class="section" style="padding-top:10px"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Past events</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">Hosted &amp; <span class="it">led</span></h2></div>
 <a class="btn btn-primary" href="mailto:{EMAIL}?subject=Speaking%20invitation">Invite me {ARROW}</a></div>
@@ -249,8 +265,8 @@ w("speaking.html", head("Speaking, Events & Media | Mobin Shuvro",
 <section class="section alt" style="padding-bottom:40px"><div class="wrap center"><span class="eyebrow">Partners</span></div><div class="marquee mt-l" data-render="partners"></div></section>""" + booking() + foot())
 
 # ---------------- ABOUT (resume + personal) ----------------
-w("about.html", head("About & Resume | Mobin Shuvro",
-    "Resume of Abu Tauhid Md. Mobin Shuvro: BBA in Marketing (BUBT), CSCA, founder of Electro Tech Inc, IELTS instructor and Rotaract leader.", "/about")
+w("about.html", head("About Mobin Shuvro: Resume & Story",
+    "Resume of Abu Tauhid Md. Mobin Shuvro: BBA in Marketing (BUBT), CSCA, founder of Electro Tech Inc, IELTS instructor and Rotaract leader.", "/about", [crumbs("About", "/about"), webpage("About", "/about", "Resume of Abu Tauhid Md. Mobin Shuvro: BBA in Marketing (BUBT), CSCA, founder of Electro Tech Inc, IELTS instructor and Rotaract leader.", "ProfilePage")])
   + page_head("About", 'The person <span class="it">behind the projects</span>', "Marketing graduate, entrepreneur and supply chain analyst who has spent five years leading volunteers.")
   + f"""<section class="section" style="padding-top:10px"><div class="wrap journey">
 <div class="reveal"><span class="eyebrow">Summary</span><blockquote>Marketer by training, <em>builder</em> by habit.</blockquote>
@@ -267,8 +283,8 @@ w("about.html", head("About & Resume | Mobin Shuvro",
 </div></section>""" + foot())
 
 # ---------------- CONTACT ----------------
-w("contact.html", head("Contact | Mobin Shuvro",
-    "Get in touch with Mobin Shuvro by email or LinkedIn for partnerships, projects, speaking or Rotaract.", "/contact")
+w("contact.html", head("Contact Mobin Shuvro, Rotaractor in Dhaka",
+    "Contact Mobin Shuvro, Rotaractor and marketer in Dhaka, Bangladesh, by email or LinkedIn for partnerships, Rotaract projects, speaking or collaboration.", "/contact", [crumbs("Contact", "/contact"), webpage("Contact", "/contact", "Contact Mobin Shuvro, Rotaractor and marketer in Dhaka, Bangladesh, by email or LinkedIn for partnerships, Rotaract projects, speaking or collaboration.", "ContactPage")])
   + page_head("Contact", "Let's <span class=\"it\">talk</span>", "Partnerships, projects, speaking or Rotaract questions. Email is the fastest way to reach me.")
   + f"""<section class="section" style="padding-top:10px"><div class="wrap grid g-3">
 <article class="card contact-card reveal"><div class="ico">{MAIL}</div><h3>Email</h3><p>Best for everything.</p><a class="big" href="mailto:{EMAIL}">{EMAIL}</a></article>
@@ -277,8 +293,8 @@ w("contact.html", head("Contact | Mobin Shuvro",
 </div><div class="wrap center mt-l"><span class="eyebrow">Elsewhere</span><div class="hero-socials" data-render="socials" style="justify-content:center"></div></div></section>""" + booking() + cta_join() + foot())
 
 # ---------------- BLOG LIST ----------------
-w("blog.html", head("Blog & Reflections | Mobin Shuvro",
-    "Writing on Rotaract leadership, RYLA, community health, the SDGs and marketing research by Mobin Shuvro.", "/blog")
+w("blog.html", head("Blog: Rotaract, SDGs & Marketing | Mobin Shuvro",
+    "Writing on Rotaract leadership, RYLA, community health, the SDGs and marketing research by Mobin Shuvro.", "/blog", [crumbs("Blog", "/blog"), webpage("Blog", "/blog", "Writing on Rotaract leadership, RYLA, community health, the SDGs and marketing research by Mobin Shuvro.", "CollectionPage")])
   + page_head("Blog", 'Reflections &amp; <span class="it">ideas</span>', "On leadership, service, the Global Goals and marketing.")
   + """<section class="section" style="padding-top:0"><div class="wrap"><input class="search" id="blogSearch" type="search" placeholder="Search posts..." aria-label="Search posts">
 <div class="grid g-3 mt-l" id="postGrid" data-render="posts"></div></div></section>""" + foot())
@@ -314,9 +330,26 @@ w("404.html", head("Page not found | Mobin Shuvro", "This page doesn't exist.", 
   + f"""<section class="section" style="padding-top:0"><div class="wrap hero-ctas"><a class="btn btn-primary" href="/">Back home {ARROW}</a><a class="btn btn-ghost" href="/blog">Read the blog</a></div></section>""" + foot())
 
 # ---------------- sitemap / robots ----------------
+import json as _j
+SITE = _j.load(open("/tmp/site.json"))
+from xml.sax.saxutils import escape as _x
 pages = ["", "/rotaract", "/volunteer", "/certificates", "/gallery", "/speaking", "/blog", "/about", "/contact"] + [f"/blog/{p['slug']}" for p in POSTS]
 today = datetime.date.today().isoformat()
-w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in pages) + "</urlset>\n")
-w("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+def imgs_for(u):
+    out=[]
+    if u=="": out.append(("/img/shuvro-1200.webp","Portrait of Abu Tauhid Md. Mobin Shuvro"))
+    if u in ("/gallery",""):
+        out += [(f"/img/gallery/{g['img']}-1200.webp", g["cap"]) for g in sorted(SITE["gallery"], key=lambda g:-(g.get("w",0)*g.get("h",0))) if g.get("img")]
+    if u=="/volunteer": out += [(f"/img/gallery/{v['img']}-1200.webp", v["title"]) for v in SITE["volunteer"] if v.get("img")]
+    if u.startswith("/blog/"): 
+        n=[p for p in POSTS if "/blog/"+p["slug"]==u][0]["n"]; out.append((f"/blogs/opt/blog-{n}-1200.webp", [p for p in POSTS if p["n"]==n][0]["title"]))
+    seen=set(); res=[]
+    for a,b in out:
+        if a in seen: continue
+        seen.add(a); res.append(f"<image:image><image:loc>{BASE}{a}</image:loc><image:caption>{_x(b)}</image:caption></image:image>")
+    return "".join(res[:1000])
+w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
+  "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod><priority>{'1.0' if u=='' else '0.8'}</priority>{imgs_for(u)}</url>\n" for u in pages) + "</urlset>\n")
+w("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /_tools/\n\nSitemap: {BASE}/sitemap.xml\n")
+w("site.webmanifest", _j.dumps({"name":"Mobin Shuvro","short_name":"Shuvro","start_url":"/","display":"standalone","background_color":"#ffffff","theme_color":"#D91B5C","icons":[{"src":"/img/apple-touch-icon.png","sizes":"180x180","type":"image/png"},{"src":"/img/icon-512.png","sizes":"512x512","type":"image/png"}]}, indent=1))
 print("built", len(pages) + 1, "pages, v", VER)
