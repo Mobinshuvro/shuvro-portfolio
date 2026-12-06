@@ -26,7 +26,7 @@ window.SITE = {
     chartered: "31 August 2021",
     logo: "club-logo",
     facebook: "https://www.facebook.com/racdkdm",
-    story: "Shuvro is one of the charter members of Rotaract Club of Dhaka Dynamic. He helped build the club from its first meeting, led it as President in 2023-24, guided the next board as Immediate Past President, and still serves on its board today. The club celebrated its 5th Charter Day on 31 August 2026.",
+    story: "I'm one of the charter members of Rotaract Club of Dhaka Dynamic. I helped build the club from its first meeting, led it as President in 2023-24, guided the next board as Immediate Past President, and I still serve on its board today. We celebrated our 5th Charter Day on 31 August 2026.",
     path: [
       { y: "2021", t: "Charter Member" },
       { y: "2023-24", t: "President" },
@@ -65,7 +65,7 @@ window.SITE = {
     { lvl: "District", title: "Cultural Committee Member", org: "Rotaract District 3281", yrs: "2022 - 2023",
       more: "Helped plan district-level cultural programs that bring clubs from across the district together." },
     { lvl: "Club", title: "Club Service Director", org: "Rotaract Club of Dhaka Commerce College", yrs: "2021 - 2022",
-      more: "His first board role: kept members engaged through fellowship, meetings and club activities." }
+      more: "My first board role: kept members engaged through fellowship, meetings and club activities." }
   ],
 
   /* Timeline (from CV and certificates) */
@@ -347,7 +347,7 @@ window.SITE = {
   personal: {
     hobbies: [
       { t: "Travelling", d: "Tea gardens, waterfalls and rivers: the club's Tour to Sylhet in January 2025 covered Sreemangal, Lawachara, Bholaganj, Madhabkunda and more.", img: "sylhet-tour-river" },
-      { t: "Dance", d: "On stage when it counts: he performed a dance at Spark 2025, the Annual Rotaract Conference." , img: "spark-2025-awards"},
+      { t: "Dance", d: "On stage when it counts: I performed a dance at Spark 2025, the Annual Rotaract Conference." , img: "spark-2025-awards"},
       { t: "More coming", d: "Other interests to be added.", placeholder: true }
     ],
     quote: "Service Above Self.",

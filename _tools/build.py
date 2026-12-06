@@ -252,7 +252,7 @@ w("gallery.html", head("Rotaract Photo Gallery, Dhaka | Mobin Shuvro",
 # ---------------- SPEAKING ----------------
 w("speaking.html", head("Speaking, Events & Media | Mobin Shuvro",
     "Events Mobin Shuvro has hosted and attended: Rotasia 2023 (Co-ordinator), Delight, RYLA 2024, Spark 2025 and more. Invite him to speak at your event.", "/speaking", [crumbs("Speaking & Events", "/speaking"), webpage("Speaking & Events", "/speaking", "Events Mobin Shuvro has hosted and attended: Rotasia 2023 (Co-ordinator), Delight, RYLA 2024, Spark 2025 and more. Invite him to speak at your event.", "WebPage")])
-  + page_head("Speaking &amp; media", 'On stage, <span class="it">on record</span>', "Events he has hosted, sessions he has led, and where Rotary press has featured his work.")
+  + page_head("Speaking &amp; media", 'On stage, <span class="it">on record</span>', "Events I've hosted, sessions I've led, and where Rotary press has featured my work.")
   + f"""<section class="section" style="padding-top:10px"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Past events</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">Hosted &amp; <span class="it">led</span></h2></div>
 <a class="btn btn-primary" href="mailto:{EMAIL}?subject=Speaking%20invitation">Invite me {ARROW}</a></div>
 <div class="grid g-4" data-render="speakingPast"></div></div></section>
@@ -267,12 +267,12 @@ w("speaking.html", head("Speaking, Events & Media | Mobin Shuvro",
 # ---------------- ABOUT (resume + personal) ----------------
 w("about.html", head("About Mobin Shuvro: Resume & Story",
     "Resume of Abu Tauhid Md. Mobin Shuvro: BBA in Marketing (BUBT), CSCA, founder of Electro Tech Inc, IELTS instructor and Rotaract leader.", "/about", [crumbs("About", "/about"), webpage("About", "/about", "Resume of Abu Tauhid Md. Mobin Shuvro: BBA in Marketing (BUBT), CSCA, founder of Electro Tech Inc, IELTS instructor and Rotaract leader.", "ProfilePage")])
-  + page_head("About", 'The person <span class="it">behind the projects</span>', "Marketing graduate, entrepreneur and supply chain analyst who has spent five years leading volunteers.")
+  + page_head("About", 'The person <span class="it">behind the projects</span>', "I'm a marketing graduate, entrepreneur and supply chain analyst who has spent five years leading volunteers.")
   + f"""<section class="section" style="padding-top:10px"><div class="wrap journey">
 <div class="reveal"><span class="eyebrow">Summary</span><blockquote>Marketer by training, <em>builder</em> by habit.</blockquote>
 <a class="btn btn-primary" href="/resume.pdf" download style="margin-top:26px">{DL} Download CV</a></div>
-<div class="prose reveal"><p>Shuvro is a marketing graduate from BUBT with hands-on experience in business development, B2B lead generation, brand strategy and digital marketing. He runs Electro Tech Inc, where he handles go-to-market, sourcing and procurement, and he is a Certified Supply Chain Analyst (ISCEA).</p>
-<p>He also teaches IELTS, holds a Band 7.5 himself, published research on AI-based content marketing, and was selected for Harvard Business School's Aspire Leaders Program. Through it all, Rotaract has been the constant.</p></div></div></section>
+<div class="prose reveal"><p>I'm a marketing graduate from BUBT with hands-on experience in business development, B2B lead generation, brand strategy and digital marketing. I run Electro Tech Inc, where I handle go-to-market, sourcing and procurement, and I'm a Certified Supply Chain Analyst (ISCEA).</p>
+<p>I also teach IELTS, hold a Band 7.5 myself, published research on AI-based content marketing, and was selected for Harvard Business School's Aspire Leaders Program. Through it all, Rotaract has been the constant.</p></div></div></section>
 <section class="section alt"><div class="wrap"><span class="eyebrow">Experience</span><h2 class="h-sec">Work <span class="it">experience</span></h2><div data-render="experience" class="mt-l"></div></div></section>
 <section class="section"><div class="wrap"><span class="eyebrow">Education</span><h2 class="h-sec">Education &amp; <span class="it">credentials</span></h2><div data-render="education" class="mt-l"></div></div></section>
 <section class="section alt"><div class="wrap"><span class="eyebrow">Skills</span><h2 class="h-sec">What I <span class="it">bring</span></h2><div class="grid g-3 mt-l" data-render="skills"></div></div></section>

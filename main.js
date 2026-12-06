@@ -48,25 +48,39 @@
   if (header) header.outerHTML = `
   <header class="nav"><div class="sdg-stripe"></div><div class="wrap nav-in">
     <a class="logo" href="/" aria-label="Home"><span class="logo-mark">M<i>b</i></span><span>Mobin <em>Shuvro</em></span></a>
-    <ul class="nav-links" id="navlinks">${links.map(([h, t]) => `<li><a href="${h}"${isCur(h) ? ' aria-current="page"' : ""}>${t}</a></li>`).join("")}</ul>
+    <ul class="nav-links" id="navlinks"><span class="nav-pill" aria-hidden="true"></span>${links.map(([h, t], i) => `<li style="--i:${i}"><a href="${h}"${isCur(h) ? ' aria-current="page"' : ""}><span>${t}</span></a></li>`).join("")}</ul>
     <div class="nav-actions">
       <button class="icon-btn theme-toggle" id="themeBtn" aria-label="Switch light and dark theme" title="Light: Rotaract · Dark: Rotary"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <a class="btn btn-primary nav-cta" href="/contact" style="padding:10px 18px">Let's talk</a>
       <button class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false">${I.menu}</button>
     </div></div></header>`;
   const footer = $("#site-footer");
+  const globe = `<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2"><defs><clipPath id="gc"><circle cx="100" cy="100" r="90"/></clipPath></defs><circle cx="100" cy="100" r="90"/><g clip-path="url(#gc)"><g class="meridians">${[0,1,2,3,4,5].map((k) => `<ellipse cx="100" cy="100" rx="${(90 * Math.abs(Math.cos(k * Math.PI / 6))).toFixed(1)}" ry="90"/>`).join("")}${[0,1,2,3,4,5].map((k) => `<ellipse cx="${100 + 180}" cy="100" rx="${(90 * Math.abs(Math.cos(k * Math.PI / 6))).toFixed(1)}" ry="90"/>`).join("")}</g><ellipse cx="100" cy="100" rx="90" ry="22"/><ellipse cx="100" cy="55" rx="78" ry="16"/><ellipse cx="100" cy="145" rx="78" ry="16"/><line x1="10" y1="100" x2="190" y2="100"/></g></svg>`;
   if (footer) footer.outerHTML = `
-  <footer class="footer"><div class="sdg-stripe"></div><div class="wrap">
-    <div class="foot-grid">
-      <div><p class="foot-big">Let's build <em>something good</em> together.</p>
-        <a class="btn btn-gold" href="mailto:${S.email}" style="margin-top:14px">${I.mail} ${S.email}</a>
+  <footer class="footer"><div class="sdg-stripe"></div><div class="foot-globe" aria-hidden="true">${globe}</div><div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand"><a class="logo foot-logo" href="/"><span class="logo-mark">M<i>b</i></span><span>Mobin <em>Shuvro</em></span></a>
+        <p class="foot-big">Let's build <em>something good</em> together.</p>
+        <a class="foot-mail" href="mailto:${S.email}">${I.mail}<span>${S.email}</span><b>${I.arrow}</b></a>
         <div><span class="proud"><span class="wheel">${I.wheel}</span> Proud Rotaractor · District 3281</span></div></div>
-      <div><h4>Explore</h4><ul>${links.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></div>
-      <div><h4>Connect</h4><div class="socials">${socialLinks()}</div>
-        <h4 style="margin-top:26px">Resume</h4><a href="/resume.pdf" download>${"Download CV"} &rarr;</a></div>
+      <div class="foot-col"><h4>Explore</h4><ul class="foot-links">${links.map(([h, t]) => `<li><a href="${h}"><span>${t}</span></a></li>`).join("")}</ul></div>
+      <div class="foot-col"><h4>Connect</h4><div class="socials">${socialLinks()}</div>
+        <h4 style="margin-top:28px">Resume</h4><a class="foot-cv" href="/resume.pdf" download>${I.download}<span>Download CV</span></a>
+        <h4 style="margin-top:28px">Home club</h4><a class="foot-club" href="${S.club.facebook}" target="_blank" rel="noopener"><img src="/img/logos/rac-dhaka-dynamic.webp" alt="Rotaract Club of Dhaka Dynamic logo" width="40" height="40" loading="lazy"><span>Rotaract Club of<br>Dhaka Dynamic</span></a></div>
     </div>
-    <div class="foot-bottom"><span>&copy; ${new Date().getFullYear()} ${S.name}</span><span>Service Above Self</span></div>
+    <div class="foot-bottom"><span>&copy; ${new Date().getFullYear()} ${S.name}</span><span class="foot-motto">Service Above Self</span><a href="#main" class="to-top" aria-label="Back to top">Back to top <b>&uarr;</b></a></div>
   </div></footer>`;
+
+  /* nav: sliding hover pill + shrink on scroll */
+  const navEl = $(".nav"), pill = $(".nav-pill"), navUl = $("#navlinks");
+  if (navUl && pill) {
+    const cur = navUl.querySelector('a[aria-current="page"]');
+    const moveTo = (a) => { if (!a || innerWidth <= 1060) { pill.style.opacity = 0; return; } const r = a.getBoundingClientRect(), pr = navUl.getBoundingClientRect();
+      pill.style.opacity = 1; pill.style.width = r.width + "px"; pill.style.transform = `translateX(${r.left - pr.left}px)`; };
+    navUl.addEventListener("pointerover", (e) => { const a = e.target.closest("a"); if (a) { moveTo(a); navUl.classList.add("hovering"); } });
+    navUl.addEventListener("pointerleave", () => { navUl.classList.remove("hovering"); pill.style.opacity = 0; });
+  }
+  let lastY = 0; addEventListener("scroll", () => { const y = scrollY; navEl && navEl.classList.toggle("scrolled", y > 30); lastY = y; }, { passive: true });
 
   const burger = $("#burger"), nl = $("#navlinks");
   burger && burger.addEventListener("click", () => { const o = nl.classList.toggle("open"); burger.setAttribute("aria-expanded", o); });
@@ -98,7 +112,7 @@
     stats: () => S.stats.map((s) => `<div class="stat"><div class="num"><span data-count="${s.n}">0</span>${s.suffix ? `<sup>${s.suffix}</sup>` : ""}</div><div class="lbl">${esc(s.label)}</div></div>`).join(""),
     timeline: () => S.timeline.map((t) => `<div class="tl-item reveal"><div class="tl-year">${t.y}</div><div class="card no-stripe"><div class="card-body"><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></div></div></div>`).join(""),
     roles: () => S.roles.map((r) => `<article class="card role reveal" tabindex="0"><div class="card-body"><span class="lvl">${esc(r.lvl)} role</span><h3>${esc(r.title)}</h3><div class="org">${esc(r.org)}</div>${r.yrs ? `<div class="yrs">${esc(r.yrs)}</div>` : ""}<p class="more">${esc(r.more)}</p></div></article>`).join(""),
-    sdgs: () => `<div class="sdg-logo"><img src="/img/sdg/sdg-wheel.webp" alt="SDG wheel" width="64" height="64"><b>17 goals.<br><span class="it">His share.</span></b><small>Tap a goal in colour to see related work.</small></div>` +
+    sdgs: () => `<div class="sdg-logo"><img src="/img/sdg/sdg-wheel.webp" alt="SDG wheel" width="64" height="64"><b>17 goals.<br><span class="it">My share.</span></b><small>Tap a goal in colour to see my work on it.</small></div>` +
       SDG.map(([n, t, c]) => { const on = S.sdgWork[n]; return `<button class="sdg${on ? " on" : ""}" style="--c:${c}" data-sdg="${n}" ${on ? "" : 'aria-disabled="true" tabindex="-1"'} aria-label="SDG ${n}: ${esc(t)}"><img src="${sdgIcon(n)}" alt="SDG ${n} ${esc(t)} icon" loading="lazy" width="300" height="300"></button>`; }).join(""),
     projects: () => S.projects.map((p) => `<article class="card reveal">${soon(p)}<div class="media">${p.img ? pic(p.img, p.title) : ph("Project photos coming soon")}</div><div class="card-body"><div class="meta"><span class="tag">${esc(p.cause)}</span></div><h3>${esc(p.title)}</h3><p><b>Problem.</b> ${esc(p.problem)}<br><b>Action.</b> ${esc(p.action)}<br><b>Result.</b> ${esc(p.result)}</p>${sdgBadges(p.sdgs)}</div></article>`).join(""),
     causes: () => S.causes.map((c) => `<article class="card cause reveal"><div class="ico">${I[c.ico]}</div><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>${sdgBadges(c.sdgs)}</article>`).join(""),
@@ -112,7 +126,7 @@
       const sparks = Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 7.3 + 3) % 100}%;animation-duration:${6 + (i % 5) * 1.6}s;animation-delay:${(i * .9) % 7}s;transform:scale(${.5 + (i % 3) * .35})"></i>`).join("");
       return `<div class="club reveal"><div class="club-bg"></div><div class="spot"></div><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
       <span class="gear g1">${W}</span><span class="gear g2">${W}</span><span class="gear g3">${W}</span><div class="sparks">${sparks}</div>
-      <div class="club-in"><div class="club-logo-wrap"><div class="club-logo"><img src="/img/gallery/${c.logo}-600.webp" alt="${esc(c.name)} logo" width="600" height="600" loading="lazy"></div><span class="club-tag">Charter member since 2021</span></div>
+      <div class="club-in"><div class="club-logo-wrap"><div class="club-logo"><img src="/img/gallery/${c.logo}-600.webp" alt="${esc(c.name)} logo" width="600" height="600" loading="lazy"></div><span class="club-tag">My home since 2021</span></div>
       <div class="club-text"><span class="eyebrow" style="color:#fff">My home club</span><h2>${esc(c.name)}</h2>
       <p class="club-meta"><span>${esc(c.district)}</span><span>${esc(c.sponsor)}</span><span>Chartered ${esc(c.chartered)}</span></p>
       ${full ? `<p class="club-story">${esc(c.story)}</p>` : ""}
@@ -130,7 +144,7 @@
     skills: () => Object.entries(S.skills).map(([k, v]) => `<div class="card no-stripe reveal"><div class="card-body"><h3>${esc(k)}</h3><div class="skills">${v.map((s) => `<span>${esc(s)}</span>`).join("")}</div></div></div>`).join(""),
     speakingPast: () => S.speaking.past.map((s) => `<article class="card cause reveal"><div class="ico">${I.mic}</div><h3>${esc(s.t)}</h3><p>${esc(s.role)}${s.y ? " · " + esc(s.y) : ""}</p></article>`).join(""),
     speakingUp: () => S.speaking.upcoming.length ? S.speaking.upcoming.map((s) => `<article class="card cause"><h3>${esc(s.t)}</h3><p>${esc(s.when)}</p></article>`).join("")
-      : `<article class="card cause"><span class="soon">Coming soon</span><h3>No public events announced yet</h3><p>Want him at yours? Send an invite below.</p></article>`
+      : `<article class="card cause"><span class="soon">Coming soon</span><h3>No public events announced yet</h3><p>Want me at yours? Send an invite below.</p></article>`
   };
   const unsp = (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&h=${Math.round(w * .525)}&q=72`;
   window.unsp = unsp;
