@@ -263,6 +263,28 @@
     }, { passive: true });
   }
 
+  /* photo-rail slow: keep moving, ease down to 30% speed on hover */
+  if (!reduce) $$(".photo-rail").forEach((rail) => {
+    const track = rail.querySelector(".rail-track"); if (!track) return;
+    track.style.animation = "none";
+    const dir = rail.classList.contains("reverse") ? 1 : -1, base = rail.classList.contains("reverse") ? 34 : 40;
+    let x = dir === 1 ? -track.scrollWidth / 2 : 0, speed = base, target = base, last = performance.now(), visible = true;
+    rail.addEventListener("pointerenter", () => (target = base * 0.3));
+    rail.addEventListener("pointerleave", () => (target = base));
+    new IntersectionObserver((es) => (visible = es[0].isIntersecting)).observe(rail);
+    const step = (t) => {
+      const dt = Math.min((t - last) / 1000, 0.05); last = t;
+      if (visible && !document.hidden) {
+        speed += (target - speed) * Math.min(dt * 4, 1);
+        const half = track.scrollWidth / 2; x += dir * speed * dt;
+        if (x <= -half) x += half; if (x >= 0) x -= half;
+        track.style.transform = `translate3d(${x}px,0,0)`;
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+
   /* club section: spotlight, parallax, chip glow */
   $$(".club").forEach((cl) => {
     if (reduce) return;
