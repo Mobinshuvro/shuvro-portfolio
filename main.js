@@ -119,6 +119,9 @@
       ${full ? `<ul class="club-wins">${c.wins.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
       <div class="hero-ctas" style="margin-top:22px">${full ? "" : `<a class="btn btn-gold" href="/rotaract#club">The club story &rarr;</a>`}<a class="btn btn-ghost" href="${c.facebook}" target="_blank" rel="noopener">Club on Facebook</a></div>
       </div></div></div>`; },
+    rail: (el) => { const imgs = S.gallery.filter((g) => g.img); const row = +el.dataset.row; const pick = imgs.filter((_, i) => i % 2 === row).slice(0, 16);
+      const items = pick.map((g) => `<a class="rail-item" href="/gallery" aria-label="${esc(g.cap)}"><img src="/img/gallery/${g.img}-600.webp" alt="${esc(g.cap)}" loading="lazy" width="${g.w}" height="${g.h}"><span>${esc(g.cap)}</span></a>`).join("");
+      return `<div class="rail-track">${items}${items.replace(/<a /g, '<a aria-hidden="true" tabindex="-1" ')}</div>`; },
     hobbies: () => S.personal.hobbies.map((h) => `<article class="card reveal">${soon(h)}<div class="media">${h.img ? pic(h.img, h.t) : ph(h.t)}</div><div class="card-body"><h3>${esc(h.t)}</h3><p>${esc(h.d)}</p></div></article>`).join(""),
     experience: () => S.experience.map((x) => `<div class="xp"><div class="when">${esc(x.when)}${x.logo ? `<img class="xp-logo" src="/img/logos/${x.logo}.webp" alt="" loading="lazy">` : ""}</div><div><h3>${esc(x.role)}</h3><div class="at">${esc(x.at)}</div><ul>${x.pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div></div>`).join(""),
     education: () => S.education.map((x) => `<div class="xp"><div class="when">${esc(x.when)}${x.logo ? `<img class="xp-logo" src="/img/logos/${x.logo}.webp" alt="" loading="lazy">` : ""}</div><div><h3>${esc(x.role)}</h3><div class="at">${esc(x.at)}</div></div></div>`).join(""),
