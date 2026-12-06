@@ -158,6 +158,9 @@ home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
 <section class="section" style="padding-top:0"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Conferences &amp; programs</span><h2 class="h-sec">Where I've <span class="it">shown up</span></h2></div><a class="btn btn-ghost" href="/speaking">Speaking &amp; events {ARROW}</a></div>
 <div class="grid g-4" data-render="events"></div></div></section>
 
+<section class="section" style="padding-bottom:40px"><div class="wrap center"><span class="eyebrow">Partners &amp; clubs</span><h2 class="h-sec" style="font-size:clamp(28px,3.4vw,40px)">Working <span class="it">alongside</span></h2></div>
+<div class="marquee mt-l" data-render="partners"></div></section>
+
 <section class="section alt" id="work"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Featured projects</span><h2 class="h-sec">Case studies <span class="it">in service</span></h2></div>
 <a class="btn btn-ghost" href="/volunteer">All volunteer work {ARROW}</a></div>
@@ -171,8 +174,6 @@ home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
 <div class="photo-rail reverse" data-render="rail" data-row="1"></div>
 </section>
 
-<section class="section" style="padding-bottom:40px"><div class="wrap center"><span class="eyebrow">Partners &amp; clubs</span><h2 class="h-sec" style="font-size:clamp(28px,3.4vw,40px)">Working <span class="it">alongside</span></h2></div>
-<div class="marquee mt-l" data-render="partners"></div></section>
 
 
 <section class="section"><div class="wrap">
