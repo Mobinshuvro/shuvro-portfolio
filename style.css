@@ -946,3 +946,14 @@ img.sdg-badge:hover{transform:translateY(-3px) scale(1.12)}
   .club-wins{text-align:left}
   .club .hero-ctas{justify-content:center}
 }
+/* causes: compact, 2 per row on phones */
+@media (max-width:620px){
+  [data-render="causes"]{grid-template-columns:repeat(2,1fr)!important;gap:10px}
+  .cause{padding:14px 14px 16px;gap:6px}
+  .cause .ico{width:36px;height:36px;border-radius:11px}
+  .cause .ico svg{width:18px;height:18px}
+  .cause h3{font-size:15px;line-height:1.2;margin-top:2px}
+  .cause p{font-size:12.5px;line-height:1.45}
+  .cause .sdg-badges{gap:4px;margin-top:6px}
+  .cause img.sdg-badge{width:24px;height:24px;border-radius:5px}
+}
