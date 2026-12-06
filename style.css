@@ -1039,3 +1039,28 @@ img.sdg-badge:hover{transform:translateY(-3px) scale(1.12)}
 @keyframes fl-in{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.foot-links a{animation:none!important;opacity:1!important;transform:none!important}}
 @media (max-width:860px){.hero .hero-ctas,.hero .hero-socials{justify-content:center;display:flex;flex-wrap:wrap}.hero .hero-badge{display:flex;width:fit-content;margin-left:auto;margin-right:auto}}
+/* ===== SDG v2: big hero tile + continuous motion ===== */
+.sdg-grid{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:10px!important;max-width:1040px}
+.sdg-logo{grid-column:span 2!important;grid-row:span 2!important;aspect-ratio:1!important;position:relative;overflow:hidden;isolation:isolate;justify-content:center!important;align-items:center!important;text-align:center;padding:18px!important;gap:10px!important;border-radius:18px!important;border:0!important;background:var(--surface)}
+.sdg-logo::before{content:"";position:absolute;inset:-50%;z-index:-2;background:conic-gradient(#E5243B,#DDA63A,#4C9F38,#C5192D,#FF3A21,#26BDE2,#FCC30B,#A21942,#FD6925,#DD1367,#FD9D24,#BF8B2E,#3F7E44,#0A97D9,#56C02B,#00689D,#19486A,#E5243B);animation:spin 8s linear infinite}
+.sdg-logo::after{content:"";position:absolute;inset:3px;z-index:-1;border-radius:15px;background:var(--surface)}
+.sdg-logo img{width:clamp(70px,9vw,110px)!important;height:clamp(70px,9vw,110px)!important;animation:spin 18s linear infinite!important;filter:drop-shadow(0 6px 18px rgba(0,0,0,.25))}
+.sdg-logo b{font-size:clamp(24px,2.8vw,40px)!important;line-height:1.02}
+.sdg-logo small{display:block!important;font-size:12px!important;opacity:.75}
+.sdg-orbit{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;border:1px dashed color-mix(in srgb,var(--ink) 25%,transparent);top:50%;left:50%;translate:-50% -50%;z-index:-1;animation:spin 40s linear infinite reverse}
+.sdg-orbit::before{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:#FCC30B;box-shadow:0 0 12px #FCC30B}
+/* colored goals: float, glow pulse, shine sweep */
+.sdg.on{animation:sdgFloat 4.2s ease-in-out infinite,sdgGlow 3.2s ease-in-out infinite;animation-delay:calc(var(--i) * -.37s),calc(var(--i) * -.23s)}
+.sdg.on::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);translate:-130% 0;animation:sdgShine 5.5s ease-in-out infinite;animation-delay:calc(var(--i) * .33s);pointer-events:none}
+/* faded goals: slow breathing wave */
+.fx.in .sdg-grid > .sdg:not(.on),.sdg:not(.on){animation:sdgBreath 6s ease-in-out infinite;animation-delay:calc(var(--i) * .35s)}
+@keyframes sdgFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes sdgGlow{0%,100%{box-shadow:0 4px 14px color-mix(in srgb,var(--c) 25%,transparent)}50%{box-shadow:0 10px 30px color-mix(in srgb,var(--c) 65%,transparent)}}
+@keyframes sdgShine{0%,60%{translate:-130% 0}85%,100%{translate:130% 0}}
+@keyframes sdgBreath{0%,100%{opacity:.14;scale:1}50%{opacity:.34;scale:.96}}
+@media (max-width:900px){.sdg-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media (max-width:520px){.sdg-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+  .sdg-logo{grid-column:span 4!important;grid-row:span 1!important;aspect-ratio:auto!important;flex-direction:row!important;padding:16px!important;gap:14px!important;text-align:left}
+  .sdg-logo img{width:64px!important;height:64px!important}.sdg-logo b{font-size:24px!important}.sdg-logo small{display:none!important}.sdg-orbit{display:none}}
+@media (prefers-reduced-motion:reduce){.sdg,.sdg::after,.sdg-logo::before,.sdg-orbit,.sdg-logo img{animation:none!important}}
+.hero .hero-ctas .btn{padding-top:11px!important;padding-bottom:11px!important;min-height:0!important}@media (max-width:620px){.hero .hero-ctas .btn{padding:10px 20px!important;font-size:15px}}
