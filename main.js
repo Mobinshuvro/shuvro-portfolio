@@ -48,11 +48,11 @@
   if (header) header.outerHTML = `
   <header class="nav"><div class="sdg-stripe"></div><div class="wrap nav-in">
     <a class="logo" href="/" aria-label="Home"><span class="logo-mark">M<i>b</i></span><span>Mobin <em>Shuvro</em></span></a>
-    <ul class="nav-links" id="navlinks"><span class="nav-pill" aria-hidden="true"></span>${links.map(([h, t], i) => `<li style="--i:${i}"><a href="${h}"${isCur(h) ? ' aria-current="page"' : ""}><span>${t}</span></a></li>`).join("")}</ul>
+    <ul class="nav-links" id="navlinks"><span class="nav-pill" aria-hidden="true"></span>${links.map(([h, t], i) => `<li style="--i:${i}"><a href="${h}"${isCur(h) ? ' aria-current="page"' : ""}><em class="mn-num">${String(i + 1).padStart(2, "0")}</em><span>${t}</span></a></li>`).join("")}<li class="mn-foot" style="--i:${links.length}"><a class="mn-mail" href="mailto:${S.email}">${S.email}</a><div class="mn-soc">${socialLinks()}</div><span class="mn-motto">Service Above Self</span></li><div class="mn-blob b1"></div><div class="mn-blob b2"></div></ul>
     <div class="nav-actions">
       <button class="icon-btn theme-toggle" id="themeBtn" aria-label="Switch light and dark theme" title="Light: Rotaract · Dark: Rotary"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <a class="btn btn-primary nav-cta" href="/contact" style="padding:10px 18px">Let's talk</a>
-      <button class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false">${I.menu}</button>
+      <button class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false"><span class="bl"></span><span class="bl"></span><span class="bl"></span></button>
     </div></div></header>`;
   const footer = $("#site-footer");
   if (footer) footer.outerHTML = `
@@ -83,7 +83,7 @@
   let lastY = 0; addEventListener("scroll", () => { const y = scrollY; navEl && navEl.classList.toggle("scrolled", y > 30); lastY = y; }, { passive: true });
 
   const burger = $("#burger"), nl = $("#navlinks");
-  burger && burger.addEventListener("click", () => { const o = nl.classList.toggle("open"); burger.setAttribute("aria-expanded", o); });
+  burger && burger.addEventListener("click", () => { const o = nl.classList.toggle("open"); burger.setAttribute("aria-expanded", o); document.documentElement.classList.toggle("menu-open", o); });
 
   /* ---------- theme toggle (Rotaract / Rotary) ---------- */
   const root = document.documentElement;
