@@ -1,0 +1,208 @@
+/* =========================================================
+   SITE CONTENT. Edit this file to update the site.
+   Items marked placeholder:true are temporary and show a
+   "Coming soon" tag. A dashboard can edit this later.
+   ========================================================= */
+window.SITE = {
+  name: "Abu Tauhid Md. Mobin Shuvro",
+  short: "Mobin Shuvro",
+  title: "Rotaractor · Marketer · Entrepreneur",
+  mission: "Turning young energy into community impact, one project at a time.",
+  email: "atm.mobinshuvro@gmail.com",
+  photo: "/img/shuvro-1200.webp",       // set to "" to show the monogram
+  photoSmall: "/img/shuvro-600.webp",
+  socials: {
+    linkedin: "https://www.linkedin.com/in/abu-tauhid-md-mobin-shuvro/",
+    facebook: "https://www.facebook.com/mobin.shuvro",
+    github: "https://github.com/Mobinshuvro",
+    instagram: ""                        // add URL when ready
+  },
+
+  /* Impact counters (PLACEHOLDER numbers, update later) */
+  stats: [
+    { n: 5,     suffix: "+", label: "Years in Rotaract" },
+    { n: 50,    suffix: "+", label: "Projects delivered" },
+    { n: 1200,  suffix: "+", label: "Volunteer hours" },
+    { n: 10000, suffix: "+", label: "People reached" },
+    { n: 6,     suffix: "",  label: "Leadership roles" }
+  ],
+
+  /* Leadership roles (from CV) */
+  roles: [
+    { lvl: "Club", title: "President", org: "Rotaract Club of Dhaka Dynamic", yrs: "2023 - 2024",
+      more: "Led the club board, set the year's service plan and represented the club across District 3281." },
+    { lvl: "Club", title: "IPP & Membership Chair", org: "Rotaract Club of Dhaka Dynamic", yrs: "2024 - 2025",
+      more: "Guided the new board as Immediate Past President and led member recruitment and retention." },
+    { lvl: "Club", title: "Rotaract Learning Facilitator", org: "Rotaract Club of Dhaka Dynamic", yrs: "2025 - Present",
+      more: "Runs learning sessions so new members understand Rotaract, its programs and how to lead projects." },
+    { lvl: "District", title: "Cultural Committee Member", org: "Rotaract District 3281", yrs: "2022 - 2023",
+      more: "Helped plan district-level cultural programs that bring clubs from across the district together." },
+    { lvl: "Club", title: "Club Service Director", org: "Rotaract Club of Dhaka Commerce College", yrs: "2021 - 2022",
+      more: "His first board role: kept members engaged through fellowship, meetings and club activities." },
+    { lvl: "Committee", title: "Member", org: "Leo Club of Dhaka Greenbay", yrs: "",
+      more: "Service work alongside the Lions family of youth clubs." }
+  ],
+
+  /* Timeline (from CV and certificates) */
+  timeline: [
+    { y: "2021", t: "Joined the Rotaract movement", d: "Club Service Director, Rotaract Club of Dhaka Commerce College. Finished HSC at Dhaka Commerce College." },
+    { y: "2022", t: "Stepped up to district level", d: "Cultural Committee Member, Rotaract District 3281. Started as Sales & Marketing Executive at Square Electronics." },
+    { y: "2023", t: "Club President", d: "President of Rotaract Club of Dhaka Dynamic. Attended Rotasia 2023." },
+    { y: "2024", t: "RYLA Best Camper, and a business", d: "Graduated RYLA (RI District 3281) as Best Camper. IPP & Membership Chair. Founded Electro Tech Inc." },
+    { y: "2025", t: "Supply chain credentials", d: "Certified Supply Chain Analyst (ISCEA). Scholarship winner, ISCEA Global Case Competition. Rotaract Learning Facilitator." },
+    { y: "2026", t: "Graduate and global learner", d: "BBA in Marketing, BUBT. Selected for Harvard Business School's Aspire Leaders Program. IELTS 7.5, now teaching IELTS." }
+  ],
+
+  /* SDGs he has worked on (CONFIRM). Keys are goal numbers. */
+  sdgWork: {
+    1:  ["Blanket Distribution Projects for winter relief"],
+    3:  ["Dengue Awareness Project"],
+    4:  ["Rotaract learning sessions for members", "IELTS teaching"],
+    17: ["Cultural Exchange Program with Nepal", "50+ community and international projects with partner clubs"]
+  },
+
+  /* Featured projects: placeholders until details arrive */
+  projects: [
+    { title: "Featured project", cause: "Health", sdgs: [3], placeholder: true,
+      problem: "Problem to be added.", action: "What he did, to be added.", result: "Result to be added." },
+    { title: "Featured project", cause: "Poverty relief", sdgs: [1], placeholder: true,
+      problem: "Problem to be added.", action: "What he did, to be added.", result: "Result to be added." },
+    { title: "Featured project", cause: "International understanding", sdgs: [17, 16], placeholder: true,
+      problem: "Problem to be added.", action: "What he did, to be added.", result: "Result to be added." }
+  ],
+
+  /* Volunteer work, filterable by cause */
+  volunteer: [
+    { title: "Dengue Awareness Project", org: "Rotaract Club of Dhaka Dynamic", cause: "Health", sdgs: [3], yrs: "", did: "Community awareness on dengue prevention. Details coming soon.", placeholder: true },
+    { title: "Blanket Distribution Projects", org: "Rotaract Club of Dhaka Dynamic", cause: "Poverty relief", sdgs: [1], yrs: "", did: "Winter blanket drives for people in need. Details coming soon.", placeholder: true },
+    { title: "Cultural Exchange Program with Nepal", org: "Rotaract Club of Dhaka Dynamic", cause: "International understanding", sdgs: [17, 16], yrs: "", did: "International exchange with Rotaractors from Nepal. Details coming soon.", placeholder: true },
+    { title: "Installation Program & Assembly (Host)", org: "Rotaract Club of Dhaka Dynamic", cause: "Club & leadership", sdgs: [17], yrs: "", did: "Hosted club installation ceremonies and assemblies.", placeholder: true },
+    { title: "Rotaract Learning Facilitator", org: "Rotaract Club of Dhaka Dynamic", cause: "Education", sdgs: [4], yrs: "2025 - Present", did: "Trains members on Rotaract knowledge and project leadership." },
+    { title: "Interviews with international personnel", org: "Rotaract", cause: "International understanding", sdgs: [17], yrs: "", did: "Held interviews with international guests and leaders.", placeholder: true }
+  ],
+
+  /* Rotary areas of focus mapped to SDGs */
+  causes: [
+    { t: "Promoting peace", sdgs: [16, 17], d: "Building understanding across cultures, like the Nepal exchange." , ico: "peace"},
+    { t: "Fighting disease", sdgs: [3], d: "Awareness work on threats like dengue that hit Dhaka every monsoon.", ico: "health" },
+    { t: "Clean water & sanitation", sdgs: [6], d: "Safe water and hygiene as the base of community health.", ico: "water" },
+    { t: "Mothers & children", sdgs: [3, 5], d: "Healthy families and safer childhoods.", ico: "heart" },
+    { t: "Education & literacy", sdgs: [4], d: "Learning sessions, mentoring and teaching English.", ico: "book" },
+    { t: "Local economies", sdgs: [1, 8], d: "Entrepreneurship and relief work that lifts people up.", ico: "growth" },
+    { t: "Protecting the environment", sdgs: [13, 14, 15], d: "Rotary's newest area of focus, and a growing priority.", ico: "leaf" }
+  ],
+
+  awards: [
+    { t: "RYLA Best Camper", by: "RI District 3281", y: "2024" },
+    { t: "Best Promising Rotaractor", by: "Rotaract Conference Delight", y: "" },
+    { t: "Dynamic Achiever", by: "Rotaract Club of Dhaka Dynamic", y: "" },
+    { t: "Scholarship Winner", by: "ISCEA Global Case Competition", y: "2025" },
+    { t: "Aspire Leaders Program (ALP'26)", by: "Harvard Business School", y: "2026" },
+    { t: "3rd Place, Ad-Making Competition", by: "BUBT", y: "" }
+  ],
+
+  /* Certificates (no licence or certificate numbers on the site) */
+  certificates: [
+    { t: "Rotary Youth Leadership Awards (RYLA)", by: "Rotary District 3281", y: "2024", cat: "Rotary & Rotaract" },
+    { t: "Rotasia 2023", by: "Rotasia", y: "2023", cat: "Rotary & Rotaract" },
+    { t: "IPP & Membership Chair, Appreciation", by: "Rotaract Club of Dhaka Dynamic", y: "2025", cat: "Rotary & Rotaract" },
+    { t: "Rotaract Learning & Reference", by: "Rotaract Club of Dhaka Dynamic", y: "", cat: "Rotary & Rotaract" },
+    { t: "Rotaract Membership 2024-25", by: "Rotaract Club of Dhaka Dynamic", y: "2024", cat: "Rotary & Rotaract" },
+    { t: "Rotaract Membership 2025-26", by: "Rotaract Club of Dhaka Dynamic", y: "2025", cat: "Rotary & Rotaract" },
+    { t: "Certified Supply Chain Analyst (CSCA)", by: "ISCEA", y: "2025", cat: "Professional" },
+    { t: "ISCEA Prize Scholarship", by: "ISCEA", y: "2025", cat: "Professional" },
+    { t: "e-GP Registered Tenderer", by: "BPPA", y: "", cat: "Professional" },
+    { t: "AI for Marketers Summit", by: "AI for Marketers Summit", y: "", cat: "Trainings & events" },
+    { t: "Research Foundation to Quality Publication", by: "BUBT (TAFE)", y: "", cat: "Trainings & events" },
+    { t: "TEDx", by: "TEDx", y: "", cat: "Trainings & events" },
+    { t: "IELTS Academic, Band 7.5", by: "IELTS", y: "", cat: "Language" }
+  ],
+
+  gallery: [
+    { cat: "Projects", cap: "Project photo" }, { cat: "Events", cap: "Event photo" },
+    { cat: "Awards", cap: "Award photo" }, { cat: "Projects", cap: "Project photo" },
+    { cat: "Events", cap: "Event photo" }, { cat: "Projects", cap: "Project photo" },
+    { cat: "Awards", cap: "Award photo" }, { cat: "Events", cap: "Event photo" },
+    { cat: "Projects", cap: "Project photo" }
+  ],
+
+  testimonials: [
+    { q: "Shuvro has demonstrated remarkable leadership through his involvement with the Rotaract movement.",
+      who: "Omar Faruck Ansari", role: "Assistant Professor & Chairman (Acting), Dept. of Marketing, BUBT" },
+    { q: "I particularly appreciate his ability to balance academic responsibilities with professional and extracurricular commitments.",
+      who: "Dr. Md. Aslam Uddin", role: "Associate Professor, Dept. of Marketing, BUBT" },
+    { q: "Testimonial from a Rotary leader coming soon.", who: "Rotary leader", role: "To be added", placeholder: true }
+  ],
+
+  media: [
+    { t: "Press feature", by: "Outlet to be added", placeholder: true },
+    { t: "Rotary news mention", by: "Outlet to be added", placeholder: true },
+    { t: "Interview", by: "Outlet to be added", placeholder: true }
+  ],
+
+  partners: ["Rotaract Club of Dhaka Dynamic", "Rotaract District 3281", "Rotary District 3281", "Rotaract Club of Dhaka Commerce College", "Leo Club of Dhaka Greenbay", "BUBT Business Club", "ISCEA", "Partner logo"],
+
+  speaking: {
+    past: [
+      { t: "Club Installation Program", role: "Host", y: "" },
+      { t: "Rotaract Club Assembly", role: "Host", y: "" },
+      { t: "Interviews with international guests", role: "Interviewer", y: "" },
+      { t: "Rotaract learning sessions", role: "Facilitator", y: "2025 - Present" }
+    ],
+    upcoming: []
+  },
+
+  experience: [
+    { when: "Sept 2026 - Present", role: "IELTS Instructor", at: "A2 English Academy",
+      pts: ["Teaches IELTS Listening and Reading through structured lessons and practice.", "Evaluates student performance and gives feedback to raise band scores."] },
+    { when: "Sept 2024 - Present", role: "Owner & CEO", at: "Electro Tech Inc",
+      pts: ["Built B2B go-to-market strategies to grow the sales pipeline.", "Runs sourcing, vendor negotiation and procurement.", "Leads recruitment and team management.", "Delivered RMG sector projects: CAD drawing, LPS and wiring."] },
+    { when: "Aug 2022 - Aug 2024", role: "Sales & Marketing Executive", at: "Square Electronics Inc",
+      pts: ["Created digital marketing content for domestic and international clients.", "Led client communication and end-to-end project workflows.", "Used Meta Business Suite for scheduling, targeting and tracking."] }
+  ],
+  education: [
+    { when: "2026", role: "BBA, Major in Marketing", at: "Bangladesh University of Business and Technology (BUBT)" },
+    { when: "2025", role: "Certified Supply Chain Analyst (CSCA)", at: "International Supply Chain Education Alliance (ISCEA)" },
+    { when: "2021", role: "Higher Secondary Certificate, Commerce", at: "Dhaka Commerce College" },
+    { when: "2019", role: "Secondary School Certificate, Commerce", at: "Monipur High School and College" }
+  ],
+  skills: {
+    "Growth & marketing": ["Brand strategy", "Market research", "Data analytics", "B2B lead generation", "Cold outreach", "Content marketing"],
+    "Supply chain": ["Sourcing", "Procurement", "Vendor negotiation", "SCM"],
+    "Tools": ["Salesforce", "Apollo.io", "LinkedIn Sales Navigator", "Rhino", "AutoCAD", "Illustrator", "Photoshop", "Canva", "AI tools"],
+    "Leadership": ["Club governance", "Team mobilization", "Partnerships", "International projects", "Event hosting"],
+    "Languages": ["Bangla (native)", "English (fluent, IELTS 7.5)"]
+  },
+  personal: {
+    hobbies: [
+      { t: "Travelling", d: "Exploring new places and cultures. More stories soon." },
+      { t: "Dance", d: "Moving to the music whenever he can. More soon." },
+      { t: "More coming", d: "Other interests to be added.", placeholder: true }
+    ],
+    quote: "Service Above Self.",
+    quoteBy: "Rotary International motto"
+  },
+
+  posts: [
+    { slug: "5-leadership-lessons-from-rotaract", title: "From Club Service Director to President: 5 Leadership Lessons from Rotaract", cat: "Leadership", date: "2026-12-06", read: 5, n: 1,
+      excerpt: "Five years, five roles, and the lessons that only come from leading volunteers who don't have to show up." },
+    { slug: "what-is-ryla", title: "What Is RYLA, and Why Every Young Leader Should Apply", cat: "Rotary programs", date: "2026-12-05", read: 5, n: 2,
+      excerpt: "Rotary's youth leadership program is one of the best free leadership trainings a young person can get. Here's how it works." },
+    { slug: "dengue-awareness-bangladesh", title: "Dengue in Bangladesh: Why Awareness Projects Still Matter", cat: "Community health", date: "2026-12-04", read: 5, n: 3,
+      excerpt: "2023 was Bangladesh's worst dengue year on record. Volunteers can't fix that alone, but awareness work still saves lives." },
+    { slug: "ai-personalization-research", title: "AI Personalization Isn't Enough: What My Research Found", cat: "Marketing research", date: "2026-12-03", read: 5, n: 4,
+      excerpt: "My study on AI-based content marketing found something marketers don't want to hear, and one result they should." },
+    { slug: "rotary-areas-of-focus-sdgs", title: "Rotary's 7 Areas of Focus and the SDGs: A Map for Young Volunteers", cat: "SDGs", date: "2026-12-02", read: 5, n: 5,
+      excerpt: "How Rotary's seven causes line up with the UN's 17 goals, and how to use that map to plan better projects." }
+  ]
+};
+
+window.SDGS = [
+  [1,"No poverty","#E5243B"],[2,"Zero hunger","#DDA63A"],[3,"Good health and well-being","#4C9F38"],
+  [4,"Quality education","#C5192D"],[5,"Gender equality","#FF3A21"],[6,"Clean water and sanitation","#26BDE2"],
+  [7,"Affordable and clean energy","#FCC30B"],[8,"Decent work and economic growth","#A21942"],
+  [9,"Industry, innovation and infrastructure","#FD6925"],[10,"Reduced inequalities","#DD1367"],
+  [11,"Sustainable cities and communities","#FD9D24"],[12,"Responsible consumption and production","#BF8B2E"],
+  [13,"Climate action","#3F7E44"],[14,"Life below water","#0A97D9"],[15,"Life on land","#56C02B"],
+  [16,"Peace, justice and strong institutions","#00689D"],[17,"Partnerships for the goals","#19486A"]
+];

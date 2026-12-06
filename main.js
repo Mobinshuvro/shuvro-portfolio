@@ -1,0 +1,200 @@
+/* Shared nav, footer, effects and section renderers */
+(function () {
+  const S = window.SITE, SDG = window.SDGS;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const sdgColor = (n) => (SDG.find((g) => g[0] === n) || [, , "#999"])[2];
+  const sdgName = (n) => (SDG.find((g) => g[0] === n) || [, ""])[1];
+
+  const I = {
+    linkedin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm7 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.5Z"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46h1.6V4.46A21 21 0 0 0 14.27 4.3c-2.3 0-3.87 1.4-3.87 3.98v2.22H7.8v3h2.6V21h3.1Z"/></svg>',
+    github: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>',
+    image: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>',
+    medal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="14" r="6"/><path d="M8.5 9 6 3h4l2 4 2-4h4l-2.5 6"/></svg>',
+    wheel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v5.5M12 14.5V20M4 12h5.5M14.5 12H20M6.3 6.3l4 4M13.7 13.7l4 4M17.7 6.3l-4 4M10.3 13.7l-4 4"/></svg>',
+    menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    peace: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 12l-6.4 6.4M12 12l6.4 6.4"/></svg>',
+    health: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>',
+    water: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>',
+    growth: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
+    leaf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19 13 11"/></svg>',
+    mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'
+  };
+  window.ICONS = I;
+  const socialLinks = () => Object.entries(S.socials).filter(([, u]) => u)
+    .map(([k, u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${k}">${I[k]}</a>`).join("") +
+    `<a href="mailto:${S.email}" aria-label="Email">${I.mail}</a>`;
+  const ph = (label, icon = "image") => `<div class="ph">${I[icon]}<span>${esc(label)}</span></div>`;
+  const sdgBadges = (arr) => `<div class="sdg-badges">${(arr || []).map((n) => `<span class="sdg-badge" style="--c:${sdgColor(n)}" title="SDG ${n}: ${esc(sdgName(n))}">${n}</span>`).join("")}</div>`;
+  const soon = (it) => (it && it.placeholder ? '<span class="soon">Coming soon</span>' : "");
+
+  /* ---------- nav & footer ---------- */
+  const links = [["/", "Home"], ["/rotaract", "Rotaract"], ["/volunteer", "Volunteer"], ["/certificates", "Certificates"], ["/gallery", "Gallery"], ["/speaking", "Speaking"], ["/blog", "Blog"], ["/about", "About"], ["/contact", "Contact"]];
+  const path = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
+  const isCur = (h) => (h === "/" ? path === "/" || path === "/index" : path === h || path.startsWith(h + "/"));
+  const header = $("#site-nav");
+  if (header) header.outerHTML = `
+  <header class="nav"><div class="sdg-stripe"></div><div class="wrap nav-in">
+    <a class="logo" href="/" aria-label="Home"><span class="logo-mark">S</span><span>Mobin <em>Shuvro</em></span></a>
+    <ul class="nav-links" id="navlinks">${links.map(([h, t]) => `<li><a href="${h}"${isCur(h) ? ' aria-current="page"' : ""}>${t}</a></li>`).join("")}</ul>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="Switch Rotaract / Rotary theme" title="Switch Rotaract / Rotary theme"><span class="theme-dot"></span></button>
+      <a class="btn btn-primary nav-cta" href="/contact" style="padding:10px 18px">Let's talk</a>
+      <button class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false">${I.menu}</button>
+    </div></div></header>`;
+  const footer = $("#site-footer");
+  if (footer) footer.outerHTML = `
+  <footer class="footer"><div class="sdg-stripe"></div><div class="wrap">
+    <div class="foot-grid">
+      <div><p class="foot-big">Let's build <em>something good</em> together.</p>
+        <a class="btn btn-gold" href="mailto:${S.email}" style="margin-top:14px">${I.mail} ${S.email}</a>
+        <div><span class="proud"><span class="wheel">${I.wheel}</span> Proud Rotaractor · District 3281</span></div></div>
+      <div><h4>Explore</h4><ul>${links.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></div>
+      <div><h4>Connect</h4><div class="socials">${socialLinks()}</div>
+        <h4 style="margin-top:26px">Resume</h4><a href="/resume.pdf" download>${"Download CV"} &rarr;</a></div>
+    </div>
+    <div class="foot-bottom"><span>&copy; ${new Date().getFullYear()} ${S.name}</span><span>Service Above Self</span></div>
+  </div></footer>`;
+
+  const burger = $("#burger"), nl = $("#navlinks");
+  burger && burger.addEventListener("click", () => { const o = nl.classList.toggle("open"); burger.setAttribute("aria-expanded", o); });
+
+  /* ---------- theme toggle (Rotaract / Rotary) ---------- */
+  const root = document.documentElement;
+  const tb = $("#themeBtn");
+  tb && tb.addEventListener("click", () => {
+    const next = root.dataset.theme === "rotary" ? "" : "rotary";
+    if (next) root.dataset.theme = next; else delete root.dataset.theme;
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  /* ---------- cursor glow ---------- */
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && matchMedia("(pointer:fine)").matches) {
+    const g = document.createElement("div"); g.className = "cursor-glow"; document.body.prepend(g);
+    let x = 0, y = 0, raf;
+    addEventListener("pointermove", (e) => { x = e.clientX; y = e.clientY; document.body.classList.add("glow-on");
+      if (!raf) raf = requestAnimationFrame(() => { g.style.transform = `translate(${x - 260}px,${y - 260}px)`; raf = 0; }); }, { passive: true });
+    document.addEventListener("mouseleave", () => document.body.classList.remove("glow-on"));
+    g.style.left = g.style.top = "0"; g.style.translate = "0 0";
+  }
+
+  /* ---------- renderers ---------- */
+  const R = {
+    socials: () => socialLinks(),
+    stats: () => S.stats.map((s) => `<div class="stat"><div class="num"><span data-count="${s.n}">0</span>${s.suffix ? `<sup>${s.suffix}</sup>` : ""}</div><div class="lbl">${esc(s.label)}</div></div>`).join(""),
+    timeline: () => S.timeline.map((t) => `<div class="tl-item reveal"><div class="tl-year">${t.y}</div><div class="card no-stripe"><div class="card-body"><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></div></div></div>`).join(""),
+    roles: () => S.roles.map((r) => `<article class="card role reveal" tabindex="0"><div class="card-body"><span class="lvl">${esc(r.lvl)} role</span><h3>${esc(r.title)}</h3><div class="org">${esc(r.org)}</div>${r.yrs ? `<div class="yrs">${esc(r.yrs)}</div>` : ""}<p class="more">${esc(r.more)}</p></div></article>`).join(""),
+    sdgs: () => `<div class="sdg-logo"><b>17 goals.<br><span class="it">His share.</span></b><small>Tap a coloured goal to see related work.</small></div>` +
+      SDG.map(([n, t, c]) => { const on = S.sdgWork[n]; return `<button class="sdg${on ? " on" : ""}" style="--c:${c}" data-sdg="${n}" ${on ? "" : 'aria-disabled="true" tabindex="-1"'} aria-label="SDG ${n}: ${esc(t)}"><span class="n">${n}</span><span class="t">${esc(t)}</span></button>`; }).join(""),
+    projects: () => S.projects.map((p) => `<article class="card reveal">${soon(p)}<div class="media">${ph("Project photos coming soon")}</div><div class="card-body"><div class="meta"><span class="tag">${esc(p.cause)}</span></div><h3>${esc(p.title)}</h3><p><b>Problem.</b> ${esc(p.problem)}<br><b>Action.</b> ${esc(p.action)}<br><b>Result.</b> ${esc(p.result)}</p>${sdgBadges(p.sdgs)}</div></article>`).join(""),
+    causes: () => S.causes.map((c) => `<article class="card cause reveal"><div class="ico">${I[c.ico]}</div><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>${sdgBadges(c.sdgs)}</article>`).join(""),
+    awards: () => S.awards.map((a) => `<article class="card award reveal"><div class="medal">${I.medal}</div><div><h3>${esc(a.t)}</h3><p>${esc(a.by)}${a.y ? " · " + a.y : ""}</p></div></article>`).join(""),
+    testimonials: () => S.testimonials.map((t) => `<article class="card quote reveal">${soon(t)}<q>${esc(t.q)}</q><div class="who"><span class="av">${esc(t.who[0])}</span><div><b>${esc(t.who)}</b><span>${esc(t.role)}</span></div></div></article>`).join(""),
+    partners: () => { const chips = S.partners.map((p) => `<div class="logo-chip">${esc(p)}</div>`).join(""); return `<div class="marquee-track">${chips}${chips}</div>`; },
+    media: () => S.media.map((m) => `<article class="card reveal">${soon(m)}<div class="media">${ph("Press clipping")}</div><div class="card-body"><div class="meta">${esc(m.by)}</div><h3>${esc(m.t)}</h3></div></article>`).join(""),
+    posts: (el) => { const n = +el.dataset.limit || 99; return S.posts.slice(0, n).map(postCard).join(""); },
+    hobbies: () => S.personal.hobbies.map((h) => `<article class="card reveal">${soon(h)}<div class="media">${ph(h.t)}</div><div class="card-body"><h3>${esc(h.t)}</h3><p>${esc(h.d)}</p></div></article>`).join(""),
+    experience: () => S.experience.map((x) => `<div class="xp"><div class="when">${esc(x.when)}</div><div><h3>${esc(x.role)}</h3><div class="at">${esc(x.at)}</div><ul>${x.pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div></div>`).join(""),
+    education: () => S.education.map((x) => `<div class="xp"><div class="when">${esc(x.when)}</div><div><h3>${esc(x.role)}</h3><div class="at">${esc(x.at)}</div></div></div>`).join(""),
+    skills: () => Object.entries(S.skills).map(([k, v]) => `<div class="card no-stripe reveal"><div class="card-body"><h3>${esc(k)}</h3><div class="skills">${v.map((s) => `<span>${esc(s)}</span>`).join("")}</div></div></div>`).join(""),
+    speakingPast: () => S.speaking.past.map((s) => `<article class="card cause reveal"><div class="ico">${I.mic}</div><h3>${esc(s.t)}</h3><p>${esc(s.role)}${s.y ? " · " + esc(s.y) : ""}</p></article>`).join(""),
+    speakingUp: () => S.speaking.upcoming.length ? S.speaking.upcoming.map((s) => `<article class="card cause"><h3>${esc(s.t)}</h3><p>${esc(s.when)}</p></article>`).join("")
+      : `<article class="card cause"><span class="soon">Coming soon</span><h3>No public events announced yet</h3><p>Want him at yours? Send an invite below.</p></article>`
+  };
+  function postCard(p) {
+    const d = new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    return `<a class="card post-card reveal" href="/blog/${p.slug}" data-search="${esc((p.title + " " + p.excerpt + " " + p.cat).toLowerCase())}"><div class="media"><img src="/blogs/opt/blog-${p.n}-600.webp" srcset="/blogs/opt/blog-${p.n}-600.webp 600w, /blogs/opt/blog-${p.n}-1200.webp 1200w" sizes="(max-width:620px) 92vw, 380px" alt="${esc(p.title)}" width="600" height="315" loading="lazy"></div><div class="card-body"><div class="meta"><span class="tag">${esc(p.cat)}</span><span>${d}</span><span>${p.read} min read</span></div><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p></div></a>`;
+  }
+  window.postCard = postCard;
+
+  $$("[data-render]").forEach((el) => { const f = R[el.dataset.render]; if (f) el.innerHTML = f(el); });
+
+  /* Volunteer list with filters */
+  const vol = $("#volunteerList");
+  if (vol) {
+    const causes = ["All", ...new Set(S.volunteer.map((v) => v.cause))];
+    const fb = $("#volFilters");
+    fb.innerHTML = causes.map((c, i) => `<button class="chip${i ? "" : " on"}" data-f="${esc(c)}">${esc(c)}</button>`).join("");
+    const draw = (f) => { vol.innerHTML = S.volunteer.filter((v) => f === "All" || v.cause === f).map((v) =>
+      `<article class="card reveal in">${soon(v)}<div class="media">${ph("Photos coming soon")}</div><div class="card-body"><div class="meta"><span class="tag">${esc(v.cause)}</span>${v.yrs ? `<span>${esc(v.yrs)}</span>` : ""}</div><h3>${esc(v.title)}</h3><p><i>${esc(v.org)}</i><br>${esc(v.did)}</p>${sdgBadges(v.sdgs)}</div></article>`).join(""); };
+    draw("All");
+    fb.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; $$(".chip", fb).forEach((x) => x.classList.toggle("on", x === b)); draw(b.dataset.f); });
+  }
+
+  /* Certificates with filters + lightbox */
+  const cl = $("#certList");
+  if (cl) {
+    const cats = ["All", ...new Set(S.certificates.map((c) => c.cat))];
+    const fb = $("#certFilters");
+    fb.innerHTML = cats.map((c, i) => `<button class="chip${i ? "" : " on"}" data-f="${esc(c)}">${esc(c)}</button>`).join("");
+    const draw = (f) => { cl.innerHTML = S.certificates.filter((c) => f === "All" || c.cat === f).map((c) =>
+      `<article class="card reveal in"><button class="g-item" style="border:0;border-radius:0;margin:0" data-lb="${esc(c.t)}" aria-label="View ${esc(c.t)}"><div class="media" style="aspect-ratio:4/3">${ph("Certificate image")}</div></button><div class="card-body"><div class="meta"><span class="tag gold">${esc(c.cat)}</span>${c.y ? `<span>${c.y}</span>` : ""}</div><h3>${esc(c.t)}</h3><p>${esc(c.by)}</p></div></article>`).join(""); };
+    draw("All");
+    fb.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; $$(".chip", fb).forEach((x) => x.classList.toggle("on", x === b)); draw(b.dataset.f); });
+  }
+
+  /* Gallery with tabs */
+  const gl = $("#galleryList");
+  if (gl) {
+    const fb = $("#galFilters");
+    fb.innerHTML = ["All", "Projects", "Events", "Awards"].map((c, i) => `<button class="chip${i ? "" : " on"}" data-f="${c}">${c}</button>`).join("");
+    const hs = [260, 340, 220, 300, 380, 240];
+    const draw = (f) => { gl.innerHTML = S.gallery.filter((g) => f === "All" || g.cat === f).map((g, i) =>
+      `<button class="g-item" data-lb="${esc(g.cap)}">${g.src ? `<img src="${g.src}" alt="${esc(g.cap)}" loading="lazy">` : `<div class="ph" style="height:${hs[i % hs.length]}px">${I.image}<span>${esc(g.cat)} photo coming soon</span></div>`}<span class="cap">${esc(g.cap)}</span></button>`).join(""); };
+    draw("All");
+    fb.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; $$(".chip", fb).forEach((x) => x.classList.toggle("on", x === b)); draw(b.dataset.f); });
+  }
+
+  /* Lightbox */
+  if ($("[data-lb], #galleryList, #certList")) {
+    const lb = document.createElement("div"); lb.className = "lightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
+    lb.innerHTML = `<button class="lb-close" aria-label="Close">&times;</button><figure><div class="lb-media"></div><figcaption></figcaption></figure>`;
+    document.body.append(lb);
+    const close = () => lb.classList.remove("open");
+    lb.addEventListener("click", (e) => { if (e.target === lb || e.target.closest(".lb-close")) close(); });
+    addEventListener("keydown", (e) => e.key === "Escape" && close());
+    document.addEventListener("click", (e) => { const t = e.target.closest("[data-lb]"); if (!t) return;
+      const img = t.querySelector("img"); $(".lb-media", lb).innerHTML = img ? `<img src="${img.src}" alt="${esc(img.alt)}">` : ph(t.dataset.lb + " (image coming soon)");
+      $("figcaption", lb).textContent = t.dataset.lb; lb.classList.add("open"); });
+  }
+
+  /* SDG interactions */
+  const sg = $("#sdgGrid"), sp = $("#sdgPanel");
+  if (sg && sp) {
+    const show = (n) => { const w = S.sdgWork[n]; sp.style.setProperty("--c", sdgColor(n));
+      sp.innerHTML = `<h3>SDG ${n}: ${esc(sdgName(n))}</h3><ul>${w.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+      $$(".sdg", sg).forEach((b) => b.classList.toggle("active", +b.dataset.sdg === n)); };
+    sg.addEventListener("click", (e) => { const b = e.target.closest(".sdg.on"); if (b) show(+b.dataset.sdg); });
+    const first = +Object.keys(S.sdgWork)[0]; first && show(first);
+  }
+
+  /* Blog search */
+  const bs = $("#blogSearch");
+  bs && bs.addEventListener("input", () => { const q = bs.value.trim().toLowerCase();
+    $$("#postGrid .post-card").forEach((c) => (c.style.display = c.dataset.search.includes(q) ? "" : "none")); });
+
+  /* Keep reading (on posts) */
+  const kr = $("#keepReading");
+  if (kr) { const cur = kr.dataset.slug; kr.innerHTML = S.posts.filter((p) => p.slug !== cur).slice(0, 3).map(postCard).join(""); }
+
+  /* Hero photo */
+  $$("[data-photo]").forEach((el) => { if (S.photo) el.innerHTML = `<img src="${S.photo}" srcset="${S.photoSmall} 600w, ${S.photo} 1200w" sizes="(max-width:860px) 340px, 440px" alt="Portrait of ${esc(S.name)}" width="600" height="750" fetchpriority="high" onerror="this.remove()">`; });
+
+  /* Reveal + counters */
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; e.target.classList.add("in"); io.unobserve(e.target); }), { rootMargin: "0px 0px -8% 0px" });
+  $$(".reveal").forEach((el) => io.observe(el));
+  const fmt = (n) => n.toLocaleString("en-US");
+  const co = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; co.unobserve(e.target);
+    const el = e.target, end = +el.dataset.count; if (reduce) { el.textContent = fmt(end); return; }
+    const t0 = performance.now(), dur = 1600; const step = (t) => { const p = Math.min((t - t0) / dur, 1); el.textContent = fmt(Math.round(end * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }), { threshold: .4 });
+  $$("[data-count]").forEach((el) => co.observe(el));
+})();

@@ -1,0 +1,303 @@
+#!/usr/bin/env python3
+"""Generates the static HTML pages. Run: python3 _tools/build.py
+Not a deploy step: the generated .html files are committed as plain files."""
+import json, os, re, datetime, pathlib
+from posts import POSTS
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+BASE = "https://shuvro-portfolio-five.vercel.app"   # change to final domain at launch
+NOINDEX = True                                       # set False at launch
+VER = datetime.datetime.now().strftime("%Y%m%d%H%M")
+NAME = "Abu Tauhid Md. Mobin Shuvro"
+EMAIL = "atm.mobinshuvro@gmail.com"
+SAME_AS = ["https://www.linkedin.com/in/abu-tauhid-md-mobin-shuvro/", "https://www.facebook.com/mobin.shuvro", "https://github.com/Mobinshuvro"]
+FONTS = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Instrument+Serif:ital@0;1&display=swap"
+
+def head(title, desc, path, ld=None, og="/img/og.jpg", ogtype="website"):
+    url = BASE + (path if path != "/" else "")
+    ld_html = "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in (ld or []))
+    robots = '<meta name="robots" content="noindex">' if NOINDEX else ""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+{robots}
+<meta name="theme-color" content="#D91B5C">
+<meta property="og:type" content="{ogtype}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{BASE}{og}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{BASE}{og}">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{FONTS}">
+<link rel="stylesheet" href="/style.css?v={VER}">
+<script>try{{if(localStorage.getItem('theme')==='rotary')document.documentElement.dataset.theme='rotary'}}catch(e){{}}</script>
+{ld_html}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-nav"></div>
+<main id="main">
+"""
+
+def foot():
+    return f"""</main>
+<div id="site-footer"></div>
+<script src="/data.js?v={VER}" defer></script>
+<script src="/main.js?v={VER}" defer></script>
+</body>
+</html>
+"""
+
+def page_head(eyebrow, h1_html, lead):
+    return f"""<section class="page-head"><div class="hero-bg"></div><div class="wrap">
+<span class="eyebrow">{eyebrow}</span><h1>{h1_html}</h1><p class="lead">{lead}</p></div></section>"""
+
+ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>'
+MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>'
+
+def booking():
+    days = "".join(f'<span class="{"av" if i in (9,11,16,18,23,25) else ""}">{i}</span>' for i in range(1, 29))
+    return f"""<section class="section" id="book"><div class="wrap">
+<div class="booking reveal"><div class="sdg-stripe"></div><div class="booking-in">
+<div class="booking-side"><span class="eyebrow">Book a meeting</span><h2 class="h-sec" style="font-size:clamp(30px,3.6vw,44px)">Let's find <span class="it">a time</span>.</h2>
+<p class="lead" style="font-size:16px">Partnerships, projects, speaking or just a conversation about Rotaract. Online booking is coming soon. Until then, email works best.</p>
+<a class="btn btn-primary" href="mailto:{EMAIL}?subject=Meeting%20request">{MAIL} Request a meeting</a></div>
+<div class="booking-cal"><div><div class="cal-mock">{"".join(f"<span style='background:none;border:0;font-weight:700'>{d}</span>" for d in "MTWTFSS")}{days}</div>
+<span class="soon" style="position:static">Calendar booking coming soon</span></div></div>
+</div></div></div></section>"""
+
+def cta_join():
+    return f"""<section class="section"><div class="wrap"><div class="cta-band reveal">
+<span class="eyebrow" style="color:#fff">Volunteer with me</span>
+<h2>Service is better <span class="it">together</span>.</h2>
+<p>Join a project, partner with the club, or start your own Rotaract journey. Every big project started with one person saying yes.</p>
+<div class="hero-ctas" style="margin-top:26px;position:relative;z-index:1">
+<a class="btn btn-gold" href="mailto:{EMAIL}?subject=I%20want%20to%20volunteer">Volunteer with me {ARROW}</a>
+<a class="btn btn-ghost" href="https://www.rotary.org/en/get-involved/rotaract-clubs" target="_blank" rel="noopener">Join Rotaract</a></div>
+</div></div></section>"""
+
+PERSON = {"@context": "https://schema.org", "@type": "Person", "name": NAME, "alternateName": "Mobin Shuvro",
+          "url": BASE, "image": BASE + "/img/shuvro-1200.webp", "jobTitle": "Rotaractor, Marketer, Entrepreneur",
+          "email": "mailto:" + EMAIL, "sameAs": SAME_AS,
+          "alumniOf": {"@type": "CollegeOrUniversity", "name": "Bangladesh University of Business and Technology"},
+          "memberOf": {"@type": "Organization", "name": "Rotaract Club of Dhaka Dynamic"}}
+
+def w(path, html):
+    p = ROOT / path
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(html, encoding="utf-8")
+
+# ---------------- HOME ----------------
+home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
+            "Abu Tauhid Md. Mobin Shuvro: Rotaract leader from Dhaka, past club President, RYLA Best Camper, marketer and founder of Electro Tech Inc.",
+            "/", [PERSON]) + f"""
+<section class="hero"><div class="hero-bg"></div><div class="wrap hero-grid">
+<div class="reveal">
+<span class="hero-badge"><span class="dot"></span>Rotaract District 3281 · Dhaka, Bangladesh</span>
+<h1>Mobin <span class="it">Shuvro</span></h1>
+<p class="hero-title">Rotaractor · Marketer · Entrepreneur</p>
+<p class="hero-mission">Turning young energy into community impact, one project at a time.</p>
+<div class="hero-ctas"><a class="btn btn-primary" href="/contact">Contact me {ARROW}</a><a class="btn btn-ghost" href="#work">See my work</a></div>
+<div class="hero-socials" data-render="socials"></div>
+</div>
+<div class="portrait reveal"><div class="portrait-frame"><div class="portrait-ph">S</div><div data-photo style="position:absolute;inset:0"></div><div class="sdg-stripe"></div></div>
+<div class="float-card one"><b>50+</b>community &amp;<br>international projects</div>
+<div class="float-card two"><b>'23</b>Club President,<br>RAC Dhaka Dynamic</div></div>
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="wrap"><div class="stats reveal" data-render="stats"></div></div></section>
+
+<section class="section alt" id="journey"><div class="wrap journey">
+<div class="reveal"><span class="eyebrow">My Rotaract journey</span>
+<blockquote>"I came for the projects. I stayed for the <em>people</em>, and for who they helped me become."</blockquote></div>
+<div class="prose reveal">
+<p>It started in 2021 at Dhaka Commerce College, when a friend pulled me into a Rotaract meeting. I took the role of Club Service Director almost by accident, and found out that keeping a team of volunteers together is a skill of its own.</p>
+<p>A year later I was on the Cultural Committee of Rotaract District 3281, meeting Rotaractors from clubs across the district. By 2023 I was President of the Rotaract Club of Dhaka Dynamic, leading the board through a full year of service.</p>
+<p>Since then: RYLA, where I was named Best Camper, a year as Immediate Past President and Membership Chair, and now Learning Facilitator, helping new members find their own way in. More than 50 projects later, Rotaract is still the place where I learn the most.</p>
+<a class="btn btn-ghost" href="/rotaract" style="margin-top:8px">Full timeline {ARROW}</a></div>
+</div></section>
+
+<section class="section" id="sdg"><div class="wrap">
+<div class="sec-head"><div><span class="eyebrow">SDG impact</span><h2 class="h-sec">Where my work meets <span class="it">the Global Goals</span></h2></div>
+<p class="lead" style="max-width:420px">The goals I've worked on are in colour. The rest are faded, for now.</p></div>
+<div class="sdg-grid reveal" id="sdgGrid" data-render="sdgs"></div>
+<div class="sdg-panel" id="sdgPanel" aria-live="polite"></div>
+</div></section>
+
+<section class="section alt" id="work"><div class="wrap">
+<div class="sec-head"><div><span class="eyebrow">Featured projects</span><h2 class="h-sec">Case studies <span class="it">in service</span></h2></div>
+<a class="btn btn-ghost" href="/volunteer">All volunteer work {ARROW}</a></div>
+<div class="grid g-3" data-render="projects"></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="sec-head"><div><span class="eyebrow">Leadership</span><h2 class="h-sec">Roles I've <span class="it">held</span></h2></div>
+<p class="lead" style="max-width:380px">Hover a card to see what each role involved.</p></div>
+<div class="grid g-3" data-render="roles"></div>
+</div></section>
+
+<section class="section alt"><div class="wrap">
+<div class="sec-head"><div><span class="eyebrow">Causes I care about</span><h2 class="h-sec">Rotary's areas of focus, <span class="it">mapped to the SDGs</span></h2></div></div>
+<div class="grid g-4" data-render="causes"></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="sec-head"><div><span class="eyebrow">Awards &amp; recognition</span><h2 class="h-sec">Moments of <span class="it">recognition</span></h2></div>
+<a class="btn btn-ghost" href="/certificates">Certificates {ARROW}</a></div>
+<div class="grid g-3" data-render="awards"></div>
+</div></section>
+
+<section class="section alt"><div class="wrap">
+<div class="sec-head"><div><span class="eyebrow">Testimonials</span><h2 class="h-sec">In <span class="it">their</span> words</h2></div></div>
+<div class="grid g-3" data-render="testimonials"></div>
+</div></section>
+
+<section class="section" style="padding-bottom:40px"><div class="wrap center"><span class="eyebrow">Partners &amp; clubs</span><h2 class="h-sec" style="font-size:clamp(28px,3.4vw,40px)">Working <span class="it">alongside</span></h2></div>
+<div class="marquee mt-l" data-render="partners"></div></section>
+
+<section class="section alt"><div class="wrap">
+<div class="sec-head"><div><span class="eyebrow">Blog &amp; reflections</span><h2 class="h-sec">Latest <span class="it">writing</span></h2></div>
+<a class="btn btn-ghost" href="/blog">All posts {ARROW}</a></div>
+<div class="grid g-3" data-render="posts" data-limit="3"></div>
+</div></section>
+{booking()}
+{cta_join()}
+""" + foot()
+w("index.html", home)
+
+# ---------------- ROTARACT ----------------
+w("rotaract.html", head("Rotaract Journey & Leadership | Mobin Shuvro",
+    "From Club Service Director in 2021 to club President and Learning Facilitator: Mobin Shuvro's Rotaract timeline and leadership roles.", "/rotaract")
+  + page_head("Rotaract", 'Five years of <span class="it">service</span>', "Every role, milestone and lesson from the Rotaract movement, year by year.")
+  + """<section class="section" style="padding-top:20px"><div class="wrap"><div class="stats reveal" data-render="stats"></div></div></section>
+<section class="section alt"><div class="wrap"><div class="center"><span class="eyebrow">Timeline</span><h2 class="h-sec">Year by <span class="it">year</span></h2></div>
+<div class="timeline" data-render="timeline"></div></div></section>
+<section class="section"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Leadership roles</span><h2 class="h-sec">Club, district &amp; <span class="it">committee</span></h2></div></div>
+<div class="grid g-3" data-render="roles"></div></div></section>
+<section class="section alt"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Causes I care about</span><h2 class="h-sec">Areas of <span class="it">focus</span></h2></div></div>
+<div class="grid g-4" data-render="causes"></div></div></section>""" + cta_join() + foot())
+
+# ---------------- VOLUNTEER ----------------
+w("volunteer.html", head("Volunteer Work | Mobin Shuvro",
+    "Mobin Shuvro's volunteer work with Rotaract: health awareness, winter relief, international exchange and education, filterable by cause.", "/volunteer")
+  + page_head("Volunteering", 'Work that <span class="it">matters</span>', "50+ community and international projects. Filter by the cause you care about.")
+  + """<section class="section" style="padding-top:10px"><div class="wrap">
+<div class="filters sticky" id="volFilters"></div>
+<div class="grid g-3" id="volunteerList"></div>
+<p class="empty-note">More projects, photos and dates are being added.</p></div></section>
+<section class="section alt"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">SDG impact</span><h2 class="h-sec">The goals behind <span class="it">the work</span></h2></div></div>
+<div class="sdg-grid reveal" id="sdgGrid" data-render="sdgs"></div><div class="sdg-panel" id="sdgPanel" aria-live="polite"></div></div></section>""" + cta_join() + foot())
+
+# ---------------- CERTIFICATES ----------------
+w("certificates.html", head("Certificates & Awards | Mobin Shuvro",
+    "Awards, certificates and trainings: RYLA Best Camper, CSCA from ISCEA, Harvard Aspire Leaders Program, Rotasia 2023 and more.", "/certificates")
+  + page_head("Certificates &amp; awards", 'Proof of <span class="it">the journey</span>', "Recognition, credentials and trainings, from RYLA to supply chain analytics.")
+  + """<section class="section" style="padding-top:10px"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Awards</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">Awards &amp; <span class="it">recognition</span></h2></div></div>
+<div class="grid g-3" data-render="awards"></div></div></section>
+<section class="section alt"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Certificates &amp; trainings</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">Credentials</h2></div></div>
+<div class="filters" id="certFilters"></div><div class="grid g-3" id="certList"></div>
+<p class="empty-note">Certificate images are being added. Tap any card to preview.</p></div></section>""" + foot())
+
+# ---------------- GALLERY ----------------
+w("gallery.html", head("Gallery | Mobin Shuvro",
+    "Photos from Mobin Shuvro's Rotaract projects, events and award moments.", "/gallery")
+  + page_head("Gallery", 'Moments from <span class="it">the field</span>', "Projects, events and awards. Photos are on their way.")
+  + """<section class="section" style="padding-top:10px"><div class="wrap"><div class="filters" id="galFilters"></div><div class="gallery" id="galleryList"></div></div></section>""" + foot())
+
+# ---------------- SPEAKING ----------------
+w("speaking.html", head("Speaking, Events & Media | Mobin Shuvro",
+    "Talks, hosted events and press features. Invite Mobin Shuvro to speak or host at your event.", "/speaking")
+  + page_head("Speaking &amp; media", 'On stage, <span class="it">on record</span>', "Events he has hosted, sessions he has led, and where Rotary press has featured his work.")
+  + f"""<section class="section" style="padding-top:10px"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Past events</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">Hosted &amp; <span class="it">led</span></h2></div>
+<a class="btn btn-primary" href="mailto:{EMAIL}?subject=Speaking%20invitation">Invite me {ARROW}</a></div>
+<div class="grid g-4" data-render="speakingPast"></div></div></section>
+<section class="section alt"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Upcoming</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">What's <span class="it">next</span></h2></div></div>
+<div class="grid g-2" data-render="speakingUp"></div></div></section>
+<section class="section"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Media &amp; press</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">In the <span class="it">news</span></h2></div></div>
+<div class="grid g-3" data-render="media"></div></div></section>
+<section class="section alt" style="padding-bottom:40px"><div class="wrap center"><span class="eyebrow">Partners</span></div><div class="marquee mt-l" data-render="partners"></div></section>""" + booking() + foot())
+
+# ---------------- ABOUT (resume + personal) ----------------
+w("about.html", head("About & Resume | Mobin Shuvro",
+    "Resume of Abu Tauhid Md. Mobin Shuvro: BBA in Marketing (BUBT), CSCA, founder of Electro Tech Inc, IELTS instructor and Rotaract leader.", "/about")
+  + page_head("About", 'The person <span class="it">behind the projects</span>', "Marketing graduate, entrepreneur and supply chain analyst who has spent five years leading volunteers.")
+  + f"""<section class="section" style="padding-top:10px"><div class="wrap journey">
+<div class="reveal"><span class="eyebrow">Summary</span><blockquote>Marketer by training, <em>builder</em> by habit.</blockquote>
+<a class="btn btn-primary" href="/resume.pdf" download style="margin-top:26px">{DL} Download CV</a></div>
+<div class="prose reveal"><p>Shuvro is a marketing graduate from BUBT with hands-on experience in business development, B2B lead generation, brand strategy and digital marketing. He runs Electro Tech Inc, where he handles go-to-market, sourcing and procurement, and he is a Certified Supply Chain Analyst (ISCEA).</p>
+<p>He also teaches IELTS, holds a Band 7.5 himself, published research on AI-based content marketing, and was selected for Harvard Business School's Aspire Leaders Program. Through it all, Rotaract has been the constant.</p></div></div></section>
+<section class="section alt"><div class="wrap"><span class="eyebrow">Experience</span><h2 class="h-sec">Work <span class="it">experience</span></h2><div data-render="experience" class="mt-l"></div></div></section>
+<section class="section"><div class="wrap"><span class="eyebrow">Education</span><h2 class="h-sec">Education &amp; <span class="it">credentials</span></h2><div data-render="education" class="mt-l"></div></div></section>
+<section class="section alt"><div class="wrap"><span class="eyebrow">Skills</span><h2 class="h-sec">What I <span class="it">bring</span></h2><div class="grid g-3 mt-l" data-render="skills"></div></div></section>
+<section class="section"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Personal side</span><h2 class="h-sec">When I'm <span class="it">not volunteering</span></h2></div></div>
+<div class="grid g-3" data-render="hobbies"></div>
+<div class="card no-stripe mt-l reveal" style="padding:clamp(28px,5vw,54px);text-align:center"><span class="eyebrow">Favourite quote</span>
+<p class="serif" style="font-size:clamp(34px,5vw,64px);line-height:1.05;margin:6px 0"><span class="it">"Service Above Self."</span></p><p style="color:var(--muted)">Rotary International motto</p></div>
+</div></section>""" + foot())
+
+# ---------------- CONTACT ----------------
+w("contact.html", head("Contact | Mobin Shuvro",
+    "Get in touch with Mobin Shuvro by email or LinkedIn for partnerships, projects, speaking or Rotaract.", "/contact")
+  + page_head("Contact", "Let's <span class=\"it\">talk</span>", "Partnerships, projects, speaking or Rotaract questions. Email is the fastest way to reach me.")
+  + f"""<section class="section" style="padding-top:10px"><div class="wrap grid g-3">
+<article class="card contact-card reveal"><div class="ico">{MAIL}</div><h3>Email</h3><p>Best for everything.</p><a class="big" href="mailto:{EMAIL}">{EMAIL}</a></article>
+<article class="card contact-card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm7 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.5Z"/></svg></div><h3>LinkedIn</h3><p>Professional updates and messages.</p><a class="big" href="{SAME_AS[0]}" target="_blank" rel="noopener">Connect on LinkedIn</a></article>
+<article class="card contact-card reveal"><div class="ico">{DL}</div><h3>Resume</h3><p>A one-page summary of my work.</p><a class="big" href="/resume.pdf" download>Download CV</a></article>
+</div><div class="wrap center mt-l"><span class="eyebrow">Elsewhere</span><div class="hero-socials" data-render="socials" style="justify-content:center"></div></div></section>""" + booking() + cta_join() + foot())
+
+# ---------------- BLOG LIST ----------------
+w("blog.html", head("Blog & Reflections | Mobin Shuvro",
+    "Writing on Rotaract leadership, RYLA, community health, the SDGs and marketing research by Mobin Shuvro.", "/blog")
+  + page_head("Blog", 'Reflections &amp; <span class="it">ideas</span>', "On leadership, service, the Global Goals and marketing.")
+  + """<section class="section" style="padding-top:0"><div class="wrap"><input class="search" id="blogSearch" type="search" placeholder="Search posts..." aria-label="Search posts">
+<div class="grid g-3 mt-l" id="postGrid" data-render="posts"></div></div></section>""" + foot())
+
+# ---------------- POSTS ----------------
+for p in POSTS:
+    url = f"/blog/{p['slug']}"
+    ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
+           "datePublished": p["date"], "dateModified": p["date"], "image": f"{BASE}/blogs/opt/blog-{p['n']}-1200.webp",
+           "author": {"@type": "Person", "name": NAME, "url": BASE}, "mainEntityOfPage": BASE + url},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE},
+              {"@type": "ListItem", "position": 2, "name": "Blog", "item": BASE + "/blog"},
+              {"@type": "ListItem", "position": 3, "name": p["title"], "item": BASE + url}]}]
+    d = datetime.date.fromisoformat(p["date"]).strftime("%-d %B %Y")
+    html = head(p["seo"], p["desc"], url, ld, og=f"/blogs/og/blog-{p['n']}.jpg", ogtype="article") + f"""
+<article class="section" style="padding-top:clamp(40px,6vw,70px)"><div class="wrap"><div class="article">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/blog">Blog</a> / {p['cat']}</nav>
+<h1>{p['title']}</h1>
+<div class="meta"><span class="tag">{p['cat']}</span><span>{d}</span><span>{p['read']} min read</span><span>By Mobin Shuvro</span></div>
+<div class="cover"><img src="/blogs/opt/blog-{p['n']}-1200.webp" srcset="/blogs/opt/blog-{p['n']}-600.webp 600w, /blogs/opt/blog-{p['n']}-1200.webp 1200w" sizes="(max-width:800px) 92vw, 760px" alt="{p['title']}" width="1200" height="630"></div>
+<div class="prose">{p['body']}</div>
+<div class="author-box"><div class="av"><img src="/img/shuvro-600.webp" alt="" width="64" height="64" loading="lazy" onerror="this.remove()">S</div><div><b>Abu Tauhid Md. Mobin Shuvro</b><p style="margin:2px 0 0;color:var(--ink-2);font-size:15px">Rotaractor, marketer and founder of Electro Tech Inc. Past President, Rotaract Club of Dhaka Dynamic. <a href="/about">More about me</a></p></div></div>
+</div></div></article>
+<section class="section alt"><div class="wrap"><span class="eyebrow">Keep reading</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">More <span class="it">posts</span></h2>
+<div class="grid g-3 mt-l" id="keepReading" data-slug="{p['slug']}"></div></div></section>""" + foot()
+    w(f"blog/{p['slug']}.html", html)
+
+# ---------------- 404 ----------------
+w("404.html", head("Page not found | Mobin Shuvro", "This page doesn't exist.", "/404")
+  .replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"')
+  + page_head("404", 'Lost? <span class="it">Happens.</span>', "This page doesn't exist, but plenty of good ones do.")
+  + f"""<section class="section" style="padding-top:0"><div class="wrap hero-ctas"><a class="btn btn-primary" href="/">Back home {ARROW}</a><a class="btn btn-ghost" href="/blog">Read the blog</a></div></section>""" + foot())
+
+# ---------------- sitemap / robots ----------------
+pages = ["", "/rotaract", "/volunteer", "/certificates", "/gallery", "/speaking", "/blog", "/about", "/contact"] + [f"/blog/{p['slug']}" for p in POSTS]
+today = datetime.date.today().isoformat()
+w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in pages) + "</urlset>\n")
+w("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+print("built", len(pages) + 1, "pages, v", VER)
