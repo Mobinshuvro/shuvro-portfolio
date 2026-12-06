@@ -149,9 +149,6 @@ home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
 </div></section>
 
 <section class="section" style="padding-bottom:0"><div class="wrap" data-render="club"></div></section>
-<section class="section impact-map-sec" id="impact-map"><div class="wrap map-grid">
-<div><span class="eyebrow">Impact map</span><h2 class="h-sec">Where the work <span class="it">reached</span></h2><p class="lead" style="max-width:440px">From my home club in Dhaka to tours, conferences and partner clubs across South Asia.</p><ul class="impact-list" id="impactList"></ul></div>
-<div class="impact-map" id="impactMap"></div></div></section>
 
 <section class="section" id="sdg"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">SDG impact</span><h2 class="h-sec">Where my work meets <span class="it">the Global Goals</span></h2></div>
