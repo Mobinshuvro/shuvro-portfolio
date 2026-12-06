@@ -931,3 +931,18 @@ img.sdg-badge:hover{transform:translateY(-3px) scale(1.12)}
 #heroCard .card-flat{width:70%;margin:6% auto 0;display:block;border-radius:16px;box-shadow:var(--shadow-hover);transform:rotate(-3deg)}
 @media (pointer:coarse){#heroCard{--lan-hint:"Drag, tap, shake or tilt your phone"}}
 @media (max-width:860px){#heroCard{justify-self:center;max-width:340px;order:-1;margin-bottom:30px}}
+/* club section: centred on phones */
+@media (max-width:760px){
+  .club-in{justify-items:center;text-align:center}
+  .club-logo-wrap{margin:6px auto 14px!important}
+  .club-text{display:flex;flex-direction:column;align-items:center}
+  .club .eyebrow{justify-content:center}
+  .club-meta{display:flex;flex-wrap:wrap;justify-content:center}
+  .club-meta span{margin:0 3px 6px}
+  .club-path{justify-content:center;width:100%}
+  .club-path li{align-items:center;text-align:center}
+  .club-path li.now::after{right:8px;top:6px}
+  .club-progress{margin-left:auto;margin-right:auto;width:100%}
+  .club-wins{text-align:left}
+  .club .hero-ctas{justify-content:center}
+}
