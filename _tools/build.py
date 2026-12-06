@@ -106,7 +106,7 @@ home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
             "/", [PERSON]) + f"""
 <section class="hero"><div class="hero-bg"></div><div class="wrap hero-grid">
 <div class="reveal">
-<span class="hero-badge"><span class="dot"></span>Rotaract District 3281 · Dhaka, Bangladesh</span>
+<span class="hero-badge"><img class="dot" src="/img/sdg/sdg-wheel.webp" alt="" width="22" height="22">Rotaract District 3281 · Dhaka, Bangladesh</span>
 <h1 class="hero-name"><span class="pre">Abu Tauhid Md.</span> Mobin <span class="it shimmer">Shuvro</span></h1>
 <p class="hero-title">Rotaractor · Marketer · Entrepreneur</p>
 <p class="hero-mission">Turning young energy into community impact, one project at a time.</p>

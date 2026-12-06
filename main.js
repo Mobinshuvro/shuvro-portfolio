@@ -33,7 +33,8 @@
     .map(([k, u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${k}">${I[k]}</a>`).join("") +
     `<a href="mailto:${S.email}" aria-label="Email">${I.mail}</a>`;
   const ph = (label, icon = "image") => `<div class="ph">${I[icon]}<span>${esc(label)}</span></div>`;
-  const sdgBadges = (arr) => `<div class="sdg-badges">${(arr || []).map((n) => `<span class="sdg-badge" style="--c:${sdgColor(n)}" title="SDG ${n}: ${esc(sdgName(n))}">${n}</span>`).join("")}</div>`;
+  const sdgIcon = (n) => `/img/sdg/sdg-${String(n).padStart(2, "0")}.webp`;
+  const sdgBadges = (arr) => `<div class="sdg-badges">${(arr || []).map((n) => `<img class="sdg-badge" src="${sdgIcon(n)}" alt="SDG ${n}: ${esc(sdgName(n))}" title="SDG ${n}: ${esc(sdgName(n))}" width="34" height="34" loading="lazy">`).join("")}</div>`;
   const pic = (n, alt, sizes = "(max-width:620px) 92vw, 380px", w = 600, h = 400) => `<img src="/img/gallery/${n}-600.webp" srcset="/img/gallery/${n}-600.webp 600w, /img/gallery/${n}-1200.webp 1200w" sizes="${sizes}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`;
   const soon = (it) => (it && it.placeholder ? '<span class="soon">Coming soon</span>' : "");
 
@@ -95,8 +96,8 @@
     stats: () => S.stats.map((s) => `<div class="stat"><div class="num"><span data-count="${s.n}">0</span>${s.suffix ? `<sup>${s.suffix}</sup>` : ""}</div><div class="lbl">${esc(s.label)}</div></div>`).join(""),
     timeline: () => S.timeline.map((t) => `<div class="tl-item reveal"><div class="tl-year">${t.y}</div><div class="card no-stripe"><div class="card-body"><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></div></div></div>`).join(""),
     roles: () => S.roles.map((r) => `<article class="card role reveal" tabindex="0"><div class="card-body"><span class="lvl">${esc(r.lvl)} role</span><h3>${esc(r.title)}</h3><div class="org">${esc(r.org)}</div>${r.yrs ? `<div class="yrs">${esc(r.yrs)}</div>` : ""}<p class="more">${esc(r.more)}</p></div></article>`).join(""),
-    sdgs: () => `<div class="sdg-logo"><b>17 goals.<br><span class="it">His share.</span></b><small>Tap a coloured goal to see related work.</small></div>` +
-      SDG.map(([n, t, c]) => { const on = S.sdgWork[n]; return `<button class="sdg${on ? " on" : ""}" style="--c:${c}" data-sdg="${n}" ${on ? "" : 'aria-disabled="true" tabindex="-1"'} aria-label="SDG ${n}: ${esc(t)}"><span class="n">${n}</span><span class="t">${esc(t)}</span></button>`; }).join(""),
+    sdgs: () => `<div class="sdg-logo"><img src="/img/sdg/sdg-wheel.webp" alt="SDG wheel" width="64" height="64"><b>17 goals.<br><span class="it">His share.</span></b><small>Tap a goal in colour to see related work.</small></div>` +
+      SDG.map(([n, t, c]) => { const on = S.sdgWork[n]; return `<button class="sdg${on ? " on" : ""}" style="--c:${c}" data-sdg="${n}" ${on ? "" : 'aria-disabled="true" tabindex="-1"'} aria-label="SDG ${n}: ${esc(t)}"><img src="${sdgIcon(n)}" alt="" loading="lazy" width="300" height="300"></button>`; }).join(""),
     projects: () => S.projects.map((p) => `<article class="card reveal">${soon(p)}<div class="media">${p.img ? pic(p.img, p.title) : ph("Project photos coming soon")}</div><div class="card-body"><div class="meta"><span class="tag">${esc(p.cause)}</span></div><h3>${esc(p.title)}</h3><p><b>Problem.</b> ${esc(p.problem)}<br><b>Action.</b> ${esc(p.action)}<br><b>Result.</b> ${esc(p.result)}</p>${sdgBadges(p.sdgs)}</div></article>`).join(""),
     causes: () => S.causes.map((c) => `<article class="card cause reveal"><div class="ico">${I[c.ico]}</div><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>${sdgBadges(c.sdgs)}</article>`).join(""),
     awards: () => S.awards.map((a) => `<article class="card award reveal"><div class="medal">${I.medal}</div><div><h3>${esc(a.t)}</h3><p>${esc(a.by)}${a.y ? " · " + a.y : ""}</p></div></article>`).join(""),
@@ -187,7 +188,7 @@
   const sg = $("#sdgGrid"), sp = $("#sdgPanel");
   if (sg && sp) {
     const show = (n) => { const w = S.sdgWork[n]; sp.style.setProperty("--c", sdgColor(n));
-      sp.innerHTML = `<h3>SDG ${n}: ${esc(sdgName(n))}</h3><ul>${w.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+      sp.innerHTML = `<img class="sdg-panel-icon" src="${sdgIcon(n)}" alt="" width="84" height="84"><div><h3>SDG ${n}: ${esc(sdgName(n))}</h3><ul>${w.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
       $$(".sdg", sg).forEach((b) => b.classList.toggle("active", +b.dataset.sdg === n)); };
     sg.addEventListener("click", (e) => { const b = e.target.closest(".sdg.on"); if (b) show(+b.dataset.sdg); });
     const first = +Object.keys(S.sdgWork)[0]; first && show(first);

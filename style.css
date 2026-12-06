@@ -565,3 +565,23 @@ html,body,.card,.nav,.section.alt,.btn,.chip{transition:background-color .4s,col
 .event-card .event-logo{aspect-ratio:auto;height:150px;padding:20px 24px}
 .event-card .event-logo img{max-height:110px;width:auto;height:auto}
 .event-card{display:flex;flex-direction:column}
+
+/* ---- official SDG icons ---- */
+.sdg{padding:0;overflow:hidden;background:var(--c)}
+.sdg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.sdg.on:hover img{transform:scale(1.06)}
+.sdg:not(.on){filter:grayscale(1);opacity:.22}
+[data-theme="dark"] .sdg:not(.on){opacity:.16}
+.sdg-logo{gap:6px;align-items:flex-start}
+.sdg-logo img{width:44px;height:44px;margin-bottom:4px;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sdg-panel{display:flex;gap:20px;align-items:flex-start}
+.sdg-panel-icon{width:84px;height:84px;border-radius:12px;flex:none}
+.sdg-badges{gap:6px}
+img.sdg-badge{width:34px;height:34px;border-radius:7px;padding:0;transition:transform .25s}
+img.sdg-badge:hover{transform:translateY(-3px) scale(1.12)}
+.hero-badge img.dot{width:22px;height:22px;background:none;border-radius:50%;animation:spin 20s linear infinite}
+@media (max-width:520px){.sdg-panel{flex-direction:column}.sdg-logo{grid-column:span 3;flex-direction:row;align-items:center;flex-wrap:wrap}}
+@media (max-width:1060px){.nav-links{visibility:hidden;transition:transform .35s,visibility 0s .35s}.nav-links.open{visibility:visible;transition:transform .35s}}
+@media (max-width:520px){.sdg-logo{aspect-ratio:auto!important;padding:14px 16px}.sdg-logo b{font-size:22px}}
+@media (max-width:900px) and (min-width:521px){.sdg-logo{aspect-ratio:auto!important}}
