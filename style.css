@@ -1137,3 +1137,22 @@ html.menu-open{overflow:visible!important}
   .nav-links.open li{transition-delay:calc(.04s + var(--i) * .03s)!important}
   html.menu-open #heroCard canvas{visibility:hidden}
 }
+/* menu v4: body-level overlay, fits screen height */
+@media (max-width:1060px){
+  .nav-links.mn-detached{position:fixed!important;inset:0!important;z-index:49!important;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--navh,71px) + 2dvh) 6vw 3dvh!important;overflow-y:auto}
+  html.menu-open .nav{z-index:60!important}
+  .nav-links.mn-detached li a{font-size:clamp(20px,min(7vw,4.3dvh),38px)!important;padding:clamp(3px,.9dvh,10px) 6px!important}
+  .nav-links.mn-detached .mn-foot{margin-top:clamp(10px,2.5dvh,26px);gap:clamp(8px,1.5dvh,14px)}
+  .nav-links.mn-detached .mn-soc a{width:clamp(36px,5.5dvh,44px)!important;height:clamp(36px,5.5dvh,44px)!important}
+  .nav-links.mn-detached .mn-motto{font-size:clamp(15px,2.4dvh,20px)}
+}
+@media (max-width:1060px){
+  .nav-links.mn-detached{justify-content:flex-start}
+  .nav-links.mn-detached>li:first-of-type{margin-top:auto}
+  .nav-links.mn-detached>li.mn-foot{margin-bottom:auto}
+  .nav-links.mn-detached li:not(.mn-foot) a{font-size:clamp(19px,min(7vw,3.7dvh),36px)!important;padding:clamp(2px,.65dvh,9px) 6px!important}
+  .nav-links.mn-detached li.mn-foot a{font-size:13px!important;padding:0!important}
+  .nav-links.mn-detached li.mn-foot .mn-soc a{display:grid!important}
+}
+@media (max-width:1060px){.nav-links.mn-detached li:not(.mn-foot) a{line-height:1.15}.nav-links.mn-detached{padding-top:calc(var(--navh,71px) + 1dvh)!important;padding-bottom:2dvh!important}}
+@media (max-width:1060px) and (max-height:720px){.nav-links.mn-detached .mn-motto{display:none}}

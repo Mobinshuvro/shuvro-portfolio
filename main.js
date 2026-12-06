@@ -83,6 +83,10 @@
   let lastY = 0; addEventListener("scroll", () => { const y = scrollY; navEl && navEl.classList.toggle("scrolled", y > 30); lastY = y; }, { passive: true });
 
   const burger = $("#burger"), nl = $("#navlinks");
+  /* phone: menu lives at body level so it never paints inside the sticky header */
+  const navHome = nl && nl.parentNode, navNext = nl && nl.nextSibling;
+  const placeMenu = () => { if (!nl) return; const mob = innerWidth <= 1060; if (mob && nl.parentNode !== document.body) { document.body.appendChild(nl); nl.classList.add("mn-detached"); } else if (!mob && nl.parentNode === document.body) { navHome.insertBefore(nl, navNext); nl.classList.remove("mn-detached"); } };
+  placeMenu(); addEventListener("resize", placeMenu);
   let menuY = 0;
   const setMenu = (o) => {
     if (!nl || !burger || nl.classList.contains("open") === o) return;
