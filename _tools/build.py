@@ -37,7 +37,8 @@ def head(title, desc, path, ld=None, og="/img/og.jpg", ogtype="website"):
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{BASE}{og}">
-<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="/style.css?v={VER}">
@@ -106,7 +107,7 @@ home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
 <section class="hero"><div class="hero-bg"></div><div class="wrap hero-grid">
 <div class="reveal">
 <span class="hero-badge"><span class="dot"></span>Rotaract District 3281 · Dhaka, Bangladesh</span>
-<h1>Mobin <span class="it">Shuvro</span></h1>
+<h1 class="hero-name"><span class="pre">Abu Tauhid Md.</span> Mobin <span class="it shimmer">Shuvro</span></h1>
 <p class="hero-title">Rotaractor · Marketer · Entrepreneur</p>
 <p class="hero-mission">Turning young energy into community impact, one project at a time.</p>
 <div class="hero-ctas"><a class="btn btn-primary" href="/contact">Contact me {ARROW}</a><a class="btn btn-ghost" href="#work">See my work</a></div>
@@ -166,6 +167,13 @@ home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
 <div class="sec-head"><div><span class="eyebrow">Testimonials</span><h2 class="h-sec">In <span class="it">their</span> words</h2></div></div>
 <div class="grid g-3" data-render="testimonials"></div>
 </div></section>
+
+<section class="section" id="gallery-preview" style="overflow:hidden"><div class="wrap">
+<div class="sec-head"><div><span class="eyebrow">Gallery</span><h2 class="h-sec">Moments in <span class="it">motion</span></h2></div>
+<a class="btn btn-primary" href="/gallery">Open the gallery {ARROW}</a></div></div>
+<div class="photo-rail" data-render="rail" data-row="0"></div>
+<div class="photo-rail reverse" data-render="rail" data-row="1"></div>
+</section>
 
 <section class="section" style="padding-bottom:40px"><div class="wrap center"><span class="eyebrow">Partners &amp; clubs</span><h2 class="h-sec" style="font-size:clamp(28px,3.4vw,40px)">Working <span class="it">alongside</span></h2></div>
 <div class="marquee mt-l" data-render="partners"></div></section>

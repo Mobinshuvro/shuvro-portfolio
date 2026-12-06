@@ -44,7 +44,7 @@
   const header = $("#site-nav");
   if (header) header.outerHTML = `
   <header class="nav"><div class="sdg-stripe"></div><div class="wrap nav-in">
-    <a class="logo" href="/" aria-label="Home"><span class="logo-mark">S</span><span>Mobin <em>Shuvro</em></span></a>
+    <a class="logo" href="/" aria-label="Home"><span class="logo-mark">M<i>b</i></span><span>Mobin <em>Shuvro</em></span></a>
     <ul class="nav-links" id="navlinks">${links.map(([h, t]) => `<li><a href="${h}"${isCur(h) ? ' aria-current="page"' : ""}>${t}</a></li>`).join("")}</ul>
     <div class="nav-actions">
       <button class="icon-btn" id="themeBtn" aria-label="Switch Rotaract / Rotary theme" title="Switch Rotaract / Rotary theme"><span class="theme-dot"></span></button>
@@ -113,6 +113,9 @@
       ${full ? `<ul class="club-wins">${c.wins.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
       <div class="hero-ctas" style="margin-top:22px">${full ? "" : `<a class="btn btn-gold" href="/rotaract#club">The club story &rarr;</a>`}<a class="btn btn-ghost" href="${c.facebook}" target="_blank" rel="noopener">Club on Facebook</a></div>
       </div></div></div>`; },
+    rail: (el) => { const imgs = S.gallery.filter((g) => g.img); const row = +el.dataset.row; const pick = imgs.filter((_, i) => i % 2 === row).slice(0, 14);
+      const items = pick.map((g) => `<a class="rail-item" href="/gallery" aria-label="${esc(g.cap)}"><img src="/img/gallery/${g.img}-600.webp" alt="${esc(g.cap)}" loading="lazy" width="${g.w}" height="${g.h}"><span>${esc(g.cap)}</span></a>`).join("");
+      return `<div class="rail-track">${items}${items.replace(/<a /g, '<a aria-hidden="true" tabindex="-1" ')}</div>`; },
     hobbies: () => S.personal.hobbies.map((h) => `<article class="card reveal">${soon(h)}<div class="media">${h.img ? pic(h.img, h.t) : ph(h.t)}</div><div class="card-body"><h3>${esc(h.t)}</h3><p>${esc(h.d)}</p></div></article>`).join(""),
     experience: () => S.experience.map((x) => `<div class="xp"><div class="when">${esc(x.when)}</div><div><h3>${esc(x.role)}</h3><div class="at">${esc(x.at)}</div><ul>${x.pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div></div>`).join(""),
     education: () => S.education.map((x) => `<div class="xp"><div class="when">${esc(x.when)}</div><div><h3>${esc(x.role)}</h3><div class="at">${esc(x.at)}</div></div></div>`).join(""),
@@ -200,9 +203,54 @@
   /* Hero photo */
   $$("[data-photo]").forEach((el) => { if (S.photo) el.innerHTML = `<img src="${S.photo}" srcset="${S.photoSmall} 600w, ${S.photo} 1200w" sizes="(max-width:860px) 340px, 440px" alt="Portrait of ${esc(S.name)}" width="600" height="750" fetchpriority="high" onerror="this.remove()">`; });
 
+  /* ---------- text animation: split titles into words ---------- */
+  if (!reduce) {
+    const splitEl = (el) => {
+      let i = 0;
+      const walk = (node) => [...node.childNodes].forEach((n) => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach((t) => {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { frag.append(t); return; }
+            const w = document.createElement("span"); w.className = "w";
+            const inner = document.createElement("span"); inner.textContent = t; inner.style.setProperty("--i", i++);
+            w.append(inner); frag.append(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && !n.classList.contains("w")) walk(n);
+      });
+      walk(el); el.classList.add("split");
+    };
+    $$(".hero h1, .h-sec, .page-head h1, .article h1, .club h2, .cta-band h2").forEach(splitEl);
+  }
+
+  /* ---------- 3D tilt + glare on cards ---------- */
+  if (!reduce && matchMedia("(pointer:fine)").matches) {
+    document.addEventListener("pointermove", (e) => {
+      const c = e.target.closest(".card, .portrait, .rail-item");
+      $$(".tilting").forEach((x) => { if (x !== c) { x.classList.remove("tilting"); x.style.transform = ""; } });
+      if (!c) return;
+      const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+      const max = c.classList.contains("portrait") ? 8 : 6;
+      c.classList.add("tilting");
+      c.style.transform = `perspective(900px) rotateX(${(-py * max).toFixed(2)}deg) rotateY(${(px * max).toFixed(2)}deg) translateY(-6px)`;
+      c.style.setProperty("--gx", `${(px + .5) * 100}%`); c.style.setProperty("--gy", `${(py + .5) * 100}%`);
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => $$(".tilting").forEach((x) => { x.classList.remove("tilting"); x.style.transform = ""; }));
+
+    /* magnetic buttons */
+    document.addEventListener("pointermove", (e) => {
+      $$(".btn.mag").forEach((b) => { b.style.transform = ""; b.classList.remove("mag"); });
+      const b = e.target.closest(".btn"); if (!b) return;
+      const r = b.getBoundingClientRect(); b.classList.add("mag");
+      b.style.transform = `translate(${((e.clientX - r.left) / r.width - .5) * 10}px, ${((e.clientY - r.top) / r.height - .5) * 8}px)`;
+    }, { passive: true });
+  }
+
   /* Reveal + counters */
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; e.target.classList.add("in"); io.unobserve(e.target); }), { rootMargin: "0px 0px -8% 0px" });
-  $$(".reveal").forEach((el) => io.observe(el));
+  $$(".reveal, .split").forEach((el) => io.observe(el));
   const fmt = (n) => n.toLocaleString("en-US");
   const co = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; co.unobserve(e.target);
     const el = e.target, end = +el.dataset.count; if (reduce) { el.textContent = fmt(end); return; }
