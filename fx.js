@@ -155,4 +155,58 @@
   if (bb && !reduce) { const img = bb.querySelector("img"), bg = bb.querySelector(".bb-bg"); let pt = false;
     const pu = () => { pt = false; const r = bb.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; if (img) img.style.transform = `translate3d(${p * -60}px,${p * 18}px,0) scale(1.03)`; if (bg) bg.style.transform = `translate3d(${p * 80}px,0,0) scale(1.2)`; };
     addEventListener("scroll", () => { if (!pt) { pt = true; requestAnimationFrame(pu); } }, { passive: true }); pu(); }
+
+  /* ===== Gallery albums ===== */
+  const AL = $("#albums");
+  if (AL && typeof SITE !== "undefined" && SITE.albums) {
+    const e = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+    const ph = document.querySelector(".page-head");
+    if (ph) { ph.classList.add("has-mosaic"); ph.insertAdjacentHTML("afterbegin", '<div class="mosaic" aria-hidden="true"><div class="mo-track"></div></div>'); }
+    const albums = SITE.albums.map((a) => ({ ...a, items: SITE.gallery.filter((g) => a.m.some((m) => g.img.startsWith(m))) })).filter((a) => a.items.length);
+    const tile = (g, i) => g.video
+      ? `<button class="g-item is-video alb-v" style="--k:${i}" data-lb="${e(g.cap)}" data-video="/video/${g.video}.mp4" data-poster="/video/${g.video}-poster.webp"><video muted loop playsinline preload="none" poster="/video/${g.video}-poster.webp" data-src="/video/${g.video}.mp4"></video><span class="play">▶</span><span class="cap">${e(g.cap)}</span></button>`
+      : `<button class="g-item" style="--k:${i}" data-lb="${e(g.cap)}" data-full="/img/gallery/${g.img}-1200.webp"><img src="/img/gallery/${g.img}-600.webp" alt="${e(g.cap)}" width="${g.w || 600}" height="${g.h || 600}" loading="lazy" decoding="async"><span class="cap">${e(g.cap)}</span></button>`;
+    AL.innerHTML = albums.map((a, n) => { const v = a.items.filter((g) => g.video).length, p = a.items.length - v;
+      const cover = a.items.filter((g) => g.img).slice(0, 4);
+      return `<article class="alb${n % 2 ? " flip" : ""}" id="album-${a.id}" data-type="${a.type}" data-year="${a.y || "more"}" style="--c:${a.c};view-transition-name:alb-${a.id}">
+        <div class="alb-info"><span class="alb-no">${String(n + 1).padStart(2, "0")}</span><h2 class="alb-t">${e(a.t)}</h2><p class="alb-d">${e(a.d)} <i>·</i> ${a.type}</p>
+          <span class="alb-count"><b>${p}</b> photo${p === 1 ? "" : "s"}${v ? ` <i>·</i> <b>${v}</b> video` : ""}</span><p class="alb-s">${e(a.s)}</p>
+          <button class="btn alb-open" aria-expanded="false">Open album <span>→</span></button></div>
+        <button class="alb-stack" aria-label="Open ${e(a.t)} album">${cover.map((g, i) => `<img style="--s:${i}" src="/img/gallery/${g.img}-600.webp" alt="" loading="lazy" decoding="async">`).join("")}<span class="alb-tap">Tap to open</span></button>
+        <div class="alb-grid">${a.items.map(tile).join("")}</div></article>`; }).join("");
+
+    /* open / close albums (burst) */
+    const toggle = (art, force) => { const open = force !== undefined ? force : !art.classList.contains("open"); art.classList.toggle("open", open);
+      const b = art.querySelector(".alb-open"); b.setAttribute("aria-expanded", open); b.firstChild.nodeValue = open ? "Close album " : "Open album ";
+      if (open) $$("video[data-src]", art).forEach((v) => vio.observe(v)); else $$("video", art).forEach((v) => v.pause()); };
+    AL.addEventListener("click", (ev) => { const t = ev.target.closest(".alb-open, .alb-stack"); if (!t) return; const art = t.closest(".alb"); toggle(art);
+      if (art.classList.contains("open") && t.classList.contains("alb-stack")) setTimeout(() => art.querySelector(".alb-grid").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" }), 150); });
+
+    /* 8. muted autoplay when visible */
+    const vio = new IntersectionObserver((es) => es.forEach((x) => { const v = x.target; if (x.isIntersecting) { if (!v.src) v.src = v.dataset.src; const pr = v.play(); pr && pr.catch(() => {}); } else v.pause(); }), { threshold: .4 });
+
+    /* 4 + 3. type chips + year rail, with smooth morph */
+    const types = ["All", "Projects", "Awards", "Events", "Club life"];
+    const years = [...new Set(albums.map((a) => a.y).filter(Boolean))].sort().reverse();
+    $("#albTypes").innerHTML = types.map((t, i) => `<button class="chip${i ? "" : " on"}" data-t="${t}">${t}</button>`).join("");
+    $("#albYears").innerHTML = `<button class="yr on" data-y="all">All years</button>` + years.map((y) => `<button class="yr" data-y="${y}">${y}</button>`).join("") + `<span class="yr-ink"></span>`;
+    let fT = "All", fY = "all";
+    const apply = () => { const run = () => { $$(".alb", AL).forEach((a) => { a.hidden = !((fT === "All" || a.dataset.type === fT) && (fY === "all" || a.dataset.year === fY)); });
+      let k = 0; $$(".alb:not([hidden]) .alb-no", AL).forEach((n) => (n.textContent = String(++k).padStart(2, "0")));
+      const em = $(".alb-empty", AL); if (!k && !em) AL.insertAdjacentHTML("beforeend", '<p class="alb-empty">No albums match these filters yet.</p>'); else if (k && em) em.remove(); };
+      if (document.startViewTransition && !reduce) document.startViewTransition(run); else run(); inkTo(); };
+    const ink = $(".yr-ink"), inkTo = () => { const on = $(".yr.on"); if (on && ink) { ink.style.width = on.offsetWidth + "px"; ink.style.transform = `translateX(${on.offsetLeft}px)`; } };
+    $("#albTypes").addEventListener("click", (ev) => { const b = ev.target.closest(".chip"); if (!b) return; $$("#albTypes .chip").forEach((x) => x.classList.toggle("on", x === b)); fT = b.dataset.t; apply(); });
+    $("#albYears").addEventListener("click", (ev) => { const b = ev.target.closest(".yr"); if (!b) return; $$("#albYears .yr").forEach((x) => x.classList.toggle("on", x === b)); fY = b.dataset.y; apply(); b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); });
+    requestAnimationFrame(inkTo); addEventListener("resize", inkTo);
+
+    /* 2. chapter reveal + parallax titles */
+    const cio = new IntersectionObserver((es) => es.forEach((x) => x.isIntersecting && x.target.classList.add("seen")), { threshold: .15 });
+    $$(".alb", AL).forEach((a) => cio.observe(a));
+    if (!reduce) { let pt = false; const pu = () => { pt = false; const vh = innerHeight; $$(".alb:not([hidden])", AL).forEach((a) => { const r = a.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; const p = (r.top + r.height / 2 - vh / 2) / vh; a.style.setProperty("--py", (p * -24).toFixed(1) + "px"); a.style.setProperty("--ps", (p * 30).toFixed(1) + "px"); }); };
+      addEventListener("scroll", () => { if (!pt) { pt = true; requestAnimationFrame(pu); } }, { passive: true }); pu(); }
+
+    /* deep link: /gallery#album-ryla-2024 opens it */
+    const hs = location.hash && $(location.hash); if (hs && hs.classList.contains("alb")) { toggle(hs, true); setTimeout(() => hs.scrollIntoView(), 50); }
+  }
 })();

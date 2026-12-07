@@ -166,6 +166,29 @@ window.SITE = {
     { t: "IELTS Academic, Band 7.5", by: "IELTS", y: "", cat: "Language" }
   ],
 
+  albums: [
+    { id: "rotasia-2023", t: "Rotasia Bangladesh 2023", d: "Cox's Bazar · 2023", y: "2023", type: "Events", c: "#26BDE2", m: ["rotasia-"], s: "The biggest South Asian Rotaract conference, and I was one of its Co-ordinators. Delegates from Nepal, India and Sri Lanka, letterhead exchanges, a cultural night and a beach full of new friends." },
+    { id: "ryla-2024", t: "RYLA 2024", d: "CCULB Resort · 2024", y: "2024", type: "Awards", c: "#FCC30B", m: ["ryla-"], s: "District 3281's youth leadership camp. Team Marine, a lot of football, and I came home as Best Camper and Man of the Tournament." },
+    { id: "delight-2023", t: "Delight & Debut 2023", d: "39th District Conference · 2023", y: "2023", type: "Awards", c: "#DD1367", m: ["delight-", "mr-conference-", "conference-", "debut-2023"], s: "The 39th Rotaract District Conference. I was crowned Mr. Conference, named Best Promising Rotaractor, and helped launch Debut 2023." },
+    { id: "polio-2026", t: "World Polio Day Rally", d: "BUBT · 24 Oct 2026", y: "2026", type: "Projects", c: "#E5243B", m: ["polio-rally-"], s: "Four Rotaract clubs walking together for a polio-free Bangladesh." },
+    { id: "sylhet-2025", t: "Tour to Sylhet", d: "8-11 Jan 2025", y: "2025", type: "Club life", c: "#3F7E44", m: ["sylhet-tour-"], s: "Tea gardens, waterfalls, Bholaganj Sada Pathor and a visit to the Rotary Club of Sylhet Pioneer. Four days of club fellowship." },
+    { id: "dikkha-2023", t: "Dikkha 2.0", d: "40th District Training Assembly · 2023", y: "2023", type: "Events", c: "#4C9F38", m: ["dikkha-"], s: "The district's training assembly in Cox's Bazar, learning alongside Rotary leaders and fellow Rotaractors." },
+    { id: "workshop-2026", t: "Communication & Employability Workshop", d: "18 Sep 2026", y: "2026", type: "Projects", c: "#A21942", m: ["workshop-2026-"], s: "A skills workshop for young people with RAC Mirpur Dhaka and M. Mohsin's Smart English Academy." },
+    { id: "charter-5", t: "5th Charter Day", d: "Mirpur · 31 Aug 2026", y: "2026", type: "Club life", c: "#FD9D24", m: ["charter-day-5-"], s: "Five years of Rotaract Club of Dhaka Dynamic. Cake, fellowship and a lot of memories." },
+    { id: "board-2026", t: "Annual Meeting & New Board", d: "2026", y: "2026", type: "Club life", c: "#19486A", m: ["annual-meeting-", "public-image-chair-"], s: "Voting at the Annual Meeting, and joining the 2026-27 Board of Directors as Public Image Chair." },
+    { id: "collar-2025", t: "Collar Handover & Year Launching", d: "10 Aug 2025", y: "2025", type: "Club life", c: "#00689D", m: ["collar-handover-", "learning-reference-"], s: "Handing over to the 2025-26 team and launching a new Rotary year." },
+    { id: "awards-2025", t: "Spark 2025 & 100% Registration", d: "2025", y: "2025", type: "Awards", c: "#F7A81B", m: ["spark-2025-", "registration-award-"], s: "Our club took home the 100% Registration Award." },
+    { id: "ekusher-2025", t: "Ekusher Hashi", d: "21 Feb 2025", y: "2025", type: "Projects", c: "#C5192D", m: ["ekusher-hashi-"], s: "International Mother Language Day with 32 children at the Shaheed Buddhijibi Shaheed Minar, Mirpur." },
+    { id: "meeting-49", t: "49th Regular Meeting", d: "24 Jan 2025", y: "2025", type: "Club life", c: "#0A97D9", m: ["regular-meeting-"], s: "Club business, plans and fellowship." },
+    { id: "victory-2024", t: "Victory Day Art Competition", d: "16 Dec 2024", y: "2024", type: "Projects", c: "#E5243B", m: ["victory-day-art-"], s: "With RAC Dhaka Udayan at Notun Kuri Hate Khori School: an art competition and free educational materials for the children." },
+    { id: "diabetes-2024", t: "World Diabetes Day Camp", d: "14 Nov 2024", y: "2024", type: "Projects", c: "#4C9F38", m: ["diabetes-campaign-"], s: "Free diabetes and blood pressure screening, open to everyone." },
+    { id: "rcdd-2024", t: "Rotary Club of Dhaka Dynamic Installation", d: "18 Oct 2024", y: "2024", type: "Events", c: "#17458F", m: ["rcdd-"], s: "Standing with our sponsor Rotary club at its 6th installation." },
+    { id: "rotary-family", t: "With the Rotary Family", d: "2022-2024", y: "2024", type: "Events", c: "#17458F", m: ["paramount-conference-", "magic-of-rotary", "rotary-event", "with-rotarian", "meet-ri-president-", "district-launching-"], s: "District events, conferences, and meeting RI President Jennifer E. Jones in Dhaka." },
+    { id: "president-2023", t: "Club President Year", d: "2023-24", y: "2023", type: "Club life", c: "#FF0A78", m: ["year-launching-2023", "podium-", "ecclesia-"], s: "Launching my year as club President, Ecclesia and the souvenir launch." },
+    { id: "legacy", t: "Legacy Award & Best Club", d: "2022-23", y: "2023", type: "Awards", c: "#F7A81B", m: ["legacy-award-", "best-club-trophy-"], s: "Best Club recognition at the District 3281 awards." },
+    { id: "impact-2022", t: "IMPACT & 1st Charter Day", d: "2022", y: "2022", type: "Events", c: "#26BDE2", m: ["impact-installation-", "charter-day-2022-"], s: "The district installation at Sheraton Dhaka and our club's very first Charter Day." },
+    { id: "be-clean", t: "Be Clean", d: "Environment project", y: "", type: "Projects", c: "#56C02B", m: ["be-clean-"], s: "A clean-up drive with Rotarians and Rotaractors, bags of waste off the streets." }
+  ],
   gallery: [
     { cat: "Projects", video: "victory-day-art-2024", img: "victory-day-art-group", w: 1600, h: 1200, cap: "Video: Victory Day Art Competition with RAC Dhaka Udayan, 16 December 2024" },
     { cat: "Projects", img: "diabetes-campaign-2024", w: 1280, h: 960, cap: "World Diabetes Day screening camp, 14 November 2024" },

@@ -257,7 +257,7 @@ w("certificates.html", head("Awards & Certificates: RYLA, CSCA | Mobin Shuvro",
 w("gallery.html", head("Rotaract Photo Gallery, Dhaka | Mobin Shuvro",
     "Photos and video from Mobin Shuvro's Rotaract life in Dhaka: service projects, RYLA, Rotasia 2023, district conferences, awards and club fellowship.", "/gallery", [crumbs("Gallery", "/gallery"), webpage("Gallery", "/gallery", "Photos and video from Mobin Shuvro's Rotaract life in Dhaka: service projects, RYLA, Rotasia 2023, district conferences, awards and club fellowship.", "ImageGallery")])
   + page_head("Gallery", 'Moments from <span class="it">the field</span>', "Projects, events and award moments from five years of Rotaract. Tap any photo to view it full size.")
-  + """<section class="section" style="padding-top:10px"><div class="wrap"><div class="filters" id="galFilters"></div><div class="gallery" id="galleryList"></div></div></section>""" + foot())
+  + """<section class="section alb-sec" style="padding-top:10px"><div class="alb-bar" id="albBar"><div class="wrap"><div class="filters alb-types" id="albTypes"></div><div class="year-rail" id="albYears"></div></div></div><div class="wrap" id="albums"></div></section>""" + foot())
 
 # ---------------- SPEAKING ----------------
 w("speaking.html", head("Speaking, Events & Media | Mobin Shuvro",

@@ -212,7 +212,7 @@
   }
 
   /* Lightbox */
-  if ($("[data-lb], #galleryList, #certList, #volunteerList")) {
+  if ($("[data-lb], #galleryList, #albums, #certList, #volunteerList")) {
     const lb = document.createElement("div"); lb.className = "lightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
     lb.innerHTML = `<button class="lb-close" aria-label="Close">&times;</button><figure><div class="lb-media"></div><figcaption></figcaption></figure>`;
     document.body.append(lb);
