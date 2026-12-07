@@ -453,7 +453,7 @@
   }
 
   /* Reveal + counters */
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; e.target.classList.add("in"); io.unobserve(e.target); }), { rootMargin: "0px 0px -12% 0px", threshold: 0.05 });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; e.target.classList.add("in"); io.unobserve(e.target); }), { rootMargin: "0px 0px -12% 0px", threshold: 0 });
   $$(".reveal, .split, .fx, .lettered, .eyebrow").forEach((el) => io.observe(el));
   const fmt = (n) => n.toLocaleString("en-US");
   const co = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; co.unobserve(e.target);

@@ -1286,3 +1286,21 @@ html.menu-open .wheel-prog{opacity:0!important;pointer-events:none!important}
 .brand-band img,.brand-band .bb-bg{will-change:transform;transition:transform .1s linear}
 @media (prefers-reduced-motion:reduce){.mq-track{animation:none}.stack-cards > .card{position:static;transform:none;filter:none}}
 .stack-cards > .card{background:#fff!important;backdrop-filter:none!important}[data-theme="dark"] .stack-cards > .card{background:#0D1530!important}
+/* ===== veil v2: SDG ring ===== */
+.page-veil{transform:none!important;transition:none;opacity:0;visibility:hidden;background:#060A18!important;display:grid;place-items:center}
+html:not([data-theme="dark"]) .page-veil{background:#fff6fa!important}
+html.pt-in .page-veil,.page-veil.on{opacity:1;visibility:visible}
+.page-veil.on.pv-play{transition:opacity .18s ease}
+.page-veil.out{opacity:0!important;visibility:visible;transition:opacity .38s ease}
+.page-veil .pv-mark{display:none}
+.pv-ring{position:relative;width:150px;height:150px;will-change:transform}
+.page-veil.on .pv-ring,html.pt-in .pv-ring{animation:spin 2.4s linear infinite}
+.pv-ring i{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:5px;background:url(/img/sdg/sdg-sprite.webp) 0 0/1700% 100% no-repeat;transform:rotate(var(--a)) translateY(-62px) rotate(calc(-1 * var(--a)));box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.page-veil.pv-play .pv-ring i{animation:pvPop .32s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i) * 22ms)}
+@keyframes pvPop{from{transform:rotate(var(--a)) translateY(-20px) rotate(calc(-1 * var(--a))) scale(0);opacity:0}}
+.page-veil.out .pv-ring i{transition:transform .38s ease,opacity .38s;transform:rotate(var(--a)) translateY(-90px) rotate(calc(-1 * var(--a))) scale(.6);opacity:0}
+.pv-mb{position:absolute;inset:0;display:grid;place-items:center;font:600 34px/1 var(--f-display);color:#fff;animation:spin 2.4s linear infinite reverse}
+html:not([data-theme="dark"]) .pv-mb{color:#1b1b3a}
+.pv-mb em{color:#F7B733;font-style:italic}
+@media (prefers-reduced-motion:reduce){.page-veil{display:none!important}}
+.pv-mb{display:flex!important;align-items:center;justify-content:center;gap:0}

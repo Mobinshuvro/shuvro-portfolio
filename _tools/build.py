@@ -50,7 +50,8 @@ def head(title, desc, path, ld=None, og="/img/og.jpg", ogtype="website"):
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="/style.css?v={VER}">
 {'<link rel="modulepreload" href="/vendor/lanyard.min.js"><link rel="preload" as="image" href="/img/lanyard/card-front.webp">' if path == "/" else ""}
-<script>try{{if(localStorage.getItem('theme')==='light'){{delete document.documentElement.dataset.theme;document.querySelector('meta[name=theme-color]')&&(document.querySelector('meta[name=theme-color]').content='#D91B5C')}}}}catch(e){{}}</script>
+<link rel="preload" href="/img/sdg/sdg-sprite.webp" as="image" type="image/webp">
+<script>try{{if(sessionStorage.getItem('pt')==='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pt-in')}}catch(e){{}}try{{if(localStorage.getItem('theme')==='light'){{delete document.documentElement.dataset.theme;document.querySelector('meta[name=theme-color]')&&(document.querySelector('meta[name=theme-color]').content='#D91B5C')}}}}catch(e){{}}</script>
 {ld_html}
 </head>
 <body><div class="page-veil" id="pageVeil" aria-hidden="true"><span class="pv-mark">M<i>b</i></span></div>
