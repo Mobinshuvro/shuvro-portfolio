@@ -292,15 +292,64 @@ w("about.html", head("About Mobin Shuvro: Resume & Story",
 <p class="serif" style="font-size:clamp(34px,5vw,64px);line-height:1.05;margin:6px 0"><span class="it">"Service Above Self."</span></p><p style="color:var(--muted)">Rotary International motto</p></div>
 </div></section>""" + foot())
 
+
+def qr_svg(data):
+    import qrcode
+    q = qrcode.QRCode(border=0, error_correction=qrcode.constants.ERROR_CORRECT_M); q.add_data(data); q.make(fit=True)
+    m = q.get_matrix(); n = len(m)
+    d = "".join(f"M{x},{y}h1v1h-1z" for y, row in enumerate(m) for x, v in enumerate(row) if v)
+    return f'<svg viewBox="-2 -2 {n+4} {n+4}" role="img" aria-label="QR code linking to this website"><rect x="-2" y="-2" width="{n+4}" height="{n+4}" rx="2" fill="#fff"/><path d="{d}" fill="#0b1636"/></svg>'
+
+def contact_plus():
+    from urllib.parse import quote
+    intents = [
+        ("Partner on a project", "Joint service projects with my club or yours.", "Project partnership", "Hi Shuvro,\n\nI'd like to partner on a project. Here's the idea:\n\n"),
+        ("Invite me to speak", "Youth leadership, volunteering, marketing.", "Speaking invitation", "Hi Shuvro,\n\nWe'd love you to speak at our event.\nDate:\nAudience:\nTopic:\n\n"),
+        ("Collaborate", "Marketing, brands and business ideas.", "Collaboration", "Hi Shuvro,\n\nI have a collaboration idea:\n\n"),
+        ("Join Rotaract", "Want to get started in Dhaka?", "Joining Rotaract", "Hi Shuvro,\n\nI'm interested in joining Rotaract. A bit about me:\n\n"),
+        ("Just say hi", "No agenda needed.", "Hello", "Hi Shuvro,\n\n"),
+    ]
+    icons = ["🤝", "🎤", "💡", "⚙️", "👋"]
+    cards = "".join(f'<a class="intent" style="--i:{i}" href="mailto:{EMAIL}?subject={quote(sub)}&amp;body={quote(body.replace(chr(92)+"n", chr(10)))}"><span class="in-ico" aria-hidden="true">{icons[i]}</span><b>{t}</b><span>{d}</span><em>Write email →</em></a>' for i, (t, d, sub, body) in enumerate(intents))
+    faqs = [
+        ("Do you speak at universities and events?", "Yes. I talk about youth leadership, volunteering and marketing. Email me the date, the audience and what you have in mind."),
+        ("Can my club partner with Dhaka Dynamic?", "Absolutely. Joint projects are how Rotaract grows. Send your idea and we'll find a way to make it happen."),
+        ("How do I join Rotaract?", "Rotaract is open to young people aged 18 and up. If you're in Dhaka, email me and I'll connect you with a club that fits you."),
+        ("How fast do you reply?", "Usually within a day. If it's urgent, put URGENT in the subject line."),
+    ]
+    faq = "".join(f'<details class="faq" style="--i:{i}"><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>' for i, (q, a) in enumerate(faqs))
+    return f"""<section class="section ct-hero-sec" style="padding-top:10px"><div class="wrap ct-hero">
+<div class="ct-left">
+  <span class="avail"><i></i>Open to speaking &amp; collaborations</span>
+  <button class="mail-big" id="mailCopy" data-mail="{EMAIL}" aria-label="Copy email address"><span class="mb-u">{EMAIL.split('@')[0]}</span><span class="mb-d">@{EMAIL.split('@')[1]}</span><em class="copied" aria-live="polite"></em></button>
+  <div class="mail-actions"><button class="btn btn-gold" id="mailCopy2">Copy email</button><a class="btn btn-ghost" href="mailto:{EMAIL}">Open mail app →</a></div>
+  <div class="dhaka-clock"><span class="dc-time" id="dcTime">--:--</span><span class="dc-text" id="dcText">in Dhaka</span></div>
+</div>
+<div class="orbit" id="orbit" aria-label="Social links"><div class="orbit-core"><span>M<em>b</em></span></div><div class="orbit-ring r1"></div><div class="orbit-ring r2"></div></div>
+</div></section>
+<section class="section" style="padding-top:20px"><div class="wrap"><div class="center"><span class="eyebrow">Pick a reason</span><h2 class="h-sec">What can we do <span class="it">together?</span></h2><p class="lead" style="margin:10px auto 0;max-width:520px">Each card opens your email app with the subject and a starter message ready.</p></div>
+<div class="intents mt-l">{cards}</div></div></section>
+<section class="section" style="padding-top:20px"><div class="wrap ct-duo">
+<div class="ct-map card"><svg viewBox="0 30 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="dg" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3"/></pattern></defs><rect width="400" height="300" fill="url(#dg)" class="dm-dots"/><path class="river" d="M-10 250 C 60 220, 110 270, 170 240 S 280 190, 410 230"/><path class="river r2" d="M60 -10 C 80 60, 40 120, 90 170 S 120 250, 100 310"/><path class="road" d="M0 130 L400 150"/><path class="road" d="M210 0 L230 300"/><path class="road" d="M0 40 L400 260"/><g class="pin-g" transform="translate(150 95)"><circle class="pp" r="14"/><circle class="pp p2" r="14"/><circle class="pc" r="7"/></g><text x="168" y="88" class="pl">Mirpur</text><text x="250" y="210" class="pl dim">Dhaka</text></svg>
+<div class="ct-map-cap"><b>Based in Dhaka, Bangladesh</b><span>Rotaract District 3281 · Rotaract Club of Dhaka Dynamic</span></div></div>
+<div class="ct-qr card"><div class="qr-box">{qr_svg(BASE)}</div><div><b>Scan to save my site</b><p>Handy at events. Point your camera here to open this site on any phone.</p></div></div>
+</div></section>
+<section class="section" style="padding-top:20px"><div class="wrap" style="max-width:820px"><div class="center"><span class="eyebrow">Quick answers</span><h2 class="h-sec">Before you <span class="it">write</span></h2></div><div class="faqs mt-l">{faq}</div></div></section>
+"""
+
+def signoff():
+    return """<section class="section signoff" style="padding-top:10px"><div class="wrap center"><p class="so-pre">Looking forward to hearing from you,</p><svg class="sig" viewBox="0 0 420 130" aria-label="Shuvro"><text x="10" y="100">Shuvro</text></svg></div></section>"""
+
 # ---------------- CONTACT ----------------
 w("contact.html", head("Contact Mobin Shuvro, Rotaractor in Dhaka",
     "Contact Mobin Shuvro, Rotaractor and marketer in Dhaka, Bangladesh, by email or LinkedIn for partnerships, Rotaract projects, speaking or collaboration.", "/contact", [crumbs("Contact", "/contact"), webpage("Contact", "/contact", "Contact Mobin Shuvro, Rotaractor and marketer in Dhaka, Bangladesh, by email or LinkedIn for partnerships, Rotaract projects, speaking or collaboration.", "ContactPage")])
   + page_head("Contact", "Let's <span class=\"it\">talk</span>", "Partnerships, projects, speaking or Rotaract questions. Email is the fastest way to reach me.")
+  + contact_plus()
   + f"""<section class="section" style="padding-top:10px"><div class="wrap grid g-3">
 <article class="card contact-card reveal"><div class="ico">{MAIL}</div><h3>Email</h3><p>Best for everything.</p><a class="big" href="mailto:{EMAIL}">{EMAIL}</a></article>
 <article class="card contact-card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm7 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.5Z"/></svg></div><h3>LinkedIn</h3><p>Professional updates and messages.</p><a class="big" href="{SAME_AS[0]}" target="_blank" rel="noopener">Connect on LinkedIn</a></article>
 <article class="card contact-card reveal"><div class="ico">{DL}</div><h3>Resume</h3><p>A one-page summary of my work.</p><a class="big" href="/resume.pdf" download>Download CV</a></article>
-</div><div class="wrap center mt-l"><span class="eyebrow">Elsewhere</span><div class="hero-socials" data-render="socials" style="justify-content:center"></div></div></section>""" + booking() + cta_join() + foot())
+</div><div class="wrap center mt-l"><span class="eyebrow">Elsewhere</span><div class="hero-socials" data-render="socials" style="justify-content:center"></div></div></section>""" + signoff() + booking() + cta_join() + foot())
 
 # ---------------- BLOG LIST ----------------
 w("blog.html", head("Blog: Rotaract, SDGs & Marketing | Mobin Shuvro",

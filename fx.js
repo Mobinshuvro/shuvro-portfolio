@@ -209,4 +209,27 @@
     /* deep link: /gallery#album-ryla-2024 opens it */
     const hs = location.hash && $(location.hash); if (hs && hs.classList.contains("alb")) { toggle(hs, true); setTimeout(() => hs.scrollIntoView(), 50); }
   }
+
+  /* ===== Contact page ===== */
+  const mc = $("#mailCopy");
+  if (mc) {
+    const mail = mc.dataset.mail, tag = mc.querySelector(".copied");
+    const copy = async () => { try { await navigator.clipboard.writeText(mail); } catch (e) { const t = document.createElement("textarea"); t.value = mail; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (x) {} t.remove(); }
+      tag.textContent = "Copied ✓"; mc.classList.remove("pop"); void mc.offsetWidth; mc.classList.add("pop");
+      if (!reduce) { for (let i = 0; i < 14; i++) { const d = document.createElement("i"); d.className = "spark"; d.style.setProperty("--a", (i * 360 / 14) + "deg"); d.style.setProperty("--d", (40 + Math.random() * 50) + "px"); mc.appendChild(d); setTimeout(() => d.remove(), 800); } }
+      clearTimeout(copy.t); copy.t = setTimeout(() => (tag.textContent = ""), 1800); };
+    mc.addEventListener("click", copy); const m2 = $("#mailCopy2"); m2 && m2.addEventListener("click", copy);
+    /* 3. Dhaka clock */
+    const dt = $("#dcTime"), dx = $("#dcText");
+    const tickC = () => { const now = new Date(); const t = now.toLocaleTimeString("en-US", { timeZone: "Asia/Dhaka", hour: "numeric", minute: "2-digit" }); const h = +now.toLocaleString("en-US", { timeZone: "Asia/Dhaka", hour: "numeric", hour12: false }) % 24;
+      dt.textContent = t; dx.innerHTML = h >= 23 || h < 8 ? "in Dhaka · I'm probably asleep, I'll reply in the morning ☾" : "in Dhaka · I usually reply within 24 hours"; };
+    tickC(); setInterval(tickC, 15000);
+  }
+  /* 5. social constellation */
+  const orb = $("#orbit");
+  if (orb) { const src = $$(".hero-socials a"); const ls = src.length ? src.slice(0, src.length / ($$(".hero-socials").length || 1)) : [];
+    ls.forEach((a, i) => { const c = a.cloneNode(true); c.className = "orb-item"; c.style.setProperty("--a", (i * 360 / ls.length) + "deg"); const lab = c.getAttribute("aria-label") || ""; c.insertAdjacentHTML("beforeend", `<span class="orb-lab">${lab}</span>`); orb.appendChild(c); }); }
+  /* reveal stagger for intents / faq / duo */
+  const ro = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in-view"); ro.unobserve(x.target); } }), { threshold: .15 });
+  $$(".intents, .faqs, .ct-duo, .signoff, .ct-hero").forEach((el) => ro.observe(el));
 })();
