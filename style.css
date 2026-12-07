@@ -1304,3 +1304,14 @@ html:not([data-theme="dark"]) .pv-mb{color:#1b1b3a}
 .pv-mb em{color:#F7B733;font-style:italic}
 @media (prefers-reduced-motion:reduce){.page-veil{display:none!important}}
 .pv-mb{display:flex!important;align-items:center;justify-content:center;gap:0}
+/* veil v3: static Mb, SDG row, % counter */
+.pv-ring{display:none!important}
+.pv-box{display:flex;flex-direction:column;align-items:center;gap:16px}
+.pv-box .pv-mb{position:static;animation:none!important;display:flex!important;font:600 46px/1 var(--f-display)}
+.pv-row{display:flex;gap:3px}
+.pv-row i{width:18px;height:18px;border-radius:3px;background:url(/img/sdg/sdg-sprite.webp) 0 0/1700% 100% no-repeat}
+.page-veil.pv-play .pv-row i{animation:pvSlide .22s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i) * 14ms)}
+@keyframes pvSlide{from{opacity:0;transform:translate3d(-14px,10px,0)}}
+.page-veil.out .pv-row i{transition:opacity .3s,transform .3s;opacity:0;transform:translate3d(14px,0,0)}
+.pv-pct{font:700 13px/1 var(--f-body,system-ui);letter-spacing:.14em;color:#F7B733;font-variant-numeric:tabular-nums;min-width:4ch;text-align:center}
+@media (min-width:700px){.pv-row i{width:24px;height:24px;border-radius:4px}.pv-row{gap:4px}}
