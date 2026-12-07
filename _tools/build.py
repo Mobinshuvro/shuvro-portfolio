@@ -54,7 +54,7 @@ def head(title, desc, path, ld=None, og="/img/og.jpg", ogtype="website"):
 <script>try{{if(sessionStorage.getItem('pt')==='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pt-in')}}catch(e){{}}try{{if(localStorage.getItem('theme')==='light'){{delete document.documentElement.dataset.theme;document.querySelector('meta[name=theme-color]')&&(document.querySelector('meta[name=theme-color]').content='#D91B5C')}}}}catch(e){{}}</script>
 {ld_html}
 </head>
-<body><div class="page-veil" id="pageVeil" aria-hidden="true"><span class="pv-mark">M<i>b</i></span></div>
+<body><div class="page-veil" id="pageVeil" aria-hidden="true"><div class="pv-box"><b class="pv-mb">M<em>b</em></b><div class="pv-row"><i style="--i:0;background-position:0.000% 0"></i><i style="--i:1;background-position:6.250% 0"></i><i style="--i:2;background-position:12.500% 0"></i><i style="--i:3;background-position:18.750% 0"></i><i style="--i:4;background-position:25.000% 0"></i><i style="--i:5;background-position:31.250% 0"></i><i style="--i:6;background-position:37.500% 0"></i><i style="--i:7;background-position:43.750% 0"></i><i style="--i:8;background-position:50.000% 0"></i><i style="--i:9;background-position:56.250% 0"></i><i style="--i:10;background-position:62.500% 0"></i><i style="--i:11;background-position:68.750% 0"></i><i style="--i:12;background-position:75.000% 0"></i><i style="--i:13;background-position:81.250% 0"></i><i style="--i:14;background-position:87.500% 0"></i><i style="--i:15;background-position:93.750% 0"></i><i style="--i:16;background-position:100.000% 0"></i></div><span class="pv-pct">100%</span></div></div>
 <a class="skip" href="#main">Skip to content</a>
 <div id="site-nav"></div>
 <main id="main">

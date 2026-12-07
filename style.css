@@ -1315,3 +1315,6 @@ html:not([data-theme="dark"]) .pv-mb{color:#1b1b3a}
 .page-veil.out .pv-row i{transition:opacity .3s,transform .3s;opacity:0;transform:translate3d(14px,0,0)}
 .pv-pct{font:700 13px/1 var(--f-body,system-ui);letter-spacing:.14em;color:#F7B733;font-variant-numeric:tabular-nums;min-width:4ch;text-align:center}
 @media (min-width:700px){.pv-row i{width:24px;height:24px;border-radius:4px}.pv-row{gap:4px}}
+.pv-row{flex-wrap:wrap;justify-content:center;width:calc(9 * 18px + 8 * 3px)}
+@media (min-width:700px){.pv-row{width:calc(9 * 24px + 8 * 4px)}}
+.pv-row{row-gap:4px}

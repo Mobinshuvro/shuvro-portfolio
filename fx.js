@@ -7,14 +7,13 @@
 
   /* 14 + 1. SDG ring veil: page transitions and first-visit intro */
   const veil = $("#pageVeil");
-  if (veil) veil.innerHTML = `<div class="pv-box"><b class="pv-mb">M<em>b</em></b><div class="pv-row">${Array.from({ length: 17 }, (_, i) => `<i style="--i:${i};background-position:${(i * 100 / 16).toFixed(3)}% 0"></i>`).join("")}</div><span class="pv-pct">0%</span></div>`;
   const pct = veil && veil.querySelector(".pv-pct");
   const count = (ms) => { if (!pct) return; const t0 = performance.now(); const f = (t) => { const p = Math.min((t - t0) / ms, 1); pct.textContent = Math.round(100 * (1 - Math.pow(1 - p, 2))) + "%"; if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
   const vOut = (delay) => setTimeout(() => { veil.classList.add("out"); setTimeout(() => (veil.className = "page-veil"), 420); }, delay);
   const ld = $("#introLoader"); if (ld) ld.remove();
   if (veil && !reduce) {
     const isHome = location.pathname === "/" || /index(\.html)?$/.test(location.pathname);
-    if (ss.get("pt") === "1" || document.documentElement.classList.contains("pt-in")) { ss.set("pt", ""); veil.className = "page-veil on full"; if (pct) pct.textContent = "100%"; document.documentElement.classList.remove("pt-in"); vOut(120); }
+    if (ss.get("pt") === "1" || document.documentElement.classList.contains("pt-in")) { ss.set("pt", ""); veil.className = "page-veil on full"; if (pct) pct.textContent = "100%"; document.documentElement.classList.remove("pt-in"); vOut(40); }
     else if (isHome && !ss.get("intro")) { ss.set("intro", "1"); veil.className = "page-veil on"; const sp = new Image(); let go = false; const play = () => { if (go) return; go = true; veil.className = "page-veil on pv-play"; count(750); vOut(1000); }; sp.onload = play; sp.src = "/img/sdg/sdg-sprite.webp"; if (sp.complete) play(); setTimeout(play, 400); }
   }
   document.addEventListener("click", (e) => {
