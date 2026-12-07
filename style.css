@@ -1486,3 +1486,24 @@ html:not([data-theme="dark"]) .pv-mb{color:#1b1b3a}
 .intent .in-ico{font-size:30px!important;line-height:1;color:inherit}
 .ct-map svg{max-height:340px;object-fit:cover}
 .ct-map svg{aspect-ratio:400/230}
+/* signature v2: script */
+.sig{width:min(520px,88vw);overflow:visible}
+.sig text{font:400 132px "Great Vibes",cursive!important;fill:transparent;stroke:url(#sigG);stroke-width:1.4;stroke-dasharray:1400;stroke-dashoffset:1400;transform:rotate(-4deg);transform-origin:center}
+.signoff.in-view .sig text{animation:sigDraw2 3s cubic-bezier(.55,0,.25,1) forwards}
+@keyframes sigDraw2{70%{fill:transparent}to{stroke-dashoffset:0;fill:url(#sigG)}}
+.sig-fl{fill:none;stroke:url(#sigG);stroke-width:3;stroke-linecap:round;stroke-dasharray:500;stroke-dashoffset:500}
+.signoff.in-view .sig-fl{animation:arcDraw 1s 2.3s ease-out forwards}
+.so-pre{font-family:var(--f-display);font-size:20px}
+@media (prefers-reduced-motion:reduce){.sig text{stroke-dashoffset:0;fill:url(#sigG)}.sig-fl{stroke-dashoffset:0}}
+/* preloader name */
+.pv-box .pv-mb{display:none!important}
+.pv-name{display:flex;align-items:baseline;gap:12px;font:600 clamp(34px,8vw,52px)/1 var(--f-sans,"Bricolage Grotesque",system-ui);color:#fff;letter-spacing:-.02em;white-space:nowrap}
+html:not([data-theme="dark"]) .pv-name{color:#1b1b3a}
+.pv-last{font:italic 400 1.18em/1 "Instrument Serif",serif;letter-spacing:0;display:inline-flex}
+.pv-last i{font-style:italic;display:inline-block;background:linear-gradient(90deg,#F7B733,#FFD27A,#FF0A78,#F7B733);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 1.6s linear infinite;padding-right:.04em}
+.page-veil.pv-play .pv-last i{animation:pvRise .5s cubic-bezier(.2,1.4,.4,1) both,shimmer 1.6s linear infinite;animation-delay:calc(.05s + var(--l) * 45ms),0s}
+.page-veil.pv-play .pv-first{animation:pvFade .35s ease both}
+@keyframes pvRise{from{opacity:0;transform:translateY(.5em) rotate(8deg) scale(.7)}}
+@keyframes pvFade{from{opacity:0;transform:translateX(-12px)}}
+@keyframes shimmer{to{background-position:-300% 0}}
+@font-face{font-family:"Great Vibes";src:url(/fonts/great-vibes.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
