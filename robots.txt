@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /_tools/
 
-Sitemap: https://shuvro-portfolio-five.vercel.app/sitemap.xml
+Sitemap: https://mobinshuvro.com/sitemap.xml

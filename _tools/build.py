@@ -5,8 +5,8 @@ import json, os, re, datetime, pathlib
 from posts import POSTS
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BASE = "https://shuvro-portfolio-five.vercel.app"   # change to final domain at launch
-NOINDEX = True                                       # set False at launch
+BASE = "https://mobinshuvro.com"
+NOINDEX = False
 VER = datetime.datetime.now().strftime("%Y%m%d%H%M")
 NAME = "Abu Tauhid Md. Mobin Shuvro"
 EMAIL = "atm.mobinshuvro@gmail.com"

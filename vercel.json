@@ -1,4 +1,7 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "shuvro-portfolio-five.vercel.app" }], "destination": "https://mobinshuvro.com/:path*", "permanent": true }
+  ]
 }
