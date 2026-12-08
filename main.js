@@ -47,7 +47,7 @@
   const header = $("#site-nav");
   if (header) header.outerHTML = `
   <header class="nav"><div class="sdg-stripe"></div><div class="wrap nav-in">
-    <a class="logo" href="/" aria-label="Home"><span class="logo-mark">M<i>b</i></span><span>Mobin <em>Shuvro</em></span></a>
+    <a class="logo" href="/" aria-label="Home"><span class="logo-mark">M<i>s</i></span><span>Mobin <em>Shuvro</em></span></a>
     <ul class="nav-links" id="navlinks"><span class="nav-pill" aria-hidden="true"></span>${links.map(([h, t], i) => `<li style="--i:${i}"><a href="${h}"${isCur(h) ? ' aria-current="page"' : ""}><em class="mn-num">${String(i + 1).padStart(2, "0")}</em><span>${t}</span></a></li>`).join("")}<li class="mn-foot" style="--i:${links.length}"><a class="mn-mail" href="mailto:${S.email}">${S.email}</a><div class="mn-soc">${socialLinks()}</div><span class="mn-motto">Service Above Self</span></li><div class="mn-blob b1"></div><div class="mn-blob b2"></div></ul>
     <div class="nav-actions">
       <button class="icon-btn theme-toggle" id="themeBtn" aria-label="Switch light and dark theme" title="Light: Rotaract · Dark: Rotary"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -58,7 +58,7 @@
   if (footer) footer.outerHTML = `
   <footer class="footer"><div class="sdg-stripe"></div><div class="foot-dots" aria-hidden="true"></div><div class="foot-grid-reveal" aria-hidden="true"></div><div class="foot-globe" aria-hidden="true"><canvas id="footGlobe" width="800" height="800"></canvas></div><div class="wrap">
     <div class="foot-top">
-      <div class="foot-brand"><a class="logo foot-logo" href="/"><span class="logo-mark">M<i>b</i></span><span>Mobin <em>Shuvro</em></span></a>
+      <div class="foot-brand"><a class="logo foot-logo" href="/"><span class="logo-mark">M<i>s</i></span><span>Mobin <em>Shuvro</em></span></a>
         <p class="foot-big">Let's build <em>something good</em> together.</p>
         <a class="foot-mail" href="mailto:${S.email}">${I.mail}<span>${S.email}</span><b>${I.arrow}</b></a>
         <div><span class="proud"><span class="wheel">${I.wheel}</span> Proud Rotaractor · District 3281</span></div></div>

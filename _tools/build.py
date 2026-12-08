@@ -38,14 +38,14 @@ def head(title, desc, path, ld=None, og="/img/og.jpg", ogtype="website"):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}{og}?v=2">
+<meta property="og:image" content="{BASE}{og}?v=3">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{BASE}{og}?v=2">
-<link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="twitter:image" content="{BASE}{og}?v=3">
+<link rel="icon" href="/img/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="/style.css?v={VER}">
@@ -123,7 +123,7 @@ def w(path, html):
 home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
             "Abu Tauhid Md. Mobin Shuvro: Rotaract leader from Dhaka, past club President, RYLA Best Camper, marketer and founder of Electro Tech Inc.",
             "/", [PERSON, WEBSITE, CLUB]) + f"""
-<div class="intro-loader" id="introLoader" aria-hidden="true"><div class="il-in"><img class="il-wheel" src="/img/sdg/sdg-wheel.webp" alt="" width="120" height="120"><svg class="il-mb" viewBox="0 0 120 70"><text x="8" y="56">M</text><text class="b" x="66" y="56">b</text></svg><div class="il-bar"><i></i></div></div></div>
+<div class="intro-loader" id="introLoader" aria-hidden="true"><div class="il-in"><img class="il-wheel" src="/img/sdg/sdg-wheel.webp" alt="" width="120" height="120"><svg class="il-mb" viewBox="0 0 120 70"><text x="8" y="56">M</text><text class="b" x="66" y="56">s</text></svg><div class="il-bar"><i></i></div></div></div>
 <section class="hero"><div class="hero-bg"></div><div class="wrap hero-grid">
 <div class="reveal">
 <span class="hero-badge"><img class="dot" src="/img/sdg/sdg-wheel.webp" alt="" width="22" height="22">Rotaract District 3281 · Dhaka, Bangladesh</span>
@@ -325,7 +325,7 @@ def contact_plus():
   <div class="mail-actions"><button class="btn btn-gold" id="mailCopy2">Copy email</button><a class="btn btn-ghost" href="mailto:{EMAIL}">Open mail app →</a></div>
   <div class="dhaka-clock"><span class="dc-time" id="dcTime">--:--</span><span class="dc-text" id="dcText">in Dhaka</span></div>
 </div>
-<div class="orbit" id="orbit" aria-label="Social links"><div class="orbit-core"><span>M<em>b</em></span></div><div class="orbit-ring r1"></div><div class="orbit-ring r2"></div></div>
+<div class="orbit" id="orbit" aria-label="Social links"><div class="orbit-core"><span>M<em>s</em></span></div><div class="orbit-ring r1"></div><div class="orbit-ring r2"></div></div>
 </div></section>
 <section class="section" style="padding-top:20px"><div class="wrap"><div class="center"><span class="eyebrow">Pick a reason</span><h2 class="h-sec">What can we do <span class="it">together?</span></h2><p class="lead" style="margin:10px auto 0;max-width:520px">Each card opens your email app with the subject and a starter message ready.</p></div>
 <div class="intents mt-l">{cards}</div></div></section>
@@ -410,5 +410,5 @@ def imgs_for(u):
 w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
   "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod><priority>{'1.0' if u=='' else '0.8'}</priority>{imgs_for(u)}</url>\n" for u in pages) + "</urlset>\n")
 w("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /_tools/\n\nSitemap: {BASE}/sitemap.xml\n")
-w("site.webmanifest", _j.dumps({"name":"Mobin Shuvro","short_name":"Shuvro","start_url":"/","display":"standalone","background_color":"#ffffff","theme_color":"#D91B5C","icons":[{"src":"/img/apple-touch-icon.png","sizes":"180x180","type":"image/png"},{"src":"/img/icon-512.png","sizes":"512x512","type":"image/png"}]}, indent=1))
+w("site.webmanifest", _j.dumps({"name":"Mobin Shuvro","short_name":"Shuvro","start_url":"/","display":"standalone","background_color":"#ffffff","theme_color":"#D91B5C","icons":[{"src":"/img/apple-touch-icon.png?v=2","sizes":"180x180","type":"image/png"},{"src":"/img/icon-512.png","sizes":"512x512","type":"image/png"}]}, indent=1))
 print("built", len(pages) + 1, "pages, v", VER)
