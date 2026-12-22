@@ -75,9 +75,9 @@ window.SITE = {
 
   /* Timeline (from CV and certificates) */
   ventures: {
-    et: { name: "Electro Tech Inc", tag: "Innovative Solutions", logo: "electro-tech", role: "Founder & CEO", since: "Sept 2024",
+    et: { name: "Electro Tech Inc", tag: "Innovative Solutions", logo: "electro-tech", role: "Founder & CEO", since: "Aug 2024", li: "https://www.linkedin.com/company/104795621/",
       intro: "An electrical and electronics supply company I started in Mirpur, Dhaka. We supply power and protection equipment for factories, offices and homes, backed by engineers who install and service what we sell.",
-      facts: [["Est.", "September 2024"], ["Type", "Proprietorship, retail & wholesale trading"], ["Team", "10 technical personnel"], ["Base", "Mirpur-10, Dhaka"]],
+      facts: [["Est.", "2024"], ["Type", "Proprietorship, retail & wholesale trading"], ["Team", "10 technical personnel"], ["Base", "Mirpur-10, Dhaka"]],
       trust: "Registered with a Dhaka North City Corporation trade licence (renewed for 2026-27) and with the National Board of Revenue for VAT.",
       products: ["Automatic voltage stabilizers (1 to 3000 KVA)", "Online & offline UPS (1 to 1000 KVA)", "Instant Power Supply (IPS)", "Sub-station equipment", "Distribution transformers", "PFI plants", "HT/LT switchgear", "Lightning Protection Systems (LPS)", "Automatic battery chargers", "Generators"],
       email: "electrotechinc.bd@gmail.com", site: "" },
@@ -367,11 +367,11 @@ window.SITE = {
   experience: [
     { when: "Sept 2026 - Present", role: "IELTS Instructor", at: "A2 English Academy", logo: "a2-english",
       pts: ["Teaches IELTS Listening and Reading through structured lessons and practice.", "Evaluates student performance and gives feedback to raise band scores."] },
-    { when: "Sept 2024 - Present", role: "Owner & CEO", at: "Electro Tech Inc", logo: "electro-tech",
+    { when: "Aug 2024 - Present", role: "Owner & CEO", at: "Electro Tech Inc", logo: "electro-tech", link: "https://www.linkedin.com/company/104795621/",
       pts: ["Founded and run an electrical and electronics supply company in Mirpur, Dhaka: stabilizers, UPS, IPS, substation equipment, switchgear, LPS and generators.", "Lead a team of 10 technical personnel, including EEE engineers and diploma service engineers.", "Built B2B go-to-market strategies to grow the sales pipeline.", "Runs sourcing, vendor negotiation and procurement.", "Leads recruitment and team management.", "Delivered RMG sector projects: CAD drawing, LPS and wiring."] },
     { when: "Jul 2024 - Present", role: "Co-Founder", at: "EduVerse Insights", link: "https://eduverseinsights.com/",
       pts: ["Co-founded a learning website that helps students around the world understand subjects better and do better in their careers.", "Remote, startup leadership."] },
-    { when: "Aug 2022 - Aug 2024", role: "Sales & Marketing Executive", at: "Square Electronics Inc",
+    { when: "May 2022 - Jul 2024", role: "Sales & Marketing Executive", at: "Square Electronics Inc",
       pts: ["Designed Lightning Protection System (LPS) CAD drawings to NFPA 780 for corporate clients, including Debonair Ltd.", "Worked on e-GP government tenders, after attending the official CPTU e-GP training run by Dohatec.", "Created digital marketing content for domestic and international clients.", "Led client communication and end-to-end project workflows.", "Used Meta Business Suite for scheduling, targeting and tracking."] }
   ],
   education: [
