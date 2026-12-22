@@ -1587,7 +1587,6 @@ html[data-theme="dark"] .pl-k{filter:brightness(1.35)}
 #heroCard .card-ph{position:absolute;left:50%;top:6%;height:78%;width:auto;translate:-50% 0;rotate:-4deg;border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.45);transition:opacity .6s;pointer-events:none;z-index:1}
 #heroCard.ready .card-ph{opacity:0}
 html.intro-in .page-veil{opacity:1;visibility:visible}
-@keyframes heroIn{from{transform:translateY(22px)}}
 /* hero name: static word spans, CSS-only entrance (fast paint) */
 .hero-name.split .w>span{opacity:1!important;transform:none;transition:none!important;animation:wordUp .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 80ms)}
 .hero-name .shimmer .w>span{animation:wordUp .9s cubic-bezier(.2,.8,.2,1) both,shimmer 5s ease-in-out 1.2s infinite;animation-delay:calc(var(--i,0) * 80ms),1.2s}
