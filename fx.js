@@ -151,11 +151,13 @@
     pol.innerHTML = G.map((g, i) => `<button class="pol" style="--k:${i - (G.length - 1) / 2}" data-lb="${g.cap.replace(/"/g, "&quot;")}" data-full="/img/gallery/${g.img}-1200.webp" aria-label="View photo: ${g.cap.replace(/"/g, "&quot;")}"><img src="/img/gallery/${g.img}-600.webp" alt="${g.cap.replace(/"/g, "&quot;")}" loading="lazy" decoding="async"><span>${g.cap.replace(/</g, "&lt;")}</span></button>`).join("");
     new IntersectionObserver((es) => es.forEach((e) => pol.classList.toggle("fanned", e.isIntersecting)), { threshold: .55 }).observe(pol); }
 
-  /* 9. parallax club banner */
+  /* 9. club banner: reveal, mouse spotlight, tilt */
   const bb = $(".brand-band");
-  if (bb && !reduce) { const img = bb.querySelector("img"), bg = bb.querySelector(".bb-bg"); let pt = false;
-    const pu = () => { pt = false; const r = bb.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; if (img) img.style.transform = `translate3d(${p * -60}px,${p * 18}px,0) scale(1.03)`; if (bg) bg.style.transform = `translate3d(${p * 80}px,0,0) scale(1.2)`; };
-    addEventListener("scroll", () => { if (!pt) { pt = true; requestAnimationFrame(pu); } }, { passive: true }); pu(); }
+  if (bb) { new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { bb.classList.add("bb-in"); o.disconnect(); } }), { threshold: .3 }).observe(bb);
+    if (!reduce && matchMedia("(hover:hover)").matches) { const a = bb.querySelector("a"); let raf = 0, mx = 0, my = 0;
+      a.addEventListener("pointermove", (ev) => { const r = a.getBoundingClientRect(); mx = (ev.clientX - r.left) / r.width; my = (ev.clientY - r.top) / r.height;
+        if (!raf) raf = requestAnimationFrame(() => { raf = 0; a.style.setProperty("--mx", (mx * 100).toFixed(1) + "%"); a.style.setProperty("--my", (my * 100).toFixed(1) + "%"); a.style.setProperty("--tx", ((mx - .5) * 2).toFixed(3)); a.style.setProperty("--ty", ((my - .5) * 2).toFixed(3)); }); });
+      a.addEventListener("pointerleave", () => { a.style.setProperty("--tx", 0); a.style.setProperty("--ty", 0); }); } }
 
   /* ===== Gallery albums ===== */
   const AL = $("#albums");
