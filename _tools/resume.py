@@ -20,9 +20,9 @@ seg = W / 17
 for i, col in enumerate(SDG): c.setFillColor(HexColor(col)); c.rect(i * seg, H - 6, seg + 1, 6, stroke=0, fill=1)
 y = H - 52
 c.setFillColor(INK); c.setFont("B", 22); c.drawString(M, y, "Abu Tauhid Md. Mobin Shuvro")
-y -= 18; c.setFillColor(BR); c.setFont("I", 14); c.drawString(M, y, "Rotaractor · Marketer · Entrepreneur")
+y -= 18; c.setFillColor(BR); c.setFont("I", 14); c.drawString(M, y, "Founder & CEO, Electro Tech Inc  ·  Rotaractor  ·  CSCA  ·  IELTS Instructor")
 y -= 15; c.setFillColor(MUT); c.setFont("R", 9)
-c.drawString(M, y, "atm.mobinshuvro@gmail.com  ·  linkedin.com/in/abu-tauhid-md-mobin-shuvro  ·  github.com/Mobinshuvro  ·  Dhaka, Bangladesh")
+c.drawString(M, y, "atm.mobinshuvro@gmail.com  ·  mobinshuvro.com  ·  linkedin.com/in/abu-tauhid-md-mobin-shuvro  ·  Dhaka, Bangladesh")
 
 def wrap(text, font, size, maxw):
     out, cur = [], ""
@@ -50,11 +50,12 @@ def item(title, right, sub=None, pts=()):
     for p in pts: para("•  " + p, indent=8)
 
 head("Summary")
-para("Marketing graduate with experience in business development, lead generation, brand strategy and digital marketing. Skilled in B2B outreach, market research, CRM, supply chain, sourcing and procurement, with hands-on use of Salesforce, Apollo.io and AI tools, and 3D CAD drawing in Rhino and AutoCAD. Five years of leadership in Rotaract, including club President.")
+para("Marketing graduate and founder, skilled in B2B sales, brand strategy, supply chain, sourcing and procurement, and 3D CAD in Rhino and AutoCAD. Founder of an electrical and electronics supply company, LPS CAD designer and e-GP tenderer. Seven years in Rotaract, including club President 2023-24.")
 head("Experience")
 item("IELTS Instructor", "Sept 2026 - Present", "A2 English Academy", ["Teaches IELTS Listening and Reading; evaluates performance and gives feedback to raise band scores."])
-item("Owner & CEO", "Sept 2024 - Present", "Electro Tech Inc", ["Built B2B go-to-market strategies to grow the sales pipeline.", "Leads sourcing, vendor negotiation, procurement, recruitment and team management.", "Delivered RMG sector projects: CAD drawing, LPS and wiring."])
-item("Sales & Marketing Executive", "Aug 2022 - Aug 2024", "Square Electronics Inc", ["Created digital content for domestic and international clients; managed client communication and project workflows with Meta Business Suite."])
+item("Owner & CEO", "Aug 2024 - Present", "Electro Tech Inc", ["Founded an electrical and electronics supply company in Mirpur, Dhaka: stabilizers, UPS, IPS, substation equipment, switchgear, LPS, generators.", "Leads a team of 10 technical personnel; runs B2B sales, sourcing, procurement and RMG projects (CAD, LPS, wiring)."])
+item("Co-Founder", "Jul 2024 - Present", "EduVerse Insights (remote)", ["Co-founded a learning website helping students worldwide understand subjects better and progress in their careers."])
+item("Sales & Marketing Executive", "May 2022 - Jul 2024", "Square Electronics Inc", ["Designed LPS CAD drawings to NFPA 780 for corporate clients incl. Debonair Ltd.; worked on e-GP tenders (CPTU e-GP training by Dohatec)."])
 head("Education")
 item("BBA, Major in Marketing", "2026", "Bangladesh University of Business and Technology (BUBT)")
 item("Certified Supply Chain Analyst (CSCA)", "2025", "International Supply Chain Education Alliance (ISCEA)")
@@ -63,13 +64,13 @@ item("SSC, Commerce", "2019", "Monipur High School and College")
 head("Leadership")
 for t, r in [("Public Image Chair, Rotaract Club of Dhaka Dynamic", "2026 - 2027"), ("Rotaract Learning & Reference, Rotaract Club of Dhaka Dynamic", "2025 - 2026"), ("IPP & Membership Chair, Rotaract Club of Dhaka Dynamic", "2024 - 2025"),
              ("President, Rotaract Club of Dhaka Dynamic", "2023 - 2024"), ("Cultural Committee Member, Rotaract District 3281", "2022 - 2023"),
-             ("Club Service Director, Rotaract Club of Dhaka Commerce College", "2021 - 2022"), ("Charter Member, Rotaract Club of Dhaka Dynamic", "2021"), ("Co-ordinator, Rotasia Bangladesh 2023", "2023")]:
+             ("Club Service Director, Rotaract Club of Dhaka Commerce College", "2019"), ("Charter Member, Rotaract Club of Dhaka Dynamic", "2021"), ("Co-ordinator, Rotasia Bangladesh 2023", "2023")]:
     item(t, r)
-para("Also: Member, Leo Club of Dhaka Greenbay and BUBT Business Club. Campus Ambassador, International MUN (BSRS). 50+ community and international projects, including dengue awareness, blanket distribution and a cultural exchange with Nepal.", color=MUT)
+para("Also: Member, Leo Club of Dhaka Greenbay and BUBT Business Club. Campus Ambassador, International MUN (BSRS). 50+ community and international projects.", color=MUT)
 head("Awards & Achievements")
 para("RYLA Best Camper (RI District 3281) · Best Promising Rotaractor (Rotaract Conference Delight) · Dynamic Achiever (RAC Dhaka Dynamic) · Scholarship Winner, ISCEA Global Case Competition 2025 · Aspire Leaders Program ALP'26, Harvard Business School · 3rd Place, Ad-Making Competition (BUBT)")
 head("Certifications & Research")
 para("e-GP Registered Tenderer (BPPA) · Research Foundations to Quality Publication (BUBT-TAFE) · IELTS Band 7.5 · Article: The Efficacy of AI-Based Content Marketing: Exploring the Correlations Between AI Personalization, Consumer Engagement and Cultural Relevance (ResearchGate)")
 head("Skills")
-para("Growth: brand strategy, market research, data analytics, B2B lead gen, cold outreach  ·  Tools: Salesforce, Apollo.io, LinkedIn Sales Navigator, Rhino, AutoCAD, Illustrator, Photoshop, Canva, AI tools  ·  Languages: Bangla (native), English (fluent)")
+para("Growth: brand strategy, market research, data analytics, B2B lead gen, cold outreach  ·  CAD: Rhino 3D, AutoCAD, LPS design (NFPA 780)  ·  Tools: Salesforce, Apollo.io, LinkedIn Sales Navigator, Illustrator, Photoshop, Canva, AI tools  ·  Languages: Bangla (native), English (fluent, IELTS 7.5)")
 c.save(); print("resume y-left:", round(y))

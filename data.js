@@ -14,7 +14,6 @@ window.SITE = {
   socials: {
     linkedin: "https://www.linkedin.com/in/abu-tauhid-md-mobin-shuvro/",
     facebook: "https://www.facebook.com/mobin.shuvro",
-    github: "https://github.com/Mobinshuvro",
     instagram: "https://www.instagram.com/mobin__shuvro/"
   },
 
@@ -110,14 +109,20 @@ window.SITE = {
     17: ["Rotasia Bangladesh 2023, letterhead exchanges with partner clubs abroad", "Debut 2023, 39th Rotaract District Installation (Liaison Officer)", "50+ community and international projects with partner clubs"]
   },
 
-  /* Featured projects: placeholders until details arrive */
+  /* Featured projects */
   projects: [
     { title: "World Polio Day Rally 2026", cause: "Health", sdgs: [3, 17], img: "polio-rally-2026",
       problem: "Polio is nearly gone, but awareness and vaccination still need constant public support to keep Bangladesh polio-free.", action: "Rotaract Club of Dhaka Dynamic joined forces with Rotaract Clubs of Dhaka Udayan, Dhaka Paragon and Dhaka Community Medical College for a rally at BUBT on 24 October 2026.", result: "Four clubs, one message: Together for a Polio-Free Bangladesh. Immunize today, healthier children, brighter tomorrows." },
     { title: "Be Clean: Supporting the Environment", cause: "Environment", sdgs: [11, 12, 13], img: "be-clean-team",
-      problem: "Litter and plastic waste piling up in shared public spaces.", action: "Rotaract Club of Dhaka Dynamic implemented the clean-up drive initiated by Rotary Club of Dhaka Dynamic, with Rotarians and Rotaractors working side by side.", result: "Bags of waste collected and a public message: go green, breathe clean. Full numbers to be added." },
+      problem: "Litter and plastic waste piling up in shared public spaces.", action: "Rotaract Club of Dhaka Dynamic implemented the clean-up drive initiated by Rotary Club of Dhaka Dynamic, with Rotarians and Rotaractors working side by side.", result: "Bags of waste collected and a public message: go green, breathe clean." },
     { title: "Rotasia 2023: Building Bridges Across South Asia", cause: "International understanding", sdgs: [16, 17], img: "rotasia-nepal-kopundol", pos: "center 22%",
-      problem: "Clubs in different countries rarely get to work together or learn from each other.", action: "Served as a Co-ordinator of Rotasia Bangladesh 2023 in Cox's Bazar, hosted by Districts 3281 and 3282, and exchanged official club letterheads with Rotaract clubs from Nepal, Sri Lanka and India.", result: "New partner clubs, including Rotaract Club of Kopundol (Nepal) and Rotaract Club of Geetanjali Kolkata (India), and friendships across borders." }
+      problem: "Clubs in different countries rarely get to work together or learn from each other.", action: "Served as a Co-ordinator of Rotasia Bangladesh 2023 in Cox's Bazar, hosted by Districts 3281 and 3282, and exchanged official club letterheads with Rotaract clubs from Nepal, Sri Lanka and India.", result: "New partner clubs, including Rotaract Club of Kopundol (Nepal) and Rotaract Club of Geetanjali Kolkata (India), and friendships across borders." },
+    { title: "Victory Day Art Competition: Freedom Through Children's Eyes", cause: "Education", sdgs: [4, 10, 17], img: "victory-day-art-group",
+      problem: "Children at small community schools rarely get the materials, or the stage, to celebrate national days creatively.", action: "On 16 December 2024, Rotaract Club of Dhaka Dynamic and Rotaract Club of Dhaka Udayan ran a joint Victory Day art competition at Notun Kuri Hate Khori School in Mirpur-1, and handed out educational materials to the children.", result: "Children drew freedom, bravery and national pride, every participant went home with study materials, and two clubs proved how much a joint project can do." },
+    { title: "Ekusher Hashi: Passing the Spirit of Ekushey On", cause: "Education", sdgs: [4, 10, 16], img: "ekusher-hashi-team",
+      problem: "International Mother Language Day can feel distant to young children who don't yet know the story of 1952.", action: "On 21 February 2025, the club set up at the Shaheed Buddhijibi Shaheed Minar in Mirpur and painted the national flag, the Shaheed Minar, the National Memorial and flowers on children's cheeks, free of charge.", result: "More than 30 smiling children, families stopping to talk about the Language Movement, and a simple way to pass the spirit of Ekushey to the next generation." },
+    { title: "World Diabetes Day: Free Screening for Everyone", cause: "Health", sdgs: [3, 10], img: "diabetes-campaign-2024",
+      problem: "Many people in Dhaka live with high blood sugar or blood pressure without knowing it, because a check-up feels expensive or out of the way.", action: "On 14 November 2024, the club ran a free diabetes and blood pressure screening and awareness camp at Hal's Udayan Raktakarabi, from 9 AM to 12 PM.", result: "Free blood sugar and blood pressure checks for walk-in visitors, with awareness on prevention, open to anyone who came." }
   ],
 
   /* Volunteer work, filterable by cause */
@@ -129,13 +134,13 @@ window.SITE = {
     { title: "Communication & Employability Workshop", org: "With RAC Mirpur Dhaka & M. Mohsin's Smart English Academy", cause: "Education", sdgs: [4, 8], yrs: "18 Sep 2026", img: "workshop-2026-session", did: "Workshop on effective communication and employability skills. Better communication, brighter future." },
     { title: "Be Clean: Supporting the Environment", org: "Rotaract Club of Dhaka Dynamic", cause: "Environment", sdgs: [11, 12, 13], yrs: "", img: "be-clean-banner", did: "Clean-up drive implemented by the club, initiated by Rotary Club of Dhaka Dynamic." },
     { title: "Debut 2023, 39th Rotaract District Installation", org: "Rotaract District 3281", cause: "Club & leadership", sdgs: [17], yrs: "14 July 2023", img: "debut-2023", did: "Liaison Officer for Rotaract Club of Dhaka Dynamic at the district installation in Narayanganj." },
-    { title: "Dengue Awareness Project", org: "Rotaract Club of Dhaka Dynamic", cause: "Health", sdgs: [3], yrs: "", did: "Community awareness on dengue prevention. Details coming soon.", placeholder: true },
-    { title: "Blanket Distribution Projects", org: "Rotaract Club of Dhaka Dynamic", cause: "Poverty relief", sdgs: [1], yrs: "", did: "Winter blanket drives for people in need. Details coming soon.", placeholder: true },
+    { title: "Dengue Awareness Project", org: "Rotaract Club of Dhaka Dynamic", cause: "Health", sdgs: [3], yrs: "", did: "Community awareness on dengue prevention. Details coming soon." },
+    { title: "Blanket Distribution Projects", org: "Rotaract Club of Dhaka Dynamic", cause: "Poverty relief", sdgs: [1], yrs: "", did: "Winter blanket drives for people in need. Details coming soon." },
     { title: "Rotasia 2023: Co-ordinator & Exchange with Nepal, Sri Lanka, India", org: "Rotasia Bangladesh 2023, Rotaract South Asia MDIO", cause: "International understanding", sdgs: [17, 16], yrs: "2023", img: "rotasia-srilanka-letterhead", did: "Co-ordinator of the conference. Exchanged club letterheads with Rotaract Club of Kopundol (Nepal), a Sri Lankan club and Rotaract Club of Geetanjali Kolkata (India) at the biggest South Asian Rotaract conference." },
     { title: "Ecclesia, Club Installation & Charter Day", org: "Rotaract Club of Dhaka Dynamic", cause: "Club & leadership", sdgs: [17], yrs: "", img: "ecclesia-souvenir-launch", did: "Club installation and charter day celebration, including the souvenir launch." },
     { title: "Rotaract Learning & Reference", org: "Rotaract Club of Dhaka Dynamic", cause: "Education", sdgs: [4], yrs: "2025 - 2026", img: "learning-reference-2025", did: "Trains members on Rotaract knowledge and project leadership." },
     { title: "Dikkha 2.0, 40th District Training Assembly", org: "Rotaract District 3281", cause: "Education", sdgs: [4, 8, 17], yrs: "2023", img: "dikkha-team", did: "Took part in the district's leadership training assembly in Cox's Bazar." },
-    { title: "Interviews with international personnel", org: "Rotaract", cause: "International understanding", sdgs: [17], yrs: "", did: "Held interviews with international guests and leaders.", placeholder: true }
+    { title: "Interviews with international personnel", org: "Rotaract", cause: "International understanding", sdgs: [17], yrs: "", did: "Held interviews with international guests and leaders." }
   ],
 
   /* Rotary areas of focus mapped to SDGs */
@@ -157,11 +162,11 @@ window.SITE = {
     { t: "3rd Place, Cultural Competition", by: "RYLA 2024, District 3281", y: "2024" },
     { t: "Mr. Conference 2023", by: "Delight & Rotaract District Award Excellence", y: "2023" },
     { t: "Co-ordinator Recognition", by: "Rotasia Bangladesh 2023", y: "2023" },
-    { t: "Best Club (as member)", by: "Rotaract Club of Dhaka Commerce College, Legacy Award Program, D3281", y: "" },
-    { t: "Dynamic Achiever", by: "Rotaract Club of Dhaka Dynamic", y: "" },
+    { t: "Best Club (as member)", by: "Rotaract Club of Dhaka Commerce College, Legacy Award Program, D3281", y: "2022" },
+    { t: "Dynamic Achiever", by: "Rotaract Club of Dhaka Dynamic", y: "2024" },
     { t: "Scholarship Winner", by: "ISCEA Global Case Competition", y: "2025" },
     { t: "Aspire Leaders Program (ALP'26)", by: "Harvard Business School", y: "2026" },
-    { t: "3rd Place, Ad-Making Competition", by: "BUBT", y: "" }
+    { t: "3rd Place, Ad-Making Competition", by: "BUBT", y: "2024" }
   ],
 
   /* Certificates (no licence or certificate numbers on the site) */
@@ -169,16 +174,16 @@ window.SITE = {
     { logo: "ryla-2024", t: "Rotary Youth Leadership Awards (RYLA)", by: "Rotary District 3281", y: "2024", cat: "Rotary & Rotaract" },
     { logo: "rotasia-2023", t: "Rotasia 2023", by: "Rotasia", y: "2023", cat: "Rotary & Rotaract" },
     { logo: "rac-dhaka-dynamic", t: "IPP & Membership Chair, Appreciation", by: "Rotaract Club of Dhaka Dynamic", y: "2025", cat: "Rotary & Rotaract" },
-    { logo: "rac-dhaka-dynamic", t: "Rotaract Learning & Reference", by: "Rotaract Club of Dhaka Dynamic", y: "", cat: "Rotary & Rotaract" },
+    { logo: "rac-dhaka-dynamic", t: "Rotaract Learning & Reference", by: "Rotaract Club of Dhaka Dynamic", y: "2025", cat: "Rotary & Rotaract" },
     { logo: "rac-dhaka-dynamic", t: "Rotaract Membership 2024-25", by: "Rotaract Club of Dhaka Dynamic", y: "2024", cat: "Rotary & Rotaract" },
     { logo: "rac-dhaka-dynamic", t: "Rotaract Membership 2025-26", by: "Rotaract Club of Dhaka Dynamic", y: "2025", cat: "Rotary & Rotaract" },
     { logo: "iscea", t: "Certified Supply Chain Analyst (CSCA)", by: "ISCEA", y: "2025", cat: "Professional" },
     { logo: "iscea", t: "ISCEA Prize Scholarship", by: "ISCEA", y: "2025", cat: "Professional" },
-    { logo: "bppa-egp", t: "e-GP Registered Tenderer", by: "BPPA", y: "", cat: "Professional" },
-    { t: "AI for Marketers Summit", by: "AI for Marketers Summit", y: "", cat: "Trainings & events" },
-    { logo: "bubt", t: "Research Foundation to Quality Publication", by: "BUBT (TAFE)", y: "", cat: "Trainings & events" },
-    { t: "TEDx (Attendee)", by: "TEDx", y: "", cat: "Trainings & events" },
-    { t: "IELTS Academic, Band 7.5", by: "IELTS", y: "", cat: "Language" }
+    { logo: "bppa-egp", t: "e-GP Registered Tenderer", by: "BPPA", y: "2023", cat: "Professional" },
+    { t: "AI for Marketers Summit", by: "AI for Marketers Summit", y: "2025", cat: "Trainings & events" },
+    { logo: "bubt", t: "Research Foundation to Quality Publication", by: "BUBT (TAFE)", y: "2025", cat: "Trainings & events" },
+    { t: "TEDx (Attendee)", by: "TEDx", y: "2024", cat: "Trainings & events" },
+    { t: "IELTS Academic, Band 7.5", by: "IELTS", y: "2024", cat: "Language" }
   ],
 
   albums: [
@@ -308,9 +313,12 @@ window.SITE = {
   ],
 
   media: [
-    { t: "Press feature", by: "Outlet to be added", placeholder: true },
-    { t: "Rotary news mention", by: "Outlet to be added", placeholder: true },
-    { t: "Interview", by: "Outlet to be added", placeholder: true }
+    { t: "Elation: 2nd Installation & Award Ceremony, with Rtr. Mobin Shuvro as Program Chairman", by: "Rotaract Club of Dhaka Dynamic", src: "Facebook", y: "7 Jan 2023", logo: "rac-dhaka-dynamic", url: "https://www.facebook.com/share/p/1ERo5zd7xe/" },
+    { t: "Elation award winners announced", by: "Rotaract Club of Dhaka Dynamic", src: "Facebook", y: "7 Jan 2023", logo: "rac-dhaka-dynamic", url: "https://www.facebook.com/share/p/1Q2umDNbM2/" },
+    { t: "Dhigbijoy: Victory Day program with Rotary Club of Dhaka Dynamic in Savar", by: "Rotaract Club of Dhaka Dynamic", src: "Facebook", y: "17 Dec 2022", logo: "rac-dhaka-dynamic", url: "https://www.facebook.com/share/p/1Cf8M3jJHn/" },
+    { t: "Lightning Protection System CAD drawing for Debonair Group", by: "Abu Tauhid Md. Mobin Shuvro", src: "LinkedIn", y: "2024", img: "/img/work/lps-iso-front-600.webp", url: "https://lnkd.in/gQtSQGxv" },
+    { t: "Electro Tech Inc is hiring: Diploma in Electrical", by: "Electro Tech Inc", src: "LinkedIn", y: "2026", logo: "electro-tech", url: "https://www.linkedin.com/company/104795621/" },
+    { t: "Spark 2025, the Annual Rotaract Conference", by: "Abu Tauhid Md. Mobin Shuvro", src: "LinkedIn", y: "2025", img: "/img/gallery/spark-2025-awards-600.webp", url: "https://www.linkedin.com/in/abu-tauhid-md-mobin-shuvro/" }
   ],
 
   partners: [
@@ -342,17 +350,17 @@ window.SITE = {
     { n: "Delight, 39th Rotaract District Conference", logo: "delight", y: "2023" },
     { n: "Debut 2023, 39th Rotaract District Installation", logo: "debut-2023", y: "14 Jul 2023" },
     { n: "Dikkha 2.0, 40th District Training Assembly", logo: "dikkha", y: "2023" },
-    { n: "Ecclesia, Club Installation & Charter Day", logo: "ecclesia", y: "" },
+    { n: "Ecclesia, Club Installation & Charter Day", logo: "ecclesia", y: "2023" },
     { n: "Spark 2025, Annual Rotaract Conference", logo: "spark-2025", y: "28 Feb 2025" }
   ],
 
   speaking: {
     past: [
-      { t: "Ecclesia, Club Installation & Charter Day", role: "Host", y: "" },
+      { t: "Ecclesia, Club Installation & Charter Day", role: "Host", y: "2023" },
       { t: "Year Launching Meeting 2023-24", role: "Club President", y: "28 July 2023" },
       { t: "Debut 2023, District Installation", role: "Liaison Officer", y: "14 July 2023" },
-      { t: "Rotaract Club Assembly", role: "Host", y: "" },
-      { t: "Interviews with international guests", role: "Interviewer", y: "" },
+      { t: "Rotaract Club Assembly", role: "Host", y: "2023" },
+      { t: "Interviews with international guests", role: "Interviewer", y: "2023" },
       { t: "Rotaract learning sessions", role: "Learning & Reference", y: "2025 - 2026" },
       { t: "6th Installation Ceremony, Rotary Club of Dhaka Dynamic", role: "Rotaract delegation", y: "18 Oct 2024" },
       { t: "49th Regular Meeting, RAC Dhaka Dynamic", role: "Member", y: "24 Jan 2025" },
@@ -392,8 +400,7 @@ window.SITE = {
   personal: {
     hobbies: [
       { t: "Travelling", d: "Tea gardens, waterfalls and rivers: the club's Tour to Sylhet in January 2025 covered Sreemangal, Lawachara, Bholaganj, Madhabkunda and more.", img: "sylhet-tour-river" },
-      { t: "Dance", d: "On stage when it counts: I performed a dance at Spark 2025, the Annual Rotaract Conference." , img: "spark-2025-awards"},
-      { t: "More coming", d: "Other interests to be added.", placeholder: true }
+      { t: "Dance", d: "On stage when it counts: I performed a dance at Spark 2025, the Annual Rotaract Conference." , img: "spark-2025-awards"}
     ],
     quote: "Service Above Self.",
     quoteBy: "Rotary International motto"

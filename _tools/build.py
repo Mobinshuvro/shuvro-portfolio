@@ -10,7 +10,7 @@ NOINDEX = False
 VER = datetime.datetime.now().strftime("%Y%m%d%H%M")
 NAME = "Abu Tauhid Md. Mobin Shuvro"
 EMAIL = "atm.mobinshuvro@gmail.com"
-SAME_AS = ["https://www.linkedin.com/in/abu-tauhid-md-mobin-shuvro/", "https://www.facebook.com/mobin.shuvro", "https://github.com/Mobinshuvro", "https://www.instagram.com/mobin__shuvro/"]
+SAME_AS = ["https://www.linkedin.com/in/abu-tauhid-md-mobin-shuvro/", "https://www.facebook.com/mobin.shuvro", "https://www.instagram.com/mobin__shuvro/"]
 FONTS = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Instrument+Serif:ital@0;1&display=swap"
 
 def head(title, desc, path, ld=None, og="/img/og.jpg", ogtype="website"):
@@ -272,7 +272,7 @@ w("speaking.html", head("Speaking, Events & Media | Mobin Shuvro",
 <div class="grid g-4" data-render="speakingPast"></div></div></section>
 <section class="section alt"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Upcoming</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">What's <span class="it">next</span></h2></div></div>
 <div class="grid g-2" data-render="speakingUp"></div></div></section>
-<section class="section"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Media &amp; press</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">In the <span class="it">news</span></h2></div></div>
+<section class="section"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Featured posts</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">From the <span class="it">feed</span></h2></div></div>
 <div class="grid g-3" data-render="media"></div></div></section>
 <section class="section"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Conferences &amp; programs</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">Where I've <span class="it">shown up</span></h2></div></div>
 <div class="grid g-4" data-render="events"></div></div></section>
