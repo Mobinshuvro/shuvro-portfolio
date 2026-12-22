@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /_tools/
+Disallow: /admin
+Disallow: /api/
 
 Sitemap: https://mobinshuvro.com/sitemap.xml

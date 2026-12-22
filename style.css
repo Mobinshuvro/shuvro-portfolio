@@ -1544,3 +1544,26 @@ html:not([data-theme="dark"]) .pv-name{color:#1b1b3a}
 .lps-tile span{position:absolute;left:8px;bottom:8px;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(11,22,54,.85);color:#fff}
 @media (max-width:960px){.vent,.lps{grid-template-columns:1fr}.vent-facts{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.vent-main{padding:20px!important}.lps-grid{grid-template-columns:1fr 1fr}.lps-tile:not(.big):nth-child(4){display:none}}
+/* ===== Focus pillars ===== */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pillar{position:relative;display:flex;flex-direction:column;gap:6px;padding:26px 22px 22px;border-radius:22px;background:var(--surface);border:1px solid var(--line);color:var(--ink)!important;overflow:hidden;isolation:isolate;transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .4s}
+.pillar::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(420px 220px at 100% 0,color-mix(in srgb,var(--pc) 28%,transparent),transparent 70%);opacity:.7;transition:opacity .4s}
+.pillar::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--pc)}
+.pillar:hover{transform:translateY(-8px);border-color:var(--pc);box-shadow:0 24px 50px color-mix(in srgb,var(--pc) 30%,transparent)}
+.pillar:hover::before{opacity:1}
+.pl-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--pc) 20%,transparent);border:1px solid color-mix(in srgb,var(--pc) 45%,transparent);margin-bottom:8px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.pillar:hover .pl-ic{transform:rotate(-10deg) scale(1.12)}
+.pl-k{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--pc)}
+html[data-theme="dark"] .pl-k{filter:brightness(1.35)}
+.pl-big{font-family:var(--f-display);font-size:clamp(30px,3vw,40px);line-height:1.05;font-weight:400}
+.pl-sub{font-size:13.5px;color:var(--muted)}
+.pillar ul{list-style:none;padding:0;margin:10px 0 14px;display:grid;gap:6px}
+.pillar li{font-size:14px;padding-left:16px;position:relative}
+.pillar li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--pc)}
+.pl-cta{margin-top:auto;font-size:13.5px;font-weight:700;color:#F7B733}
+@media (max-width:1060px){.pillars{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.pillars{grid-template-columns:1fr}}
+/* CMS notice bar */
+.site-notice{position:fixed;left:50%;bottom:16px;z-index:46;translate:-50% 140%;display:flex;align-items:center;gap:12px;max-width:min(560px,calc(100vw - 90px));padding:10px 10px 10px 18px;border-radius:999px;background:var(--club-grad);color:#fff;font-size:14px;font-weight:600;box-shadow:0 14px 40px rgba(0,0,0,.35);transition:translate .5s cubic-bezier(.3,1.4,.5,1)}
+.site-notice.in{translate:-50% 0}.site-notice a,.site-notice span{color:#fff!important;flex:1}
+.site-notice button{width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:18px;cursor:pointer;flex:none}

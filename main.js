@@ -177,7 +177,7 @@
     speakingUp: () => S.speaking.upcoming.length ? S.speaking.upcoming.map((s) => `<article class="card cause"><h3>${esc(s.t)}</h3><p>${esc(s.when)}</p></article>`).join("")
       : `<article class="card cause"><span class="soon">Coming soon</span><h3>No public events announced yet</h3><p>Want me at yours? Send an invite below.</p></article>`
   };
-  const unsp = (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&h=${Math.round(w * .525)}&q=72`;
+  const unsp = (id, w) => /^(https?:|\/)/.test(id) ? id : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&h=${Math.round(w * .525)}&q=72`;
   window.unsp = unsp;
   function postCard(p) {
     const d = new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
@@ -186,6 +186,7 @@
   window.postCard = postCard;
 
   $$("[data-render]").forEach((el) => { const f = R[el.dataset.render]; if (f) el.innerHTML = f(el); });
+  window.__R = R;
 
   /* Volunteer list with filters */
   const vol = $("#volunteerList");

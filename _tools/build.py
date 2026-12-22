@@ -66,6 +66,7 @@ def foot():
 <script src="/data.js?v={VER}" defer></script>
 <script src="/main.js?v={VER}" defer></script>
 <script src="/fx.js?v={VER}" defer></script>
+<script src="/cms.js?v={VER}" defer></script>
 </body>
 </html>
 """
@@ -137,6 +138,8 @@ home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
 </div></section>
 
 <section class="section" style="padding-top:0;padding-bottom:0"><div class="wrap"><div class="stats reveal" data-render="stats"></div></div></section>
+<section class="section focus-sec" id="focus"><div class="wrap"><div class="center"><span class="eyebrow">What I focus on</span><h2 class="h-sec">Four things I <span class="it">put my name on</span></h2></div>
+<div class="pillars mt-l"><a class="pillar" href="/rotaract" style="--pc:#D91B5C"><span class="pl-ic" aria-hidden="true">⚙</span><span class="pl-k">Rotaract</span><b class="pl-big">7+ years</b><span class="pl-sub">Rotaract Club of Dhaka Dynamic · District 3281</span><ul><li>President 2023-24, charter member</li><li>RYLA 2024 Best Camper, Mr. Conference 2023</li><li>Public Image Chair 2026-27</li></ul><span class="pl-cta">My Rotaract story →</span></a><a class="pillar" href="/#ventures" style="--pc:#17458F"><span class="pl-ic" aria-hidden="true">⚡</span><span class="pl-k">Electro Tech Inc</span><b class="pl-big">Founder & CEO</b><span class="pl-sub">Electrical &amp; electronics supply, Mirpur, Dhaka</span><ul><li>Stabilizers, UPS, IPS, switchgear, LPS, generators</li><li>Team of 10 technical personnel</li><li>LPS CAD design to NFPA 780</li></ul><span class="pl-cta">See the business →</span></a><a class="pillar" href="/certificates" style="--pc:#F7A81B"><span class="pl-ic" aria-hidden="true">⛓</span><span class="pl-k">Supply chain</span><b class="pl-big">CSCA</b><span class="pl-sub">Certified Supply Chain Analyst, ISCEA · 2025</span><ul><li>ISCEA Prize Scholarship 2025</li><li>Sourcing, procurement, vendor negotiation</li><li>e-GP tendering, CPTU training</li></ul><span class="pl-cta">View credentials →</span></a><a class="pillar" href="/blog/ielts-listening-mistakes-instructor" style="--pc:#26BDE2"><span class="pl-ic" aria-hidden="true">✎</span><span class="pl-k">IELTS</span><b class="pl-big">Band 7.5</b><span class="pl-sub">IELTS Instructor, A2 English Academy</span><ul><li>Teaches IELTS Listening &amp; Reading</li><li>Structured lessons and practice tests</li><li>Feedback that raises band scores</li></ul><span class="pl-cta">Read IELTS tips →</span></a></div></div></section>
 <section class="brand-band" aria-label="Rotary, Create Hope in the World, Rotaract Club of Dhaka Dynamic"><a href="https://www.facebook.com/racdkdm" target="_blank" rel="noopener"><span class="bb-bg"></span><img src="/img/club-banner-logos.webp" alt="Rotary · Create Hope in the World · Rotaract RID 3281 · Club of Dhaka Dynamic" width="2353" height="215" loading="lazy"></a></section>
 
 <section class="section alt" id="journey"><div class="wrap journey">
@@ -361,7 +364,7 @@ w("blog.html", head("Blog: Rotaract, SDGs & Marketing | Mobin Shuvro",
 <div class="grid g-3 mt-l" id="postGrid" data-render="posts"></div></div></section>""" + foot())
 
 # ---------------- POSTS ----------------
-for p in POSTS:
+def post_html(p):
     url = f"/blog/{p['slug']}"
     ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
            "datePublished": p["date"], "dateModified": p["date"], "image": f"{BASE}/blogs/opt/blog-{p['n']}-1200.webp",
@@ -382,7 +385,16 @@ for p in POSTS:
 </div></div></article>
 <section class="section alt"><div class="wrap"><span class="eyebrow">Keep reading</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">More <span class="it">posts</span></h2>
 <div class="grid g-3 mt-l" id="keepReading" data-slug="{p['slug']}"></div></div></section>""" + foot()
-    w(f"blog/{p['slug']}.html", html)
+    return html
+
+for p in POSTS:
+    w(f"blog/{p['slug']}.html", post_html(p))
+
+# ---------------- CMS post template (served by /api/post) ----------------
+import json as _jt
+_tp = post_html(dict(n="__N__", slug="__SLUG__", cat="__CAT__", date="2001-01-01", read="__READ__", title="__TITLE__", seo="__SEO__", desc="__DESC__", body="__BODY__"))
+_tp = _tp.replace("1 January 2001", "__DATEH__").replace("2001-01-01", "__DATE__").replace("/blogs/og/blog-__N__.jpg", "__OG__").replace("/blogs/opt/blog-__N__-1200.webp", "__COVER__").replace("/blogs/opt/blog-__N__-600.webp", "__COVER__").replace("__N__", "0")
+open("api/_tpl.js", "w").write("module.exports = " + _jt.dumps(_tp) + ";\n")
 
 # ---------------- 404 ----------------
 w("404.html", head("Page not found | Mobin Shuvro", "This page doesn't exist.", "/404")
@@ -411,6 +423,6 @@ def imgs_for(u):
     return "".join(res[:1000])
 w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
   "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod><priority>{'1.0' if u=='' else '0.8'}</priority>{imgs_for(u)}</url>\n" for u in pages) + "</urlset>\n")
-w("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /_tools/\n\nSitemap: {BASE}/sitemap.xml\n")
+w("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /_tools/\nDisallow: /admin\nDisallow: /api/\n\nSitemap: {BASE}/sitemap.xml\n")
 w("site.webmanifest", _j.dumps({"name":"Mobin Shuvro","short_name":"Shuvro","start_url":"/","display":"standalone","background_color":"#ffffff","theme_color":"#D91B5C","icons":[{"src":"/img/apple-touch-icon.png?v=2","sizes":"180x180","type":"image/png"},{"src":"/img/icon-512.png","sizes":"512x512","type":"image/png"}]}, indent=1))
 print("built", len(pages) + 1, "pages, v", VER)
