@@ -42,7 +42,7 @@ window.SITE = {
 
   /* Impact counters (PLACEHOLDER numbers, update later) */
   stats: [
-    { n: 5,     suffix: "+", label: "Years in Rotaract" },
+    { n: 7,     suffix: "+", label: "Years in Rotaract" },
     { n: 50,    suffix: "+", label: "Projects delivered" },
     { n: 1200,  suffix: "+", label: "Volunteer hours" },
     { n: 10000, suffix: "+", label: "People reached" },
@@ -61,6 +61,8 @@ window.SITE = {
       more: "Board of Directors 2026-27. Shapes how the club tells its story, from social media to event branding." },
     { lvl: "Club", title: "Rotaract Learning & Reference", org: "Rotaract Club of Dhaka Dynamic", yrs: "2025 - 2026",
       more: "Executive Committee 2025-26. Ran learning sessions so new members understand Rotaract and how to lead projects." },
+    { lvl: "Club", title: "Club Service Director", org: "Rotaract Club of Dhaka Commerce College", yrs: "2019",
+      more: "Where my Rotaract journey started: ran club service for the college club while studying at Dhaka Commerce College." },
     { lvl: "Club", title: "Charter Member", org: "Rotaract Club of Dhaka Dynamic", yrs: "2021",
       more: "One of the founding members who chartered the club in August 2021." },
     { lvl: "District", title: "Liaison Officer, Debut 2023", org: "39th Rotaract District Installation, D3281", yrs: "July 2023",
@@ -72,8 +74,21 @@ window.SITE = {
   ],
 
   /* Timeline (from CV and certificates) */
+  ventures: {
+    et: { name: "Electro Tech Inc", tag: "Innovative Solutions", logo: "electro-tech", role: "Founder & CEO", since: "Sept 2024",
+      intro: "An electrical and electronics supply company I started in Mirpur, Dhaka. We supply power and protection equipment for factories, offices and homes, backed by engineers who install and service what we sell.",
+      facts: [["Est.", "September 2024"], ["Type", "Proprietorship, retail & wholesale trading"], ["Team", "10 technical personnel"], ["Base", "Mirpur-10, Dhaka"]],
+      trust: "Registered with a Dhaka North City Corporation trade licence (renewed for 2026-27) and with the National Board of Revenue for VAT.",
+      products: ["Automatic voltage stabilizers (1 to 3000 KVA)", "Online & offline UPS (1 to 1000 KVA)", "Instant Power Supply (IPS)", "Sub-station equipment", "Distribution transformers", "PFI plants", "HT/LT switchgear", "Lightning Protection Systems (LPS)", "Automatic battery chargers", "Generators"],
+      email: "electrotechinc.bd@gmail.com", site: "" },
+    edu: { name: "EduVerse Insights", role: "Co-Founder", since: "Jul 2024", url: "https://eduverseinsights.com/", intro: "A website built for students across the globe to understand subjects better and achieve more in their careers." },
+    lps: { t: "Lightning Protection System for Debonair Ltd.", sub: "Master LPS drawing as per NFPA 780 · Ashulia, Savar · Dec 2023", role: "LPS architect (at Square Electronics)",
+      d: "Designed the lightning protection layout for an extension of Debonair Ltd.'s site: air terminals and down conductors across the old building, a new high-rise block and two outbuildings, mapped in a top view and two isometric views. Drafted in CAD and checked by an electrical engineer.",
+      imgs: [["lps-iso-front", "Isometric front view"], ["lps-top-view", "Top view with air terminals and conductors"], ["lps-iso-back", "Isometric back view"], ["lps-cover", "Master drawing cover sheet"]] }
+  },
   timeline: [
-    { y: "2021", img: "legacy-award-group", t: "Joined the Rotaract movement", d: "Became a charter member of Rotaract Club of Dhaka Dynamic, chartered in August 2021. Club Service Director, Rotaract Club of Dhaka Commerce College, which won Best Club at the District 3281 Legacy Award Program. Finished HSC at Dhaka Commerce College." },
+    { y: "2019", t: "First steps in Rotaract", d: "Started my Rotaract journey as Club Service Director of Rotaract Club of Dhaka Commerce College. Finished SSC at Monipur High School and College." },
+    { y: "2021", img: "legacy-award-group", t: "Became a charter member", d: "Became a charter member of Rotaract Club of Dhaka Dynamic, chartered in August 2021. Club Service Director, Rotaract Club of Dhaka Commerce College, which won Best Club at the District 3281 Legacy Award Program. Finished HSC at Dhaka Commerce College." },
     { y: "2022", img: "impact-installation-stage", t: "Stepped up to district level", d: "Cultural Committee Member, Rotaract District 3281. Celebrated the 1st Charter Day of Rotaract Club of Dhaka Dynamic and attended 'IMPACT', the district installation, and Meet the RI President Jennifer E. Jones at Sheraton Dhaka. Started as Sales & Marketing Executive at Square Electronics." },
     { y: "2023", img: "delight-best-promising", t: "Mr. Conference, then Club President", d: "Named Best Promising Rotaractor 2022-23 and Mr. Conference 2023 at Delight, the 39th Rotaract District Conference. Co-ordinator of Rotasia Bangladesh 2023, exchanging letterheads with clubs from Nepal, Sri Lanka and India. Attended Dikkha 2.0, the 40th District Training Assembly. President of Rotaract Club of Dhaka Dynamic, launching the year on 28 July 2023. Liaison Officer at Debut 2023, the 39th Rotaract District Installation." },
     { y: "2024", img: "ryla-best-camper-award", t: "RYLA Best Camper, and a business", d: "Joined the 6th Installation of Rotary Club of Dhaka Dynamic (18 Oct), ran a World Diabetes Day screening camp (14 Nov) and a Victory Day art competition with RAC Dhaka Udayan (16 Dec). Named Best Camper at RYLA 2024 (27-29 Jan, Team Marine). Joined the Dhaka Paramount club conference in June. IPP & Membership Chair. Founded Electro Tech Inc." },
@@ -353,9 +368,11 @@ window.SITE = {
     { when: "Sept 2026 - Present", role: "IELTS Instructor", at: "A2 English Academy", logo: "a2-english",
       pts: ["Teaches IELTS Listening and Reading through structured lessons and practice.", "Evaluates student performance and gives feedback to raise band scores."] },
     { when: "Sept 2024 - Present", role: "Owner & CEO", at: "Electro Tech Inc", logo: "electro-tech",
-      pts: ["Built B2B go-to-market strategies to grow the sales pipeline.", "Runs sourcing, vendor negotiation and procurement.", "Leads recruitment and team management.", "Delivered RMG sector projects: CAD drawing, LPS and wiring."] },
+      pts: ["Founded and run an electrical and electronics supply company in Mirpur, Dhaka: stabilizers, UPS, IPS, substation equipment, switchgear, LPS and generators.", "Lead a team of 10 technical personnel, including EEE engineers and diploma service engineers.", "Built B2B go-to-market strategies to grow the sales pipeline.", "Runs sourcing, vendor negotiation and procurement.", "Leads recruitment and team management.", "Delivered RMG sector projects: CAD drawing, LPS and wiring."] },
+    { when: "Jul 2024 - Present", role: "Co-Founder", at: "EduVerse Insights", link: "https://eduverseinsights.com/",
+      pts: ["Co-founded a learning website that helps students around the world understand subjects better and do better in their careers.", "Remote, startup leadership."] },
     { when: "Aug 2022 - Aug 2024", role: "Sales & Marketing Executive", at: "Square Electronics Inc",
-      pts: ["Created digital marketing content for domestic and international clients.", "Led client communication and end-to-end project workflows.", "Used Meta Business Suite for scheduling, targeting and tracking."] }
+      pts: ["Designed Lightning Protection System (LPS) CAD drawings to NFPA 780 for corporate clients, including Debonair Ltd.", "Worked on e-GP government tenders, after attending the official CPTU e-GP training run by Dohatec.", "Created digital marketing content for domestic and international clients.", "Led client communication and end-to-end project workflows.", "Used Meta Business Suite for scheduling, targeting and tracking."] }
   ],
   education: [
     { when: "2026", role: "BBA, Major in Marketing", at: "Bangladesh University of Business and Technology (BUBT)", logo: "bubt" },
@@ -366,7 +383,9 @@ window.SITE = {
   skills: {
     "Growth & marketing": ["Brand strategy", "Market research", "Data analytics", "B2B lead generation", "Cold outreach", "Content marketing"],
     "Supply chain": ["Sourcing", "Procurement", "Vendor negotiation", "SCM"],
-    "Tools": ["Salesforce", "Apollo.io", "LinkedIn Sales Navigator", "Rhino", "AutoCAD", "Illustrator", "Photoshop", "Canva", "AI tools"],
+    "CAD & engineering": ["Rhino 3D", "AutoCAD", "Lightning Protection System design (NFPA 780)", "Electrical product sourcing"],
+    "Tenders & business": ["e-GP tendering", "CPTU e-GP training (Dohatec)", "Proprietorship operations", "B2B sales"],
+    "Tools": ["Salesforce", "Apollo.io", "LinkedIn Sales Navigator", "Illustrator", "Photoshop", "Canva", "AI tools"],
     "Leadership": ["Club governance", "Team mobilization", "Partnerships", "International projects", "Event hosting"],
     "Languages": ["Bangla (native)", "English (fluent, IELTS 7.5)"]
   },

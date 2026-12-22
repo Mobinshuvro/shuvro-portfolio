@@ -27,7 +27,7 @@
   /* 3. typing roles */
   const ht = $(".hero-title");
   if (ht && !reduce) {
-    const roles = ["Marketer", "Entrepreneur", "Speaker", "Youth leader", "Public Image Chair"];
+    const roles = ["Marketer", "Entrepreneur", "CEO, Electro Tech", "CAD Specialist", "Speaker", "Youth leader", "Public Image Chair"];
     ht.innerHTML = 'Rotaractor · <span class="typed"></span><span class="caret" aria-hidden="true"></span>'; ht.setAttribute("aria-label", "Rotaractor, Marketer, Entrepreneur");
     const tEl = ht.querySelector(".typed"); let ri = 0, ci = 0, del = false;
     const tick = () => { const w = roles[ri]; ci += del ? -1 : 1; tEl.textContent = w.slice(0, ci); let d = del ? 45 : 85;
