@@ -81,7 +81,7 @@ label{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-tra
 </main>
 </div>
 <div class="toast" id="toast"></div>
-<script src="/data.js"></script>
+<script>document.write('<script src="/data.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 (() => {
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];

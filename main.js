@@ -47,7 +47,7 @@
   const header = $("#site-nav");
   if (header) header.outerHTML = `
   <header class="nav"><div class="sdg-stripe"></div><div class="wrap nav-in">
-    <a class="logo" href="/" aria-label="Home"><span class="logo-mark">M<i>s</i></span><span>Mobin <em>Shuvro</em></span></a>
+    <a class="logo" href="/" aria-label="Ms Mobin Shuvro, home"><span class="logo-mark">M<i>s</i></span><span>Mobin <em>Shuvro</em></span></a>
     <ul class="nav-links" id="navlinks"><span class="nav-pill" aria-hidden="true"></span>${links.map(([h, t], i) => `<li style="--i:${i}"><a href="${h}"${isCur(h) ? ' aria-current="page"' : ""}><em class="mn-num">${String(i + 1).padStart(2, "0")}</em><span>${t}</span></a></li>`).join("")}<li class="mn-foot" style="--i:${links.length}"><a class="mn-mail" href="mailto:${S.email}">${S.email}</a><div class="mn-soc">${socialLinks()}</div><span class="mn-motto">Service Above Self</span></li><div class="mn-blob b1"></div><div class="mn-blob b2"></div></ul>
     <div class="nav-actions">
       <button class="icon-btn theme-toggle" id="themeBtn" aria-label="Switch light and dark theme" title="Light: Rotaract · Dark: Rotary"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -164,7 +164,7 @@
         <div class="vent-main card no-stripe"><div class="vent-head"><img class="vent-logo" src="/img/logos/${e.logo}.webp" alt="${esc(e.name)} logo" loading="lazy"><div><span class="tag gold">${esc(e.role)} · since ${esc(e.since)}</span></div></div>
           <p class="vent-intro">${esc(e.intro)}</p>
           <dl class="vent-facts">${e.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-          ${full ? `<h4 class="vent-h">What we supply</h4><ul class="vent-prod">${e.products.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><p class="vent-trust"><span aria-hidden="true">✓</span> ${esc(e.trust)}</p>` : `<ul class="vent-prod mini">${e.products.slice(0, 6).map((x) => `<li>${esc(x)}</li>`).join("")}<li class="more">+${e.products.length - 6} more</li></ul>`}
+          ${full ? `<h3 class="vent-h">What we supply</h3><ul class="vent-prod">${e.products.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><p class="vent-trust"><span aria-hidden="true">✓</span> ${esc(e.trust)}</p>` : `<ul class="vent-prod mini">${e.products.slice(0, 6).map((x) => `<li>${esc(x)}</li>`).join("")}<li class="more">+${e.products.length - 6} more</li></ul>`}
           <div class="vent-cta">${e.site ? `<a class="btn btn-gold" href="${e.site}" target="_blank" rel="noopener">Visit Electro Tech ↗</a>` : `<span class="soon-pill">Website coming soon</span>`}<a class="btn btn-ghost" href="mailto:${e.email}">${esc(e.email)}</a>${e.li ? `<a class="btn btn-ghost" href="${e.li}" target="_blank" rel="noopener">LinkedIn ↗</a>` : ""}${full ? "" : `<a class="btn btn-ghost" href="/about#ventures">More →</a>`}</div></div>
         <div class="vent-side"><button class="vent-brands card no-stripe" data-lb="Brands Electro Tech Inc supplies" data-full="/img/work/electro-tech-brands-1200.webp" aria-label="View brands Electro Tech supplies"><span class="eyebrow-s">Brands we supply</span><img src="/img/work/electro-tech-brands-${full ? 1200 : 600}.webp" alt="Brands supplied by Electro Tech Inc: KSTAR, Zigor, Vertiv, Vision, APC, Leoch, CSB, Sako, Mingch, Schneider Electric, ABB, Ricardo, Cummins, Perkins, General" loading="lazy"></button>
           <a class="vent-edu card no-stripe" href="${V.edu.url}" target="_blank" rel="noopener"><span class="eyebrow-s">Also co-founded · since ${esc(V.edu.since)}</span><b>${esc(V.edu.name)} ↗</b><span>${esc(V.edu.intro)}</span></a></div>
@@ -308,7 +308,7 @@
       });
       walk(el); el.classList.add("split");
     };
-    $$(".hero h1, .h-sec, .page-head h1, .article h1, .club h2, .cta-band h2").forEach((h) => { if (!h.classList.contains("lettered")) splitEl(h); });
+    $$(".h-sec, .page-head h1, .article h1, .club h2, .cta-band h2").forEach((h) => { if (!h.classList.contains("lettered")) splitEl(h); });
   }
 
   /* ---------- 3D tilt + glare on cards ---------- */
@@ -424,14 +424,15 @@
       const stage = document.createElement("div"); stage.className = "lanyard-stage"; stage.setAttribute("role", "img");
       stage.setAttribute("aria-label", "3D Rotaract ID card of Abu Tauhid Md. Mobin Shuvro. Drag to swing it, tap to flip it.");
       portrait.append(wm, stage);
-      import("/vendor/lanyard.min.js").then(({ mountLanyard }) => {
+      const flatPh = document.createElement("img"); flatPh.className = "card-flat card-ph"; flatPh.src = "/img/lanyard/card-front.webp"; flatPh.alt = ""; flatPh.width = 1024; flatPh.height = 1536; portrait.append(flatPh);
+      const go = () => import("/vendor/lanyard.min.js").then(({ mountLanyard }) => {
         const kill = mountLanyard(stage, {
           frontImage: "/img/lanyard/card-front.webp", backImage: "/img/lanyard/card-back.webp", strapImage: "/img/lanyard/strap.webp",
           cardColor: "#F8F7FA", finish: "glossy", cornerRadius: 0.25, size: innerWidth < 860 ? 0.62 : 0.74, strapLength: 0.24, strapWidth: 0.75,
           strapColor: "#000000", metal: "silver", breeze: reduce ? 0 : 0.18, damping: 0.72, intro: false, anchor: "center"
         });
         if (!kill) { stage.remove(); wm.remove(); flat(); return; }
-        requestAnimationFrame(() => portrait.classList.add("ready"));
+        requestAnimationFrame(() => { portrait.classList.add("ready"); setTimeout(() => flatPh.remove(), 700); });
         if (kill.motion) { let o = 0; const loop = () => { const t = Math.min(0.4, Math.max(0, kill.motion() - 0.25) * 0.2); o += (t - o) * (t > o ? 0.15 : 0.035); wm.style.opacity = o.toFixed(3); wm.style.setProperty("--wm-s", (0.96 + o * 0.06).toFixed(3)); requestAnimationFrame(loop); }; loop(); }
         /* phone sensors: shake to swing, tilt to change gravity. Listen from the start. */
         if (kill.nudge && matchMedia("(pointer:coarse)").matches && !reduce) {
@@ -461,7 +462,12 @@
             addEventListener("touchend", ask, { once: true, passive: true });
           }
         }
-      }).catch(() => { stage.remove(); wm.remove(); flat(); });
+      }).catch(() => { stage.remove(); wm.remove(); flatPh.remove(); flat(); });
+      /* load the 3D card after the page has painted, or on first interaction */
+      let started = false; const start = () => { if (started) return; started = true; go(); };
+      const idle = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 1200));
+      if (document.readyState === "complete") idle(); else addEventListener("load", idle, { once: true });
+      ["pointerdown", "touchstart", "keydown"].forEach((ev) => addEventListener(ev, start, { once: true, passive: true }));
     }
   }
 
