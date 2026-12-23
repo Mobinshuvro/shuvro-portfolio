@@ -78,7 +78,7 @@
 
   /* 8. 3D tilt cards (mouse) */
   if (fine && !reduce) {
-    const sel = ".grid .card, .award, .event-card, .card.quote";
+    const sel = ".grid:not(.stack-cards) .card, .award, .event-card, .card.quote";
     document.addEventListener("pointermove", (e) => { const c = e.target.closest(sel); if (!c) return; const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
       c.classList.add("tilting"); c.style.transform = `perspective(900px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg) translateY(-4px)`; c.style.setProperty("--gx", (x + .5) * 100 + "%"); c.style.setProperty("--gy", (y + .5) * 100 + "%"); });
     document.addEventListener("pointerout", (e) => { const c = e.target.closest(sel); if (c && !c.contains(e.relatedTarget)) { c.style.transform = ""; c.classList.remove("tilting"); } });
@@ -133,8 +133,10 @@
   /* 4. stacking project cards */
   const stack = $(".stack-cards");
   if (stack) { const cs = $$(":scope > .card", stack); cs.forEach((c, i) => { c.style.setProperty("--si", i); c.style.zIndex = i + 1; });
-    if (!reduce) { let st = false; const su = () => { st = false; cs.forEach((c, i) => { const nx = cs[i + 1]; if (!nx) return; const a = c.getBoundingClientRect(), b = nx.getBoundingClientRect(); const ov = Math.min(Math.max((a.bottom - b.top) / a.height, 0), 1); c.style.setProperty("--sp", ov.toFixed(3)); }); };
-      addEventListener("scroll", () => { if (!st) { st = true; requestAnimationFrame(su); } }, { passive: true }); su(); } }
+    if (!reduce) { let st = false; const su = () => { st = false; const vh = innerHeight;
+        cs.forEach((c, i) => { const nx = cs[i + 1]; let ov = 0; if (nx) { const a = c.getBoundingClientRect(), b = nx.getBoundingClientRect(); ov = Math.min(Math.max((a.bottom - b.top) / (a.height * .9), 0), 1); }
+          const sp = ov * ov * (3 - 2 * ov); c.style.setProperty("--sp", sp.toFixed(4)); c.classList.toggle("is-behind", sp > .5); }); };
+      addEventListener("scroll", () => { if (!st) { st = true; requestAnimationFrame(su); } }, { passive: true }); addEventListener("resize", su); su(); } }
 
   /* 5. spotlight testimonials: cycle focus, highlight words */
   const tg = $(".t-spot");

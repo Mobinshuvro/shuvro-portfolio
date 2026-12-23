@@ -314,7 +314,7 @@
   /* ---------- 3D tilt + glare on cards ---------- */
   if (!reduce && matchMedia("(pointer:fine)").matches) {
     document.addEventListener("pointermove", (e) => {
-      const c = e.target.closest(".card, .portrait, .rail-item");
+      const c0 = e.target.closest(".card, .portrait, .rail-item"), c = c0 && c0.closest(".stack-cards") ? null : c0;
       $$(".tilting").forEach((x) => { if (x !== c) { x.classList.remove("tilting"); x.style.transform = ""; } });
       if (!c) return;
       const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
