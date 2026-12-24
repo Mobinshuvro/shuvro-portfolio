@@ -41,7 +41,7 @@
   const soon = (it) => (it && it.placeholder ? '<span class="soon">Coming soon</span>' : "");
 
   /* ---------- nav & footer ---------- */
-  const links = [["/", "Home"], ["/rotaract", "Rotaract"], ["/volunteer", "Volunteer"], ["/certificates", "Certificates"], ["/gallery", "Gallery"], ["/speaking", "Speaking"], ["/blog", "Blog"], ["/about", "About"], ["/contact", "Contact"]];
+  const links = [["/", "Home"], ["/rotaract", "Rotaract"], ["/volunteer", "Volunteer"], ["/certificates", "Certificates"], ["/gallery", "Gallery"], ["/speaking", "Speaking"], ["/projects", "Projects"], ["/blog", "Blog"], ["/about", "About"], ["/contact", "Contact"]];
   const path = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
   const isCur = (h) => (h === "/" ? path === "/" || path === "/index" : path === h || path.startsWith(h + "/"));
   const header = $("#site-nav");

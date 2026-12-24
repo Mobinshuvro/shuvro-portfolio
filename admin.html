@@ -299,6 +299,7 @@ function drawNav() {
     <div class="nav-g">Write</div>${a('blog', 'pen', 'Blog posts', `<span class="cnum">${live + (BASE.posts || []).length}</span>`)}${a('notice', 'bell', 'Notice bar')}
     <div class="nav-g">Profile</div>${a('profile', 'user', 'Hero & profile', PROFILE.some((k) => DIRTY.has(k)) ? '<i class="dot"></i>' : '')}
     ${Object.entries(groups).map(([g, ks]) => `<div class="nav-g">${g}</div>` + ks.map((k) => a('s/' + k, SEC[k].i, SEC[k].l, d(k))).join('')).join('')}
+    <div class="nav-g">Fun</div>${a('game', 'star', 'White Bridge scores')}
     <div class="nav-g">System</div>${a('settings', 'cog', 'Settings & help')}`;
   markNav();
 }
@@ -320,6 +321,7 @@ async function route() {
   else if (h === 'profile') { CUR = 'profile'; pageProfile(); }
   else if (h.startsWith('s/') && SEC[h.slice(2)]) { CUR = h; pageSection(h.slice(2)); }
   else if (h === 'settings') { CUR = 'settings'; pageSettings(); }
+  else if (h === 'game') { CUR = 'game'; pageGame(); }
   else { location.hash = 'dash'; return; }
   markNav(); updDirty();
 }
@@ -733,6 +735,21 @@ function pageProfile() {
   tyHost.addEventListener('keydown', (e) => { if (e.target.tagName !== 'INPUT') return; if ((e.key === 'Enter' || e.key === ',') && e.target.value.trim()) { e.preventDefault(); W.typing.push(e.target.value.trim()); DIRTY.add('typing'); updDirty(); drawTy(); pv(); tyHost.querySelector('input').focus(); } });
   tyHost.addEventListener('click', (e) => { const i = e.target.dataset.rm; if (i === undefined) return; W.typing.splice(+i, 1); DIRTY.add('typing'); updDirty(); drawTy(); pv(); });
   drawTy(); pv(); wireSavebar(PROFILE, pageProfile); updDirty();
+}
+
+/* ---------- game leaderboard ---------- */
+async function pageGame() {
+  setTop('White Bridge scores', 'Game leaderboard');
+  $('#page').innerHTML = `<div class="ph"><div><h1>White Bridge leaderboard</h1><p>Scores saved from the game. Remove junk names or fake scores. The top 10 show in the game.</p></div><div class="acts"><a class="btn" href="/games/white-bridge" target="_blank">${IC.ext} Play the game</a><button class="btn red" id="clr">${IC.trash} Clear all</button></div></div>
+    <div class="card"><div class="bar-tools"><input id="gq" placeholder="Search names…"><span class="muted" id="gc"></span></div><div style="overflow-x:auto"><table class="tbl" id="gt"><tr><td><div class="skel"></div></td></tr></table></div></div>`;
+  let rows = [], q = '';
+  const draw = () => { const f = rows.map((r, i) => ({ ...r, i })).filter((r) => !q || r.n.toLowerCase().includes(q)); $('#gc').textContent = rows.length + ' players';
+    $('#gt').innerHTML = '<tr><th>#</th><th>Name</th><th>Score</th><th></th></tr>' + (f.length ? f.map((r) => `<tr><td>${r.i < 3 ? ['🥇', '🥈', '🥉'][r.i] : r.i + 1}</td><td><b>${esc(r.n)}</b></td><td>${fmt(r.s)}</td><td style="text-align:right"><button class="btn sm red" data-del="${esc(r.n)}">Remove</button></td></tr>`).join('') : '<tr><td colspan="4"><div class="empty-state">No scores yet.</div></td></tr>'); };
+  const load = async () => { try { rows = (await api('?s=lb')).rows || []; draw(); } catch (e) { toast(e.message, 1); } };
+  $('#gq').oninput = (e) => { q = e.target.value.toLowerCase(); draw(); };
+  $('#gt').onclick = async (e) => { const n = e.target.dataset.del; if (!n) return; if (!(await confirmBox('Remove "' + n + '"?', 'This deletes their score from the leaderboard.', 'Remove', 1))) return; try { await api('', { action: 'dellb', name: n }); rows = rows.filter((r) => r.n !== n); draw(); toast('Removed'); } catch (er) { toast(er.message, 1); } };
+  $('#clr').onclick = async () => { if (!(await confirmBox('Clear the whole leaderboard?', 'Every saved score will be deleted. This cannot be undone.', 'Clear all', 1))) return; try { await api('', { action: 'clearlb' }); rows = []; draw(); toast('Leaderboard cleared'); } catch (er) { toast(er.message, 1); } };
+  load();
 }
 
 /* ---------- settings ---------- */

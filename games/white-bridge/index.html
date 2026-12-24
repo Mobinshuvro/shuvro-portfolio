@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>White Bridge: a snowy 3D runner | Mobin Shuvro</title>
+<meta name="description" content="White Bridge is a free 3D runner on a snowy bridge over an icy river. Dodge rickshaws, break ice walls, collect Rotary wheels and all 17 SDGs, and beat four bosses.">
+<meta name="theme-color" content="#060A18">
+<link rel="canonical" href="https://mobinshuvro.com/games/white-bridge">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mobin Shuvro">
+<meta property="og:title" content="White Bridge: a snowy 3D runner">
+<meta property="og:description" content="Run the White Bridge. Break ice walls, collect Rotary wheels and the 17 SDGs, and beat the Dengue Mosquito, the Polio Titan, the Deadline Golem and the Frost Wraith.">
+<meta property="og:url" content="https://mobinshuvro.com/games/white-bridge">
+<meta property="og:image" content="https://mobinshuvro.com/games/white-bridge/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-32.png?v=2" type="image/png">
+<link rel="preload" href="/fonts/bricolage-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="/vendor/three.module.min.js">
+<link rel="stylesheet" href="/games/white-bridge/game.css?v=1">
+</head>
+<body>
+<div id="stage"></div>
+<div class="vignette"></div>
+
+<a class="game-back" href="/projects" aria-label="Back to projects"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back</span></a>
+
+<header class="hud" id="hud" hidden>
+  <div class="hud-left">
+    <div class="hud-score">
+      <span class="stat"><span class="lbl">Score</span><b id="score">000000</b></span><b id="mult" class="mult" hidden>×2</b>
+      <span class="stat best-stat"><span class="lbl">Best</span><b id="hi">000000</b></span>
+    </div>
+    <div class="hearts" id="hearts" aria-label="Lives"></div>
+    <b id="combo" class="combo" hidden></b>
+  </div>
+  <div class="hud-right">
+    <span class="chip" title="Rotary wheels"><i class="ic-wheel"></i><b id="wheels">0</b></span>
+    <span class="chip" title="Ammo"><i class="ic-bolt"></i><b id="ammo">12</b></span>
+    <span class="chip sdg-chip" title="SDGs collected this run"><i class="ic-sdg"></i><b id="sdgs">0/17</b></span>
+    <button id="pauseBtn" class="icon-btn" aria-label="Pause">II</button>
+    <button id="soundBtn" class="icon-btn" aria-label="Sound settings">♪</button>
+  </div>
+</header>
+
+<div class="bossbar" id="bossbar" hidden><div class="bb-name" id="bossName">Boss</div><div class="bb-track"><i id="bossHp"></i></div><div class="bb-tip" id="bossTip"></div></div>
+<div class="powers" id="powers"></div>
+<div class="sdg-strip" id="sdgStrip" aria-hidden="true"></div>
+<div class="hit-flash" id="hitFlash"></div>
+<div class="banner" id="banner" aria-live="polite"></div>
+<div id="pops" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<div class="touch" id="touch" hidden>
+  <button class="tb tb-shoot" id="shootBtn" aria-label="Shoot"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>Shoot</span></button>
+</div>
+<div class="coach" id="coach" hidden><i></i><b></b></div>
+
+<section class="screen" id="menu">
+  <div class="menu-top">
+    <p class="kicker">A Mobin Shuvro game</p>
+    <h1 class="title">White <em>Bridge</em><span class="dot">.</span></h1>
+    <p class="sub">Run the frozen bridge. Break the ice. Beat the bosses. Service above self.</p>
+  </div>
+  <div class="menu-bottom">
+    <button class="btn" id="startBtn">Start run</button>
+    <div class="row"><button class="btn-line" id="boardBtn">Leaderboard</button><button class="btn-line" id="howBtn">How to play</button></div>
+    <p class="best">Best <b id="menuHi">0</b></p>
+    <ul class="keys">
+      <li><kbd>←</kbd><kbd>→</kbd> lane</li><li><kbd>Space</kbd> jump ×2</li><li><kbd>↓</kbd> slide</li><li><kbd>F</kbd> or click: shoot</li><li><kbd>P</kbd> pause <kbd>M</kbd> mute</li>
+    </ul>
+    <ul class="gestures">
+      <li><b>Swipe</b> left / right</li><li><b>Tap</b> or swipe up: jump</li><li><b>Swipe down</b>: slide</li><li><b>Shoot</b> button</li>
+    </ul>
+  </div>
+</section>
+
+<section class="screen" id="how" hidden>
+  <div class="card wide">
+    <p class="kicker">How to play</p>
+    <div class="how-grid">
+      <div><i class="lg wheel"></i><b>Rotary wheels</b><span>10 points. Grab them in a row to build a chain up to ×5.</span></div>
+      <div><i class="lg sdg"></i><b>SDG cubes</b><span>50 points each. Collect all 17 in one run for a secret bonus.</span></div>
+      <div><i class="lg ice"></i><b>Ice walls</b><span>Shoot them to smash through, or change lane.</span></div>
+      <div><i class="lg rick"></i><b>Rickshaws</b><span>Coming straight at you. Change lane. Look out for a golden one.</span></div>
+      <div><i class="lg banner"></i><b>Banners</b><span>Slide under. Barriers and snowmen: jump over.</span></div>
+      <div><i class="lg blanket"></i><b>Blanket</b><span>Shield, and gives back a heart.</span></div>
+      <div><i class="lg mega"></i><b>Megaphone</b><span>Rapid fire. Ammo crates give +8 bolts.</span></div>
+      <div><i class="lg magnet"></i><b>Magnet & ×2</b><span>Pull in wheels, double every point.</span></div>
+      <div><i class="lg boss"></i><b>Bosses</b><span>Dengue Mosquito, Polio Titan, Deadline Golem, Frost Wraith. Dodge red lanes, shoot to win.</span></div>
+    </div>
+    <p class="hint">Rumour has it there are a few secrets on the bridge. Try a famous code, or the district number.</p>
+    <button class="btn" id="howClose">Got it</button>
+  </div>
+</section>
+
+<section class="screen" id="paused" hidden>
+  <div class="card"><p class="kicker">Paused</p><button class="btn" id="resumeBtn">Resume</button><button class="btn-line" id="quitBtn">Quit to menu</button><p class="hint pc">Press <kbd>P</kbd> or <kbd>Esc</kbd></p></div>
+</section>
+
+<section class="screen" id="sound" hidden>
+  <div class="card">
+    <p class="kicker">Sound</p>
+    <label class="slider"><span>Music</span><input type="range" id="volMusic" min="0" max="100" value="60"><b id="volMusicV">60</b></label>
+    <label class="slider"><span>Effects</span><input type="range" id="volSfx" min="0" max="100" value="80"><b id="volSfxV">80</b></label>
+    <label class="toggle"><span>Mute everything</span><input type="checkbox" id="muteAll"><i></i></label>
+    <label class="toggle"><span>Screen shake</span><input type="checkbox" id="shakeOn" checked><i></i></label>
+    <label class="toggle"><span>High quality graphics</span><input type="checkbox" id="hqOn" checked><i></i></label>
+    <button class="btn" id="soundClose">Done</button>
+  </div>
+</section>
+
+<section class="screen" id="over" hidden>
+  <div class="card">
+    <p class="kicker">Run over</p>
+    <h2 class="over-title">Frozen<span>.</span></h2>
+    <p class="new-best" id="newBest" hidden>New best!</p>
+    <dl class="stats">
+      <div><dt>Score</dt><dd id="oScore">0</dd></div><div><dt>Best</dt><dd id="oBest">0</dd></div>
+      <div><dt>Wheels</dt><dd id="oWheels">0</dd></div><div><dt>Bosses</dt><dd id="oBoss">0</dd></div>
+    </dl>
+    <p class="fact" id="fact"></p>
+    <div class="lb">
+      <form class="lb-form" id="lbForm"><input id="lbName" type="text" maxlength="14" placeholder="Your name" aria-label="Your name for the leaderboard" autocomplete="nickname" enterkeyhint="done" required><button class="lb-save" id="lbSave">Save score</button></form>
+      <p class="lb-msg" id="lbMsg" role="status"></p>
+      <ol class="lb-list" id="lbList"></ol>
+    </div>
+    <button class="btn" id="againBtn">Run again</button>
+    <p class="hint pc">or press <kbd>Enter</kbd></p>
+  </div>
+</section>
+
+<section class="screen" id="board" hidden>
+  <div class="card"><p class="kicker">Leaderboard</p><ol class="lb-list" id="lbList2"></ol><button class="btn" id="boardClose">Close</button></div>
+</section>
+
+<div class="loader" id="loader"><div class="ld-ring"></div><p>Building the bridge…</p></div>
+<noscript><p style="color:#fff;text-align:center;padding:40px">White Bridge needs JavaScript and WebGL.</p></noscript>
+<script type="module" src="/games/white-bridge/game.js?v=1"></script>
+</body></html>

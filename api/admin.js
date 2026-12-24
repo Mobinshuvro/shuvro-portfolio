@@ -30,6 +30,7 @@ module.exports = async (req, res) => {
       const top = []; for (let i = 0; i < (pages || []).length; i += 2) top.push({ p: pages[i], n: +pages[i + 1] });
       return res.status(200).json({ views: +views || 0, days: d, top, posts: C.j(posts, []).length, testimonials: (C.j(testi, null) || []).length });
     }
+    if (s === 'lb') { const r = (await R.pipeline([['ZREVRANGE', 'wb:lb', '0', '199', 'WITHSCORES']])) || [[]]; const a = r[0] || [], out = []; for (let i = 0; i < a.length; i += 2) out.push({ n: a[i], s: Math.floor(+a[i + 1]) }); return res.status(200).json({ rows: out }); }
     if (s === 'all') return res.status(200).json(await C.bundle());
     return res.status(400).json({ error: 'Unknown section' });
   }
@@ -73,6 +74,8 @@ module.exports = async (req, res) => {
       await R.pipeline([['SET', 'cms:notice', JSON.stringify(n)]]); await log('Notice bar', n.on ? 'Turned on' : 'Turned off');
       return res.status(200).json({ ok: true });
     }
+    if (b.action === 'dellb' && b.name) { await R.pipeline([['ZREM', 'wb:lb', C.str(b.name, 40)]]); await log('Game leaderboard', 'Removed ' + C.str(b.name, 20)); return res.status(200).json({ ok: true }); }
+    if (b.action === 'clearlb') { await R.pipeline([['DEL', 'wb:lb']]); await log('Game leaderboard', 'Cleared'); return res.status(200).json({ ok: true }); }
     if (b.action === 'savesite' && C.SITE_KEYS.includes(b.key)) {
       const site = C.j((await R.pipeline([['GET', 'cms:site']]) || [])[0], {});
       site[b.key] = C.cleanVal(b.value, 0);
