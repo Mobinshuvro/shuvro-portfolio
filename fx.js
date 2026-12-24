@@ -28,7 +28,7 @@
   /* 3. typing roles */
   const ht = $(".hero-title");
   if (ht && !reduce) {
-    const roles = ["Marketer", "Entrepreneur", "CEO, Electro Tech", "CAD Specialist", "Speaker", "Youth leader", "Public Image Chair"];
+    const roles = (window.SITE && SITE.typing && SITE.typing.length) ? SITE.typing : ["Marketer", "Entrepreneur", "Speaker"];
     ht.innerHTML = 'Rotaractor · <span class="typed"></span><span class="caret" aria-hidden="true"></span>'; ht.setAttribute("aria-label", "Rotaractor, Marketer, Entrepreneur");
     const tEl = ht.querySelector(".typed"); let ri = 0, ci = 0, del = false;
     const tick = () => { const w = roles[ri]; ci += del ? -1 : 1; tEl.textContent = w.slice(0, ci); let d = del ? 45 : 85;
@@ -91,7 +91,7 @@
     let tx = 0, ty = 0, cx = 0, cy = 0, on = false, raf = 0;
     const loop = () => { cx += (tx - cx) * .18; cy += (ty - cy) * .18; fp.style.transform = `translate3d(${cx + 22}px,${cy - 90}px,0) rotate(${(tx - cx) * .04}deg)`; raf = on || Math.abs(tx - cx) > .5 ? requestAnimationFrame(loop) : 0; };
     $$(".event-card").forEach((c) => { const lg = (c.querySelector(".event-logo img") || {}).src || ""; const k = (lg.match(/logos\/([^.]+)\.webp/) || [])[1]; const g = map2[k]; if (!g) return;
-      c.addEventListener("pointerenter", (e) => { im.src = `/img/gallery/${g}-600.webp`; on = true; fp.classList.add("on"); cx = tx = e.clientX; cy = ty = e.clientY; if (!raf) raf = requestAnimationFrame(loop); });
+      c.addEventListener("pointerenter", (e) => { im.src = `${window.gi(g,600)}`; on = true; fp.classList.add("on"); cx = tx = e.clientX; cy = ty = e.clientY; if (!raf) raf = requestAnimationFrame(loop); });
       c.addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; });
       c.addEventListener("pointerleave", () => { on = false; fp.classList.remove("on"); }); });
   }
@@ -150,7 +150,7 @@
   const pol = $("#polaroids");
   if (pol && typeof SITE !== "undefined") { const pick = ["ryla-best-camper-award", "rotasia-team-beach", "polio-rally-2026", "victory-day-art-group", "be-clean-team", "sylhet-tour-river", "mr-conference-award"];
     const G = SITE.gallery.filter((g) => pick.includes(g.img)).sort((a, b) => pick.indexOf(a.img) - pick.indexOf(b.img));
-    pol.innerHTML = G.map((g, i) => `<button class="pol" style="--k:${i - (G.length - 1) / 2}" data-lb="${g.cap.replace(/"/g, "&quot;")}" data-full="/img/gallery/${g.img}-1200.webp" aria-label="View photo: ${g.cap.replace(/"/g, "&quot;")}"><img src="/img/gallery/${g.img}-600.webp" alt="${g.cap.replace(/"/g, "&quot;")}" loading="lazy" decoding="async"><span>${g.cap.replace(/</g, "&lt;")}</span></button>`).join("");
+    pol.innerHTML = G.map((g, i) => `<button class="pol" style="--k:${i - (G.length - 1) / 2}" data-lb="${g.cap.replace(/"/g, "&quot;")}" data-full="${window.gi(g.img,1200)}" aria-label="View photo: ${g.cap.replace(/"/g, "&quot;")}"><img src="${window.gi(g.img,600)}" alt="${g.cap.replace(/"/g, "&quot;")}" loading="lazy" decoding="async"><span>${g.cap.replace(/</g, "&lt;")}</span></button>`).join("");
     new IntersectionObserver((es) => es.forEach((e) => pol.classList.toggle("fanned", e.isIntersecting)), { threshold: .55 }).observe(pol); }
 
   /* 9. club banner: reveal, mouse spotlight, tilt */
@@ -170,14 +170,14 @@
     const albums = SITE.albums.map((a) => ({ ...a, items: SITE.gallery.filter((g) => a.m.some((m) => g.img.startsWith(m))) })).filter((a) => a.items.length);
     const tile = (g, i) => g.video
       ? `<button class="g-item is-video alb-v" style="--k:${i}" data-lb="${e(g.cap)}" data-video="/video/${g.video}.mp4" data-poster="/video/${g.video}-poster.webp"><video muted loop playsinline preload="none" poster="/video/${g.video}-poster.webp" data-src="/video/${g.video}.mp4"></video><span class="play">▶</span><span class="cap">${e(g.cap)}</span></button>`
-      : `<button class="g-item" style="--k:${i}" data-lb="${e(g.cap)}" data-full="/img/gallery/${g.img}-1200.webp"><img src="/img/gallery/${g.img}-600.webp" alt="${e(g.cap)}" width="${g.w || 600}" height="${g.h || 600}" loading="lazy" decoding="async"><span class="cap">${e(g.cap)}</span></button>`;
+      : `<button class="g-item" style="--k:${i}" data-lb="${e(g.cap)}" data-full="${window.gi(g.img,1200)}"><img src="${window.gi(g.img,600)}" alt="${e(g.cap)}" width="${g.w || 600}" height="${g.h || 600}" loading="lazy" decoding="async"><span class="cap">${e(g.cap)}</span></button>`;
     AL.innerHTML = albums.map((a, n) => { const v = a.items.filter((g) => g.video).length, p = a.items.length - v;
       const cover = a.items.filter((g) => g.img).slice(0, 4);
       return `<article class="alb${n % 2 ? " flip" : ""}" id="album-${a.id}" data-type="${a.type}" data-year="${a.y || "more"}" style="--c:${a.c};view-transition-name:alb-${a.id}">
         <div class="alb-info"><span class="alb-no">${String(n + 1).padStart(2, "0")}</span><h2 class="alb-t">${e(a.t)}</h2><p class="alb-d">${e(a.d)} <i>·</i> ${a.type}</p>
           <span class="alb-count"><b>${p}</b> photo${p === 1 ? "" : "s"}${v ? ` <i>·</i> <b>${v}</b> video` : ""}</span><p class="alb-s">${e(a.s)}</p>
           <button class="btn alb-open" aria-expanded="false">Open album <span>→</span></button></div>
-        <button class="alb-stack" aria-label="Open ${e(a.t)} album">${cover.map((g, i) => `<img style="--s:${i}" src="/img/gallery/${g.img}-600.webp" alt="" loading="lazy" decoding="async">`).join("")}<span class="alb-tap">Tap to open</span></button>
+        <button class="alb-stack" aria-label="Open ${e(a.t)} album">${cover.map((g, i) => `<img style="--s:${i}" src="${window.gi(g.img,600)}" alt="" loading="lazy" decoding="async">`).join("")}<span class="alb-tap">Tap to open</span></button>
         <div class="alb-grid">${a.items.map(tile).join("")}</div></article>`; }).join("");
 
     /* open / close albums (burst) */

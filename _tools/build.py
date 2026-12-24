@@ -63,6 +63,7 @@ def foot():
     return f"""</main>
 <div id="site-footer"></div>
 <script src="/data.js?v={VER}" defer></script>
+<script src="/cms-pre.js?v={VER}" defer></script>
 <script src="/main.js?v={VER}" defer></script>
 <script src="/fx.js?v={VER}" defer></script>
 <script src="/cms.js?v={VER}" defer></script>

@@ -7,6 +7,7 @@ window.SITE = {
   name: "Abu Tauhid Md. Mobin Shuvro",
   short: "Mobin Shuvro",
   title: "Rotaractor · Marketer · Entrepreneur",
+  typing: ["Marketer", "Entrepreneur", "CEO, Electro Tech", "CAD Specialist", "Speaker", "Youth leader", "Public Image Chair"],
   mission: "Turning young energy into community impact, one project at a time.",
   email: "atm.mobinshuvro@gmail.com",
   photo: "/img/shuvro-1200.webp",       // set to "" to show the monogram
