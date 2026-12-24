@@ -186,7 +186,7 @@ const glowSprite = (color, s) => { const sp = new THREE.Sprite(new THREE.SpriteM
 /* ---------- static mesh merging (fewer draw calls) ---------- */
 function mergeStatic(group, castShadow = false) {
   group.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(group.matrixWorld).invert(); const byMat = new Map(), drop = [];
-  group.traverse((o) => { if (!o.isMesh || o.userData.keep) return; const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); const m4 = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld); g.applyMatrix4(m4);
+  group.traverse((o) => { if (!o.isMesh || o.userData.keep || Array.isArray(o.material)) return; const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); const m4 = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld); g.applyMatrix4(m4);
     if (!g.attributes.uv) g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2));
     const key = o.material.uuid; if (!byMat.has(key)) byMat.set(key, { m: o.material, gs: [] }); byMat.get(key).gs.push(g); drop.push(o); });
   drop.forEach((o) => o.parent.remove(o));
@@ -327,7 +327,7 @@ const FACTORY = {
   banner() { const g = new THREE.Group(); [-1.05, 1.05].forEach((x) => box(.12, 3.2, .12, M.dark, x, 1.6, 0, g)); const txt = pick(['SERVICE ABOVE SELF', 'DHAKA DYNAMIC', 'RID 3281', 'CREATE HOPE', 'ROTARACT']); const b = new THREE.Mesh(new THREE.PlaneGeometry(2.3, .7), new THREE.MeshStandardMaterial({ map: bannerTex(txt), side: THREE.DoubleSide, roughness: .8 })); b.position.y = 2.15; g.add(b); box(2.3, .1, .14, M.snow, 0, 2.55, 0, g); return g; },
   rickshaw(golden) { const g = new THREE.Group(); const cm = golden ? M.gold : mat(pick(rickColors)); box(1.3, .7, 1.4, cm, 0, .95, -.3, g); box(1.4, .12, 1.6, M.dark, 0, .58, -.3, g);
     const hood = new THREE.Mesh(new THREE.CylinderGeometry(.75, .75, 1.3, 10, 1, true, 0, Math.PI), golden ? M.gold : mat(pick(rickColors), { side: THREE.DoubleSide })); hood.rotation.z = Math.PI / 2; hood.rotation.y = Math.PI / 2; hood.position.set(0, 1.55, -.5); g.add(hood);
-    const wheelG = new THREE.TorusGeometry(.42, .07, 6, 14); [[-.72, -.4], [.72, -.4], [0, 1.1]].forEach(([x, z]) => { const w = new THREE.Mesh(wheelG, M.dark); w.rotation.y = Math.PI / 2; w.position.set(x, .45, z); g.add(w); g.userData.w = (g.userData.w || []).concat(w); });
+    const wheelG = new THREE.TorusGeometry(.42, .07, 6, 14); [[-.72, -.4], [.72, -.4], [0, 1.1]].forEach(([x, z]) => { const w = new THREE.Mesh(wheelG, M.dark); w.rotation.y = Math.PI / 2; w.position.set(x, .45, z); w.userData.keep = 1; w.userData.tag = 'rw'; g.add(w); });
     box(.12, .9, .12, M.steel, 0, .9, .9, g); box(.9, .08, .08, M.steel, 0, 1.35, .9, g); box(.5, .12, .4, M.dark, 0, 1.2, .55, g); // handlebar + seat
     // puller (little voxel person)
     box(.45, .6, .3, mat('#e8e2d0'), 0, 1.6, .55, g); box(.36, .36, .34, M.skin, 0, 2.08, .55, g); box(.4, .1, .38, mat('#f2f2f2'), 0, 2.3, .55, g);
@@ -345,7 +345,7 @@ const FACTORY = {
     const d = new THREE.Mesh(new THREE.CylinderGeometry(.45, .45, .12, 20), [M.gold, new THREE.MeshStandardMaterial({ map: t }), new THREE.MeshStandardMaterial({ map: t })]); d.rotation.x = Math.PI / 2; g.add(d); g.add(glowSprite('#ffd56b', 2.4)); return g; },
   mega() { const g = new THREE.Group(); const c = new THREE.Mesh(new THREE.ConeGeometry(.36, .8, 10, 1, true), mat('#9b6bff', { side: THREE.DoubleSide })); c.rotation.x = -Math.PI / 2; g.add(c); box(.2, .3, .2, M.dark, 0, -.2, .35, g); g.add(glowSprite('#c9a7ff', 2.2)); return g; },
   mosq() { const g = new THREE.Group(); box(.25, .25, .7, M.dark, 0, 0, 0, g); for (let k = 0; k < 3; k++) box(.27, .06, .1, M.white, 0, .02, -.25 + k * .2, g); box(.03, .03, .4, M.dark, 0, -.05, .5, g);
-    const wm = new THREE.MeshBasicMaterial({ color: '#cfe8ff', transparent: true, opacity: .45, side: THREE.DoubleSide }); const wL = new THREE.Mesh(new THREE.PlaneGeometry(.7, .25), wm), wR = wL.clone(); wL.position.set(-.38, .12, 0); wR.position.set(.38, .12, 0); g.add(wL, wR); g.userData.wings = [wL, wR];
+    const wm = new THREE.MeshBasicMaterial({ color: '#cfe8ff', transparent: true, opacity: .45, side: THREE.DoubleSide }); const wL = new THREE.Mesh(new THREE.PlaneGeometry(.7, .25), wm), wR = wL.clone(); wL.position.set(-.38, .12, 0); wR.position.set(.38, .12, 0); wL.userData.keep = wR.userData.keep = 1; wL.userData.tag = wR.userData.tag = 'wing'; g.add(wL, wR);
     box(.06, .06, .06, mat('#ff3b3b', { emissive: '#ff0000' }), .08, .08, .36, g); box(.06, .06, .06, mat('#ff3b3b', { emissive: '#ff0000' }), -.08, .08, .36, g); return g; },
   // boss projectiles
   drop() { const g = new THREE.Group(); const d = new THREE.Mesh(new THREE.SphereGeometry(.45, 10, 8), new THREE.MeshStandardMaterial({ color: '#3fa9ff', emissive: '#0b4a9a', roughness: .1, transparent: true, opacity: .85 })); d.scale.y = 1.25; g.add(d); g.add(glowSprite('#3fa9ff', 2)); return g; },
@@ -363,12 +363,19 @@ const KIND = {
   paper: { y0: 0, y1: 1.4, d: 1.2, solid: 1, act: 'jump', hp: 2, pts: 25 }, shard: { y0: 0, y1: 2.2, d: .8, solid: 1, act: 'lane', hp: 2, pts: 25 },
   wheel: { y0: 0, y1: 3, d: 1, pick: 1 }, sdg: { y0: 0, y1: 3, d: 1, pick: 1 }, blanket: { y0: 0, y1: 3, d: 1, pick: 1 }, ammo: { y0: 0, y1: 3, d: 1, pick: 1 }, magnet: { y0: 0, y1: 3, d: 1, pick: 1 }, x2: { y0: 0, y1: 3, d: 1, pick: 1 }, mega: { y0: 0, y1: 3, d: 1, pick: 1 }
 };
-function spawn(type, lane, z, opt = {}) {
-  const mesh = FACTORY[type](opt.arg); const k = KIND[type];
-  const e = { type, lane, x: LANES[lane], z, y: opt.y || 0, mesh, hp: opt.hp || k.hp || 0, k, alive: true, t: 0, extra: opt.extra != null ? opt.extra : (k.extra || 0), arg: opt.arg, near: false };
-  mesh.position.set(e.x, e.y, z); if (type === 'rickshaw') mesh.rotation.y = 0; scene.add(mesh); ents.push(e); return e;
+const TPL = {};
+function makeMesh(type, arg) {
+  const key = type + '|' + (type === 'sdg' ? arg : type === 'rickshaw' ? (arg ? 'gold' : ri(0, 3)) : type === 'banner' ? ri(0, 4) : '');
+  if (!TPL[key]) { const g = FACTORY[type](arg); mergeStatic(g, false); TPL[key] = g; }
+  const m = TPL[key].clone(); m.traverse((o) => { if (o.isMesh) o.castShadow = false; }); return m;
 }
-function kill(e) { e.alive = false; scene.remove(e.mesh); e.mesh.traverse((o) => { if (o.geometry && o.geometry !== BOX && o.geometry !== hangerGeo) o.geometry.dispose(); }); }
+function spawn(type, lane, z, opt = {}) {
+  const mesh = makeMesh(type, opt.arg); const k = KIND[type];
+  const e = { type, lane, x: LANES[lane], z, y: opt.y || 0, mesh, hp: opt.hp || k.hp || 0, k, alive: true, t: 0, extra: opt.extra != null ? opt.extra : (k.extra || 0), arg: opt.arg, near: false };
+  e.anim = []; mesh.traverse((o) => { if (o.userData.tag) e.anim.push(o); });
+  mesh.position.set(e.x, e.y, z); scene.add(mesh); ents.push(e); return e;
+}
+function kill(e) { e.alive = false; scene.remove(e.mesh); }
 
 /* ---------- particles ---------- */
 const partGeo = new THREE.BoxGeometry(.18, .18, .18), partMats = {};
@@ -720,8 +727,8 @@ function update(dt) {
       else e.mesh.position.x = damp(e.mesh.position.x, e.x, 10, dt);
     } else e.mesh.position.x = e.x;
     e.mesh.position.z = e.z;
-    if (e.type === 'rickshaw') { e.mesh.rotation.y = Math.PI; (e.mesh.userData.w || []).forEach((w) => (w.rotation.x += dt * 12)); e.mesh.position.y = Math.abs(Math.sin(T * 10 + e.z)) * .05; }
-    if (e.type === 'mosq') { e.mesh.position.y = 1.7 + Math.sin(T * 6 + e.z) * .2; e.mesh.rotation.y = Math.PI; e.mesh.userData.wings && e.mesh.userData.wings.forEach((w, i) => (w.rotation.z = Math.sin(T * 60) * .7 * (i ? -1 : 1))); }
+    if (e.type === 'rickshaw') { e.mesh.rotation.y = Math.PI; e.anim.forEach((w) => (w.rotation.x += dt * 12)); e.mesh.position.y = Math.abs(Math.sin(T * 10 + e.z)) * .05; }
+    if (e.type === 'mosq') { e.mesh.position.y = 1.7 + Math.sin(T * 6 + e.z) * .2; e.mesh.rotation.y = Math.PI; e.anim.forEach((w, i) => (w.rotation.z = Math.sin(T * 60) * .7 * (i ? -1 : 1))); }
     if (e.type === 'spore') e.mesh.rotation.x -= dt * 8; if (e.type === 'drop') e.mesh.position.y = Math.max(.45, 5 - e.t * 9);
     if (e.type === 'shard') e.mesh.rotation.y += dt * 4;
     // collision with hero
@@ -747,7 +754,7 @@ function update(dt) {
       if (Math.abs(e.z - b.z) < 1.2 && Math.abs(e.mesh.position.x - b.x) < 1.1 && b.y > e.k.y0 - .5 && b.y < e.k.y1 + .8) {
         e.hp -= P.gold ? 2 : 1; b.life = 0; const [sx, sy] = screenOf(e.mesh.position.x, 1.6, e.z);
         if (e.hp <= 0) { addScore(e.k.pts || 20); run.smashed++; AU.sfx('smash'); shake(.25); burst(e.mesh.position.x, 1.2, e.z, e.type === 'wall' || e.type === 'shard' ? '#bfe9ff' : e.type === 'snowman' ? '#ffffff' : e.type === 'spore' ? '#c77dff' : e.type === 'paper' ? '#f3e7c9' : '#3fa9ff', 22, 8); pop(`Smash +${e.k.pts || 20}`, 'ice', sx, sy); if (e.type === 'wall' && Math.random() < .35) spawn('wheel', e.lane, e.z - 1, { y: 1.1 }); kill(e); }
-        else { AU.sfx('crack'); burst(e.mesh.position.x, 1.2, e.z, '#bfe9ff', 6, 4, .6); e.mesh.position.x += .05; if (e.type === 'wall') e.mesh.children.filter((c) => c.userData.brick && c.visible).slice(0, 4).forEach((c) => (c.visible = false)); }
+        else { AU.sfx('crack'); burst(e.mesh.position.x, 1.2, e.z, '#bfe9ff', 6, 4, .6); e.mesh.position.x += .05; if (e.type === 'wall') { e.mesh.scale.y = Math.max(.35, e.hp / 3); e.mesh.scale.x = .9 + e.hp * .03; } }
         break; } }
   }
   bolts = bolts.filter((b) => { if (b.life <= 0) { scene.remove(b.m); return false; } return true; });
