@@ -28,7 +28,7 @@
 <link rel="icon" href="/img/favicon-32.png?v=2" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
 <link rel="preload" href="/fonts/bricolage-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=202612250320">
+<link rel="stylesheet" href="/style.css?v=202612250324">
 
 <link rel="preload" href="/img/sdg/sdg-sprite.webp" as="image" type="image/webp">
 <script>try{var _rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(sessionStorage.getItem('pt')==='1'&&!_rm)document.documentElement.classList.add('pt-in');else if(!_rm&&(location.pathname==='/'||/index(\.html)?$/.test(location.pathname))&&!sessionStorage.getItem('intro'))document.documentElement.classList.add('intro-in')}catch(e){}try{if(localStorage.getItem('theme')==='light'){delete document.documentElement.dataset.theme;document.querySelector('meta[name=theme-color]')&&(document.querySelector('meta[name=theme-color]').content='#D91B5C')}}catch(e){}</script>
@@ -50,14 +50,22 @@
 <section class="section alt"><div class="wrap"><span class="eyebrow">Skills</span><h2 class="h-sec">What I <span class="it">bring</span></h2><div class="grid g-3 mt-l" data-render="skills"></div></div></section>
 <section class="section"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Personal side</span><h2 class="h-sec">When I'm <span class="it">not volunteering</span></h2></div></div>
 <div class="grid g-3" data-render="hobbies"></div>
+<div class="fun-sec" id="fun"><span class="eyebrow">Just for fun</span><h3 class="h-sec" style="font-size:clamp(26px,3.2vw,38px);margin:6px 0 18px">A game I <span class="it">built</span></h3>
+<article class="play-card reveal"><a class="pc-media" href="/games/white-bridge" aria-label="Play White Bridge"><img src="/games/white-bridge/og.jpg" alt="White Bridge game: Shuvro running across a snowy suspension bridge at night under the aurora" width="1200" height="630" loading="lazy"><span class="pc-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="pc-tag">Free · Browser game</span></a>
+<div class="pc-body"><span class="eyebrow">Game</span><h2 class="h-sec" style="font-size:clamp(30px,4vw,48px)">White <span class="it">Bridge</span></h2>
+<p>A 3D runner across a frozen bridge over an icy river. Dodge rickshaws, smash ice walls, collect Rotary wheels and all 17 SDGs, and beat four bosses that stand for real causes: the Dengue Mosquito, the Polio Titan, the Deadline Golem and the Winter Frost Wraith.</p>
+<ul class="pc-feats"><li>4 boss fights</li><li>17 SDGs to collect</li><li>Shoot, jump, slide</li><li>Global leaderboard</li><li>Secrets to find</li><li>Phone ready</li></ul>
+<div class="pc-actions"><a class="btn btn-primary" href="/games/white-bridge">Play now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="pc-lb"><b>Top runners</b><ol id="pcTop"><li class="muted">Loading…</li></ol></div></div></article></div>
+<script>fetch('/api/scores').then(function(r){{return r.json()}}).then(function(j){{var t=(j.top||[]).slice(0,5),el=document.getElementById('pcTop');el.innerHTML=t.length?t.map(function(x,i){{return '<li><span>'+String(x.n).replace(/[<>&]/g,'')+'</span><b>'+x.s.toLocaleString('en-US')+'</b></li>'}}).join(''):'<li class="muted">No scores yet. Be the first!</li>'}}).catch(function(){{document.getElementById('pcTop').innerHTML='<li class="muted">Play to set the first score.</li>'}})</script>
 <div class="card no-stripe mt-l reveal" style="padding:clamp(28px,5vw,54px);text-align:center"><span class="eyebrow">Favourite quote</span>
 <p class="serif" style="font-size:clamp(34px,5vw,64px);line-height:1.05;margin:6px 0"><span class="it">"Service Above Self."</span></p><p style="color:var(--muted)">Rotary International motto</p></div>
 </div></section></main>
 <div id="site-footer"></div>
-<script src="/data.js?v=202612250320" defer></script>
-<script src="/cms-pre.js?v=202612250320" defer></script>
-<script src="/main.js?v=202612250320" defer></script>
-<script src="/fx.js?v=202612250320" defer></script>
-<script src="/cms.js?v=202612250320" defer></script>
+<script src="/data.js?v=202612250324" defer></script>
+<script src="/cms-pre.js?v=202612250324" defer></script>
+<script src="/main.js?v=202612250324" defer></script>
+<script src="/fx.js?v=202612250324" defer></script>
+<script src="/cms.js?v=202612250324" defer></script>
 </body>
 </html>
