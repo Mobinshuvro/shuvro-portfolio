@@ -295,7 +295,7 @@ w("about.html", head("About Mobin Shuvro: Resume & Story",
 <section class="section alt"><div class="wrap"><span class="eyebrow">Skills</span><h2 class="h-sec">What I <span class="it">bring</span></h2><div class="grid g-3 mt-l" data-render="skills"></div></div></section>
 <section class="section"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Personal side</span><h2 class="h-sec">When I'm <span class="it">not volunteering</span></h2></div></div>
 <div class="grid g-3" data-render="hobbies"></div>
-<div class="fun-sec" id="fun"><span class="eyebrow">Just for fun</span><h3 class="h-sec" style="font-size:clamp(26px,3.2vw,38px);margin:6px 0 18px">A game I <span class="it">built</span></h3>
+<div class="fun-sec" id="fun"><span class="eyebrow">Just for fun</span><h3 class="h-sec" style="font-size:clamp(26px,3.2vw,38px);margin:6px 0 18px">A game I <span class="it">built</span></h3><p style="margin:-8px 0 18px"><a href="/projects">See all my projects →</a></p>
 <article class="play-card reveal"><a class="pc-media" href="/games/white-bridge" aria-label="Play White Bridge"><img src="/games/white-bridge/og.jpg" alt="White Bridge game: Shuvro running across a snowy suspension bridge at night under the aurora" width="1200" height="630" loading="lazy"><span class="pc-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="pc-tag">Free · Browser game</span></a>
 <div class="pc-body"><span class="eyebrow">Game</span><h2 class="h-sec" style="font-size:clamp(30px,4vw,48px)">White <span class="it">Bridge</span></h2>
 <p>A 3D runner across a frozen bridge over an icy river. Dodge rickshaws, smash ice walls, collect Rotary wheels and all 17 SDGs, and beat four bosses that stand for real causes: the Dengue Mosquito, the Polio Titan, the Deadline Golem and the Winter Frost Wraith.</p>
@@ -413,11 +413,31 @@ w("404.html", head("Page not found | Mobin Shuvro", "This page doesn't exist.", 
   + f"""<section class="section" style="padding-top:0"><div class="wrap hero-ctas"><a class="btn btn-primary" href="/">Back home {ARROW}</a><a class="btn btn-ghost" href="/blog">Read the blog</a></div></section>""" + foot())
 
 
+# ---------------- PROJECTS (games + work) ----------------
+w("projects.html", head("Projects & Play: White Bridge Game | Mobin Shuvro",
+    "Projects by Mobin Shuvro: play White Bridge, a free snowy 3D runner with four bosses and a global leaderboard, plus engineering and business work.", "/projects", [crumbs("Projects", "/projects"), webpage("Projects", "/projects", "Projects by Mobin Shuvro: White Bridge 3D runner game, engineering and business work.", "CollectionPage")])
+  + page_head("Projects &amp; play", 'Things I <span class="it">build</span>', "A game to play, and the work behind the businesses and the community projects.")
+  + f"""<section class="section" style="padding-top:10px"><div class="wrap">
+<article class="play-card reveal"><a class="pc-media" href="/games/white-bridge" aria-label="Play White Bridge"><img src="/games/white-bridge/og.jpg" alt="White Bridge game: Shuvro running across a snowy suspension bridge at night under the aurora" width="1200" height="630" loading="lazy"><span class="pc-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="pc-tag">Free · Browser game</span></a>
+<div class="pc-body"><span class="eyebrow">Game</span><h2 class="h-sec" style="font-size:clamp(30px,4vw,48px)">White <span class="it">Bridge</span></h2>
+<p>A 3D runner across a frozen bridge over an icy river. Dodge rickshaws, smash ice walls, collect Rotary wheels and all 17 SDGs, and beat four bosses that stand for real causes: the Dengue Mosquito, the Polio Titan, the Deadline Golem and the Winter Frost Wraith.</p>
+<ul class="pc-feats"><li>4 boss fights</li><li>17 SDGs to collect</li><li>Shoot, jump, slide</li><li>Global leaderboard</li><li>Secrets to find</li><li>Phone ready</li></ul>
+<div class="pc-actions"><a class="btn btn-primary" href="/games/white-bridge">Play now {ARROW}</a></div>
+<div class="pc-lb"><b>Top runners</b><ol id="pcTop"><li class="muted">Loading…</li></ol></div></div></article>
+</div></section>
+<section class="section alt"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Work</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">Engineering &amp; <span class="it">business</span></h2></div></div>
+<div class="grid g-3">
+<a class="card proj-card reveal" href="/about#ventures"><div class="pj-img"><img src="/img/work/lps-iso-front-600.webp" alt="Isometric CAD drawing of a lightning protection system" loading="lazy" width="600" height="400"></div><span class="pill">CAD</span><h3>Lightning protection system design</h3><p>Isometric and top-view CAD drawings of air terminals and down conductors for a factory building, drafted for Debonair Group.</p></a>
+<a class="card proj-card reveal" href="/about#ventures"><div class="pj-img"><img src="/img/work/electro-tech-brands-600.webp" alt="Brands supplied by Electro Tech Inc" loading="lazy" width="600" height="400"></div><span class="pill">Business</span><h3>Electro Tech Inc</h3><p>Founder and CEO of an electrical supply and solutions company in Mirpur-10, Dhaka, sourcing from trusted brands for industrial clients.</p></a>
+<a class="card proj-card reveal" href="/volunteer"><div class="pj-img"><img src="/img/gallery/polio-rally-2026-600.webp" alt="World Polio Day rally 2026" loading="lazy" width="600" height="400"></div><span class="pill">Community</span><h3>Community case studies</h3><p>50+ Rotaract projects: health camps, rallies, education support and winter relief, each with the problem, the action and the result.</p></a>
+</div></div></section>
+<script>fetch('/api/scores').then(function(r){{return r.json()}}).then(function(j){{var t=(j.top||[]).slice(0,5),el=document.getElementById('pcTop');el.innerHTML=t.length?t.map(function(x,i){{return '<li><span>'+String(x.n).replace(/[<>&]/g,'')+'</span><b>'+x.s.toLocaleString('en-US')+'</b></li>'}}).join(''):'<li class="muted">No scores yet. Be the first!</li>'}}).catch(function(){{document.getElementById('pcTop').innerHTML='<li class="muted">Play to set the first score.</li>'}})</script>""" + foot())
+
 # ---------------- sitemap / robots ----------------
 import json as _j
 SITE = _j.load(open("/tmp/site.json"))
 from xml.sax.saxutils import escape as _x
-pages = ["", "/rotaract", "/volunteer", "/certificates", "/gallery", "/speaking", "/games/white-bridge", "/blog", "/about", "/contact"] + [f"/blog/{p['slug']}" for p in POSTS]
+pages = ["", "/rotaract", "/volunteer", "/certificates", "/gallery", "/speaking", "/projects", "/games/white-bridge", "/blog", "/about", "/contact"] + [f"/blog/{p['slug']}" for p in POSTS]
 today = datetime.date.today().isoformat()
 def imgs_for(u):
     out=[]

@@ -62,7 +62,7 @@
         <p class="foot-big">Let's build <em>something good</em> together.</p>
         <a class="foot-mail" href="mailto:${S.email}">${I.mail}<span>${S.email}</span><b>${I.arrow}</b></a>
         <div><span class="proud"><span class="wheel">${I.wheel}</span> Proud Rotaractor · District 3281</span></div></div>
-      <div class="foot-col"><h4>Explore</h4><ul class="foot-links">${links.map(([h, t]) => `<li><a href="${h}"><span>${t}</span></a></li>`).join("")}</ul></div>
+      <div class="foot-col"><h4>Explore</h4><ul class="foot-links">${links.concat([["/projects", "Projects"]]).map(([h, t]) => `<li><a href="${h}"><span>${t}</span></a></li>`).join("")}</ul></div>
       <div class="foot-col"><h4>Connect</h4><div class="socials">${socialLinks()}</div>
         <div class="foot-pair"><div><h4 style="margin-top:28px">Resume</h4><a class="foot-cv" href="/resume.pdf" download>${I.download}<span>Download CV</span></a></div>
         <div><h4 style="margin-top:28px">Home club</h4><a class="foot-club" href="${S.club.facebook}" target="_blank" rel="noopener"><img src="/img/logos/rac-dhaka-dynamic.webp" alt="Rotaract Club of Dhaka Dynamic logo" width="40" height="40" loading="lazy"><span>Rotaract Club of<br>Dhaka Dynamic</span></a></div></div></div>
