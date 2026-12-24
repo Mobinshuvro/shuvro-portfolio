@@ -96,11 +96,13 @@ const AU = (() => {
 
 /* ====================================================================== renderer & scene */
 const stage = $('#stage');
-const renderer = new THREE.WebGLRenderer({ antialias: !TOUCH, powerPreference: 'high-performance' });
-const setPR = () => renderer.setPixelRatio(Math.min(devicePixelRatio, S.hq ? (TOUCH ? 2 : 1.75) : 1));
+const renderer = new THREE.WebGLRenderer({ antialias: !TOUCH && devicePixelRatio < 1.5, powerPreference: 'high-performance', stencil: false });
+let prScale = 1; // dynamic resolution
+const basePR = () => Math.min(devicePixelRatio, S.hq ? (TOUCH ? 1.5 : 1.35) : 1);
+const setPR = () => renderer.setPixelRatio(Math.max(.6, basePR() * prScale));
 setPR(); renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 stage.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 const FOG = new THREE.Color('#2a3a6e');
@@ -113,7 +115,7 @@ dispatchEvent(new Event('resize'));
 // lights
 const hemi = new THREE.HemisphereLight('#9fc2ff', '#1b2346', 1.15); scene.add(hemi);
 const moon = new THREE.DirectionalLight('#dfe9ff', 1.6); moon.position.set(-14, 26, 10); moon.castShadow = true;
-moon.shadow.mapSize.set(1024, 1024); Object.assign(moon.shadow.camera, { left: -9, right: 9, top: 12, bottom: -6, near: 1, far: 70 }); moon.shadow.bias = -.0006; moon.shadow.normalBias = .02;
+moon.shadow.mapSize.set(TOUCH ? 512 : 1024, TOUCH ? 512 : 1024); Object.assign(moon.shadow.camera, { left: -9, right: 9, top: 12, bottom: -6, near: 1, far: 70 }); moon.shadow.bias = -.0006; moon.shadow.normalBias = .02;
 scene.add(moon); scene.add(moon.target);
 const warm = new THREE.PointLight('#ffb347', 0, 18, 1.6); warm.position.set(0, 3, -2); scene.add(warm);
 
@@ -162,7 +164,7 @@ const waterMat = new THREE.ShaderMaterial({
       #include <fog_fragment>
     }`
 });
-const water = new THREE.Mesh(new THREE.PlaneGeometry(700, 600, 120, 100), waterMat);
+const water = new THREE.Mesh(new THREE.PlaneGeometry(700, 600, TOUCH ? 60 : 90, TOUCH ? 50 : 75), waterMat);
 water.rotation.x = -Math.PI / 2; water.position.set(0, -11, -200); scene.add(water);
 
 /* ---------- materials ---------- */
@@ -171,12 +173,12 @@ const mat = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color:
 Object.assign(M, {
   deck: mat('#3a4560', { roughness: .95 }), snow: mat('#f2f7ff', { roughness: 1 }), white: mat('#e9eef8', { roughness: .6 }), steel: mat('#cfd8e8', { roughness: .4, metalness: .3 }),
   gold: mat('#F7B733', { roughness: .3, metalness: .7, emissive: '#7a4a00', emissiveIntensity: .35 }), lamp: new THREE.MeshBasicMaterial({ color: '#ffd27a' }),
-  ice: new THREE.MeshPhysicalMaterial({ color: '#bfe9ff', roughness: .08, metalness: 0, transmission: .35, thickness: .6, transparent: true, opacity: .88, flatShading: true, emissive: '#2a6c9a', emissiveIntensity: .25 }),
+  ice: new THREE.MeshStandardMaterial({ color: '#cdeeff', roughness: .15, metalness: .1, transparent: true, opacity: .9, flatShading: true, emissive: '#3a86b8', emissiveIntensity: .35 }),
   navy: mat('#17458F'), pink: mat('#D91B5C'), red: mat('#d63a3a'), dark: mat('#151a2b'), wood: mat('#7a4b2a'), rock: mat('#5d6a86'), pine: mat('#1f4d44'),
   skin: mat('#c68863'), hair: mat('#17120e'), jeans: mat('#26344f'), shoe: mat('#f2f2f2'), coal: mat('#111'), carrot: mat('#ff8a2b'), stripe: mat('#F7B733'), glow: new THREE.MeshBasicMaterial({ color: '#7fd3ff' }), city: mat('#141c38')
 });
 const BOX = new THREE.BoxGeometry(1, 1, 1);
-function box(w, h, d, m, x = 0, y = 0, z = 0, parent) { const b = new THREE.Mesh(BOX, m); b.scale.set(w, h, d); b.position.set(x, y, z); b.castShadow = true; b.receiveShadow = true; if (parent) parent.add(b); return b; }
+function box(w, h, d, m, x = 0, y = 0, z = 0, parent) { const b = new THREE.Mesh(BOX, m); b.scale.set(w, h, d); b.position.set(x, y, z); b.castShadow = !TOUCH; b.receiveShadow = true; if (parent) parent.add(b); return b; }
 function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
 const glowTex = canvasTex(128, 128, (g, w, h) => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.25, 'rgba(255,220,150,.6)'); r.addColorStop(1, 'rgba(255,200,120,0)'); g.fillStyle = r; g.fillRect(0, 0, w, h); });
 const glowSprite = (color, s) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); sp.scale.set(s, s, 1); return sp; };
@@ -280,7 +282,7 @@ const birds = new THREE.Group(); scene.add(birds); const birdGeo = new THREE.Buf
 for (let i = 0; i < 9; i++) { const b = new THREE.Mesh(birdGeo, new THREE.MeshBasicMaterial({ color: '#0b1330', side: THREE.DoubleSide, fog: false })); b.position.set(rand(-20, 20), rand(30, 45), rand(-160, -100)); b.scale.setScalar(rand(.8, 1.4)); b.userData.ph = rand(0, 6); birds.add(b); }
 
 /* ---------- snow particles ---------- */
-const SNOWN = S.hq ? 2600 : 1200;
+const SNOWN = TOUCH ? (S.hq ? 900 : 500) : (S.hq ? 1800 : 900);
 const snowGeo = new THREE.BufferGeometry(); { const p = new Float32Array(SNOWN * 3), s = new Float32Array(SNOWN); for (let i = 0; i < SNOWN; i++) { p[i * 3] = rand(-40, 40); p[i * 3 + 1] = rand(-5, 30); p[i * 3 + 2] = rand(-90, 10); s[i] = rand(.5, 1.6); } snowGeo.setAttribute('position', new THREE.BufferAttribute(p, 3)); snowGeo.setAttribute('sz', new THREE.BufferAttribute(s, 1)); }
 const snowMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: { value: 0 }, sp: { value: 0 }, pr: { value: renderer.getPixelRatio() } },
   vertexShader: `attribute float sz; uniform float t; uniform float sp; uniform float pr; varying float a; void main(){ vec3 p=position; p.y=mod(p.y - t*(1.2+sz*.8), 35.)-5.; p.x+=sin(t*.7+p.z*.3+sz*9.)*1.2; p.z=mod(p.z + sp, 100.)-90.; vec4 mv=modelViewMatrix*vec4(p,1.); gl_PointSize=sz*pr*(110./-mv.z); a=smoothstep(-90.,-60.,p.z)*.9; gl_Position=projectionMatrix*mv; }`,
@@ -590,7 +592,7 @@ $('#shakeOn').onchange = (e) => { S.shake = e.target.checked; saveS(); };
 $('#hqOn').onchange = (e) => { S.hq = e.target.checked; saveS(); setPR(); renderer.setSize(innerWidth, innerHeight); moon.castShadow = S.hq; };
 moon.castShadow = S.hq;
 addEventListener('visibilitychange', () => { if (document.hidden && state === 'play') togglePause(); });
-addEventListener('blur', () => { if (state === 'play') togglePause(); });
+
 
 /* ---------- leaderboard ---------- */
 async function loadBoard(me) {
@@ -763,9 +765,15 @@ function update(dt) {
   sky.position.copy(camera.position); snow.position.set(camera.position.x, 0, 0);
   if (playing) { updHud(); if (Math.floor(T * 4) !== Math.floor((T - dt) * 4)) updPowers(); if (chain > 0 && mult > 1) hudEl.combo.hidden = false; else hudEl.combo.hidden = true; }
 }
+let fpsAcc = 0, fpsN = 0, fpsT = 0;
 function loop(now) {
   requestAnimationFrame(loop);
   let dt = Math.min(.05, (now - last) / 1000); last = now;
+  // adaptive resolution: keep it smooth on slow devices
+  fpsAcc += dt; fpsN++; fpsT += dt;
+  if (fpsT > 1.5) { const fps = fpsN / fpsAcc; fpsAcc = fpsN = fpsT = 0;
+    if (fps < 45 && prScale > .55) { prScale = Math.max(.55, prScale - .15); setPR(); renderer.setSize(innerWidth, innerHeight); if (prScale <= .7 && moon.castShadow) { moon.castShadow = false; } }
+    else if (fps > 58 && prScale < 1) { prScale = Math.min(1, prScale + .1); setPR(); renderer.setSize(innerWidth, innerHeight); } }
   if (state === 'over' && overT > 0) overT -= dt;
   if (state !== 'paused') update(dt * slowmo);
   renderer.render(scene, camera);
@@ -776,4 +784,4 @@ requestAnimationFrame((t) => { last = t; loop(t); setTimeout(() => $('#loader').
 // first user gesture unlocks audio (menu music starts softly)
 const unlock = () => { AU.start(); removeEventListener('pointerdown', unlock); removeEventListener('keydown', unlock); };
 addEventListener('pointerdown', unlock); addEventListener('keydown', unlock);
-window.__wb = { get state() { return state; }, start, P, get score() { return score; }, set score(v) { score = v; }, ents, startBoss: () => startBoss(), bossN: (n) => { if (boss) { scene.remove(boss.g); boss = null; } bossCount = n; startBoss(); }, hurtBoss: (n) => damageBoss(n), get hearts() { return P.hearts; }, shoot, jump, slide, moveLane };
+window.__wb = { get state() { return state; }, start, P, get score() { return score; }, set score(v) { score = v; }, get ents() { return ents; }, startBoss: () => startBoss(), bossN: (n) => { if (boss) { scene.remove(boss.g); boss = null; } bossCount = n; startBoss(); }, hurtBoss: (n) => damageBoss(n), get hearts() { return P.hearts; }, shoot, jump, slide, moveLane };
