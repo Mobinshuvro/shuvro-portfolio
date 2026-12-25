@@ -419,21 +419,7 @@ w("404.html", head("Page not found | Mobin Shuvro", "This page doesn't exist.", 
 w("projects.html", head("Projects & Play: White Bridge Game | Mobin Shuvro",
     "Projects by Mobin Shuvro: play White Bridge, a free snowy 3D runner with four bosses and a global leaderboard, plus engineering and business work.", "/projects", [crumbs("Projects", "/projects"), webpage("Projects", "/projects", "Projects by Mobin Shuvro: White Bridge 3D runner game, engineering and business work.", "CollectionPage")])
   + page_head("Projects &amp; play", 'Things I <span class="it">build</span>', "A game to play, and the work behind the businesses and the community projects.")
-  + f"""<section class="section" style="padding-top:10px"><div class="wrap">
-<article class="play-card reveal"><a class="pc-media" href="/games/white-bridge" aria-label="Play White Bridge"><img src="/games/white-bridge/og.jpg" alt="White Bridge game: Shuvro running across a snowy suspension bridge at night under the aurora" width="1200" height="630" loading="lazy"><span class="pc-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="pc-tag">Free · Browser game</span></a>
-<div class="pc-body"><span class="eyebrow">Game</span><h2 class="h-sec" style="font-size:clamp(30px,4vw,48px)">White <span class="it">Bridge</span></h2>
-<p>A 3D runner across a frozen bridge over an icy river. Dodge rickshaws, smash ice walls, collect Rotary wheels and all 17 SDGs, and beat four bosses that stand for real causes: the Dengue Mosquito, the Polio Titan, the Deadline Golem and the Winter Frost Wraith.</p>
-<ul class="pc-feats"><li>4 boss fights</li><li>17 SDGs to collect</li><li>Shoot, jump, slide</li><li>Global leaderboard</li><li>Secrets to find</li><li>Phone ready</li></ul>
-<div class="pc-actions"><a class="btn btn-primary" href="/games/white-bridge">Play now {ARROW}</a></div>
-<div class="pc-lb"><b>Top runners</b><ol id="pcTop"><li class="muted">Loading…</li></ol></div></div></article>
-</div></section>
-<section class="section alt"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Work</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">Engineering &amp; <span class="it">business</span></h2></div></div>
-<div class="grid g-3">
-<a class="card proj-card reveal" href="/about#ventures"><div class="pj-img"><img src="/img/work/lps-iso-front-600.webp" alt="Isometric CAD drawing of a lightning protection system" loading="lazy" width="600" height="400"></div><span class="pill">CAD</span><h3>Lightning protection system design</h3><p>Isometric and top-view CAD drawings of air terminals and down conductors for a factory building, drafted for Debonair Group.</p></a>
-<a class="card proj-card reveal" href="/about#ventures"><div class="pj-img"><img src="/img/work/electro-tech-brands-600.webp" alt="Brands supplied by Electro Tech Inc" loading="lazy" width="600" height="400"></div><span class="pill">Business</span><h3>Electro Tech Inc</h3><p>Founder and CEO of an electrical supply and solutions company in Mirpur-10, Dhaka, sourcing from trusted brands for industrial clients.</p></a>
-<a class="card proj-card reveal" href="/volunteer"><div class="pj-img"><img src="/img/gallery/polio-rally-2026-600.webp" alt="World Polio Day rally 2026" loading="lazy" width="600" height="400"></div><span class="pill">Community</span><h3>Community case studies</h3><p>50+ Rotaract projects: health camps, rallies, education support and winter relief, each with the problem, the action and the result.</p></a>
-</div></div></section>
-<section class="section rf" id="research-finder" aria-labelledby="rfTitle"><div class="wrap">
+  + f"""<section class="section rf" style="padding-top:10px" id="research-finder" aria-labelledby="rfTitle"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Free tool</span><h2 class="h-sec" id="rfTitle" style="font-size:clamp(28px,3.6vw,42px)">Research topic <span class="it">finder</span></h2><p class="rf-lead">Stuck on a thesis or paper topic? Describe what you need and get exact, gap-based research titles in seconds.</p></div></div>
 <ol class="rf-steps" aria-label="How a good research topic is found">
 <li><b>1</b><span>Pick one broad area</span></li><li><b>2</b><span>Narrow to a specific topic</span></li><li><b>3</b><span>Read about it</span></li><li><b>4</b><span>Read the literature</span></li><li><b>5</b><span>Find the gap or loophole</span></li><li class="hot"><b>6</b><span>That gap is your topic: not done, or not done in depth</span></li>
@@ -449,6 +435,21 @@ w("projects.html", head("Projects & Play: White Bridge Game | Mobin Shuvro",
 <button class="btn btn-primary rf-go" id="rfGo" type="submit"><span>Find my topic</span> {ARROW}</button>
 </form>
 <div class="rf-out" id="rfOut" aria-live="polite"><div class="rf-empty card"><div class="rf-empty-ic" aria-hidden="true">🔭</div><h3>Your ideas land here</h3><p>You get an <b>area → topic → gap</b> breakdown and 3 to 5 exact titles, with the gap each fills, a method, keywords and a best pick.</p></div></div>
+</div></div></section>
+
+<section class="section"><div class="wrap">
+<article class="play-card reveal"><a class="pc-media" href="/games/white-bridge" aria-label="Play White Bridge"><img src="/games/white-bridge/og.jpg" alt="White Bridge game: Shuvro running across a snowy suspension bridge at night under the aurora" width="1200" height="630" loading="lazy"><span class="pc-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="pc-tag">Free · Browser game</span></a>
+<div class="pc-body"><span class="eyebrow">Game</span><h2 class="h-sec" style="font-size:clamp(30px,4vw,48px)">White <span class="it">Bridge</span></h2>
+<p>A 3D runner across a frozen bridge over an icy river. Dodge rickshaws, smash ice walls, collect Rotary wheels and all 17 SDGs, and beat four bosses that stand for real causes: the Dengue Mosquito, the Polio Titan, the Deadline Golem and the Winter Frost Wraith.</p>
+<ul class="pc-feats"><li>4 boss fights</li><li>17 SDGs to collect</li><li>Shoot, jump, slide</li><li>Global leaderboard</li><li>Secrets to find</li><li>Phone ready</li></ul>
+<div class="pc-actions"><a class="btn btn-primary" href="/games/white-bridge">Play now {ARROW}</a></div>
+<div class="pc-lb"><b>Top runners</b><ol id="pcTop"><li class="muted">Loading…</li></ol></div></div></article>
+</div></section>
+<section class="section alt"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Work</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">Engineering &amp; <span class="it">business</span></h2></div></div>
+<div class="grid g-3">
+<a class="card proj-card reveal" href="/about#ventures"><div class="pj-img"><img src="/img/work/lps-iso-front-600.webp" alt="Isometric CAD drawing of a lightning protection system" loading="lazy" width="600" height="400"></div><span class="pill">CAD</span><h3>Lightning protection system design</h3><p>Isometric and top-view CAD drawings of air terminals and down conductors for a factory building, drafted for Debonair Group.</p></a>
+<a class="card proj-card reveal" href="/about#ventures"><div class="pj-img"><img src="/img/work/electro-tech-brands-600.webp" alt="Brands supplied by Electro Tech Inc" loading="lazy" width="600" height="400"></div><span class="pill">Business</span><h3>Electro Tech Inc</h3><p>Founder and CEO of an electrical supply and solutions company in Mirpur-10, Dhaka, sourcing from trusted brands for industrial clients.</p></a>
+<a class="card proj-card reveal" href="/volunteer"><div class="pj-img"><img src="/img/gallery/polio-rally-2026-600.webp" alt="World Polio Day rally 2026" loading="lazy" width="600" height="400"></div><span class="pill">Community</span><h3>Community case studies</h3><p>50+ Rotaract projects: health camps, rallies, education support and winter relief, each with the problem, the action and the result.</p></a>
 </div></div></section>
 <script src="/research.js?v={VER}" defer></script>
 <script>fetch('/api/scores').then(function(r){{return r.json()}}).then(function(j){{var t=(j.top||[]).slice(0,5),el=document.getElementById('pcTop');el.innerHTML=t.length?t.map(function(x,i){{return '<li><span>'+String(x.n).replace(/[<>&]/g,'')+'</span><b>'+x.s.toLocaleString('en-US')+'</b></li>'}}).join(''):'<li class="muted">No scores yet. Be the first!</li>'}}).catch(function(){{document.getElementById('pcTop').innerHTML='<li class="muted">Play to set the first score.</li>'}})</script>""" + foot())
