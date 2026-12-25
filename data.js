@@ -7,7 +7,7 @@ window.SITE = {
   name: "Abu Tauhid Md. Mobin Shuvro",
   short: "Mobin Shuvro",
   title: "Rotaractor · Marketer · Entrepreneur",
-  typing: ["Marketer", "Entrepreneur", "CEO, Electro Tech", "CAD Specialist", "Speaker", "Youth leader", "Public Image Chair"],
+  typing: ["Rotaractor", "Marketer", "Entrepreneur", "CEO, Electro Tech", "CAD Specialist", "Speaker", "Youth leader", "Public Image Chair"],
   mission: "Turning young energy into community impact, one project at a time.",
   email: "atm.mobinshuvro@gmail.com",
   photo: "/img/shuvro-1200.webp",       // set to "" to show the monogram
@@ -54,7 +54,7 @@ window.SITE = {
     { lvl: "International", title: "Co-ordinator, Rotasia Bangladesh 2023", org: "Rotaract South Asia MDIO, hosted by RID 3281 & 3282", yrs: "2023",
       more: "Helped coordinate the biggest South Asian Rotaract conference in Cox's Bazar, welcoming delegates from Nepal, Sri Lanka, India and beyond." },
     { lvl: "Club", title: "President", org: "Rotaract Club of Dhaka Dynamic", yrs: "2023 - 2024", 
-      more: "Led the club board, set the year's service plan and represented the club across District 3281." },
+      more: "Led the club board, set the year's service plan and represented the club across the district." },
     { lvl: "Club", title: "IPP & Membership Chair", org: "Rotaract Club of Dhaka Dynamic", yrs: "2024 - 2025",
       more: "Guided the new board as Immediate Past President and led member recruitment and retention." },
     { lvl: "Club", title: "Public Image Chair", org: "Rotaract Club of Dhaka Dynamic", yrs: "2026 - 2027",
@@ -77,7 +77,7 @@ window.SITE = {
   ventures: {
     et: { name: "Electro Tech Inc", tag: "Innovative Solutions", logo: "electro-tech", role: "Founder & CEO", since: "Aug 2024", li: "https://www.linkedin.com/company/104795621/",
       intro: "An electrical and electronics supply company I started in Mirpur, Dhaka. We supply power and protection equipment for factories, offices and homes, backed by engineers who install and service what we sell.",
-      facts: [["Est.", "2024"], ["Type", "Proprietorship, retail & wholesale trading"], ["Team", "10 technical personnel"], ["Base", "Mirpur-10, Dhaka"]],
+      facts: [["Est.", "2024"], ["Type", "Proprietorship, retail & wholesale trading"], ["Projects", "Completed many"], ["Base", "Mirpur-10, Dhaka"]],
       trust: "Registered with a Dhaka North City Corporation trade licence (renewed for 2026-27) and with the National Board of Revenue for VAT.",
       products: ["Automatic voltage stabilizers (1 to 3000 KVA)", "Online & offline UPS (1 to 1000 KVA)", "Instant Power Supply (IPS)", "Sub-station equipment", "Distribution transformers", "PFI plants", "HT/LT switchgear", "Lightning Protection Systems (LPS)", "Automatic battery chargers", "Generators"],
       email: "electrotechinc.bd@gmail.com", site: "" },
@@ -92,7 +92,7 @@ window.SITE = {
     { y: "2022", img: "impact-installation-stage", t: "Stepped up to district level", d: "Cultural Committee Member, Rotaract District 3281. Celebrated the 1st Charter Day of Rotaract Club of Dhaka Dynamic and attended 'IMPACT', the district installation, and Meet the RI President Jennifer E. Jones at Sheraton Dhaka. Started as Sales & Marketing Executive at Square Electronics." },
     { y: "2023", img: "delight-best-promising", t: "Mr. Conference, then Club President", d: "Named Best Promising Rotaractor 2022-23 and Mr. Conference 2023 at Delight, the 39th Rotaract District Conference. Co-ordinator of Rotasia Bangladesh 2023, exchanging letterheads with clubs from Nepal, Sri Lanka and India. Attended Dikkha 2.0, the 40th District Training Assembly. President of Rotaract Club of Dhaka Dynamic, launching the year on 28 July 2023. Liaison Officer at Debut 2023, the 39th Rotaract District Installation." },
     { y: "2024", img: "ryla-best-camper-award", t: "RYLA Best Camper, and a business", d: "Joined the 6th Installation of Rotary Club of Dhaka Dynamic (18 Oct), ran a World Diabetes Day screening camp (14 Nov) and a Victory Day art competition with RAC Dhaka Udayan (16 Dec). Named Best Camper at RYLA 2024 (27-29 Jan, Team Marine). Joined the Dhaka Paramount club conference in June. IPP & Membership Chair. Founded Electro Tech Inc." },
-    { y: "2025", img: "ekusher-hashi-team", t: "Supply chain credentials", d: "Joined the club's 4-day Tour to Sylhet (8-11 Jan) and the Ekusher Hashi project for 32 children on 21 February. Performed a dance as IPP at Spark 2025, the Annual Rotaract Conference, where the club won the 100% Registration Award. Rotaract Learning & Reference. Certified Supply Chain Analyst (ISCEA). Scholarship winner, ISCEA Global Case Competition." },
+    { y: "2025", img: "ekusher-hashi-team", t: "Club service and a supply chain certification", d: "Joined the club's 4-day Tour to Sylhet (8-11 Jan) and the Ekusher Hashi project for 32 children on 21 February. Performed a dance as IPP at Spark 2025, the Annual Rotaract Conference, where the club won the 100% Registration Award. Rotaract Learning & Reference. Certified Supply Chain Analyst (ISCEA). Scholarship winner, ISCEA Global Case Competition." },
     { y: "2026", img: "polio-rally-2026", t: "Graduate, global learner, Public Image Chair", d: "Public Image Chair on the 2026-27 board. Joined the four-club World Polio Day Rally and a communication workshop, and celebrated the club's 5th Charter Day. BBA in Marketing, BUBT. Selected for Harvard Business School's Aspire Leaders Program. IELTS 7.5, now teaching IELTS." }
   ],
 
@@ -377,7 +377,7 @@ window.SITE = {
     { when: "Sept 2026 - Present", role: "IELTS Instructor", at: "A2 English Academy", logo: "a2-english",
       pts: ["Teaches IELTS Listening and Reading through structured lessons and practice.", "Evaluates student performance and gives feedback to raise band scores."] },
     { when: "Aug 2024 - Present", role: "Owner & CEO", at: "Electro Tech Inc", logo: "electro-tech", link: "https://www.linkedin.com/company/104795621/",
-      pts: ["Founded and run an electrical and electronics supply company in Mirpur, Dhaka: stabilizers, UPS, IPS, substation equipment, switchgear, LPS and generators.", "Lead a team of 10 technical personnel, including EEE engineers and diploma service engineers.", "Built B2B go-to-market strategies to grow the sales pipeline.", "Runs sourcing, vendor negotiation and procurement.", "Leads recruitment and team management.", "Delivered RMG sector projects: CAD drawing, LPS and wiring."] },
+      pts: ["Founded and run an electrical and electronics supply company in Mirpur, Dhaka: stabilizers, UPS, IPS, substation equipment, switchgear, LPS and generators.", "Lead a technical team of EEE engineers and diploma service engineers, and have completed many projects.", "Built B2B go-to-market strategies to grow the sales pipeline.", "Runs sourcing, vendor negotiation and procurement.", "Leads recruitment and team management.", "Delivered RMG sector projects: CAD drawing, LPS and wiring."] },
     { when: "Jul 2024 - Present", role: "Co-Founder", at: "EduVerse Insights", link: "https://eduverseinsights.com/",
       pts: ["Co-founded a learning website that helps students around the world understand subjects better and do better in their careers.", "Remote, startup leadership."] },
     { when: "May 2022 - Jul 2024", role: "Sales & Marketing Executive", at: "Square Electronics Inc",

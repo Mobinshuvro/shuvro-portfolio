@@ -29,11 +29,11 @@
   const ht = $(".hero-title");
   if (ht && !reduce) {
     const roles = (window.SITE && SITE.typing && SITE.typing.length) ? SITE.typing : ["Marketer", "Entrepreneur", "Speaker"];
-    ht.innerHTML = 'Rotaractor · <span class="typed"></span><span class="caret" aria-hidden="true"></span>'; ht.setAttribute("aria-label", "Rotaractor, Marketer, Entrepreneur");
-    const tEl = ht.querySelector(".typed"); let ri = 0, ci = 0, del = false;
+    ht.innerHTML = '<span class="typed"></span><span class="caret" aria-hidden="true"></span>'; ht.setAttribute("aria-label", roles.join(", "));
+    const tEl = ht.querySelector(".typed"); let ri = 0, ci = roles[0].length, del = false; tEl.textContent = roles[0];
     const tick = () => { const w = roles[ri]; ci += del ? -1 : 1; tEl.textContent = w.slice(0, ci); let d = del ? 45 : 85;
       if (!del && ci === w.length) { del = true; d = 1700; } else if (del && ci === 0) { del = false; ri = (ri + 1) % roles.length; d = 300; } setTimeout(tick, d); };
-    setTimeout(tick, 1400);
+    setTimeout(() => { del = true; tick(); }, 3400);
   }
 
   /* 2. hero card swings away on scroll, nav name glows past hero */

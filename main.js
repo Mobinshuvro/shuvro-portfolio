@@ -61,7 +61,7 @@
       <div class="foot-brand"><a class="logo foot-logo" href="/"><span class="logo-mark">M<i>s</i></span><span>Mobin <em>Shuvro</em></span></a>
         <p class="foot-big">Let's build <em>something good</em> together.</p>
         <a class="foot-mail" href="mailto:${S.email}">${I.mail}<span>${S.email}</span><b>${I.arrow}</b></a>
-        <div><span class="proud"><span class="wheel">${I.wheel}</span> Proud Rotaractor · District 3281</span></div></div>
+        <div><span class="proud"><span class="wheel">${I.wheel}</span> Proud Rotaractor · Dhaka</span></div></div>
       <div class="foot-col"><h4>Explore</h4><ul class="foot-links">${links.concat([["/projects", "Projects"]]).map(([h, t]) => `<li><a href="${h}"><span>${t}</span></a></li>`).join("")}</ul></div>
       <div class="foot-col"><h4>Connect</h4><div class="socials">${socialLinks()}</div>
         <div class="foot-pair"><div><h4 style="margin-top:28px">Resume</h4><a class="foot-cv" href="/resume.pdf" download>${I.download}<span>Download CV</span></a></div>
@@ -419,11 +419,9 @@
     const flat = () => { portrait.insertAdjacentHTML("beforeend", '<img class="card-flat" src="/img/lanyard/card-front.webp" alt="Rotaract ID card of Abu Tauhid Md. Mobin Shuvro" width="1024" height="1536">'); portrait.classList.add("no-gl"); };
     if (!canGL) flat();
     else {
-      const wm = document.createElement("div"); wm.className = "lanyard-wm"; wm.setAttribute("aria-hidden", "true");
-      wm.innerHTML = '<span class="wm-a">Dynamic</span><span class="wm-b">NFC Card</span>';
       const stage = document.createElement("div"); stage.className = "lanyard-stage"; stage.setAttribute("role", "img");
       stage.setAttribute("aria-label", "3D Rotaract ID card of Abu Tauhid Md. Mobin Shuvro. Drag to swing it, tap to flip it.");
-      portrait.append(wm, stage);
+      portrait.append(stage);
       const flatPh = document.createElement("img"); flatPh.className = "card-flat card-ph"; flatPh.src = "/img/lanyard/card-front.webp"; flatPh.alt = ""; flatPh.width = 1024; flatPh.height = 1536; portrait.append(flatPh);
       const go = () => import("/vendor/lanyard.min.js").then(({ mountLanyard }) => {
         const kill = mountLanyard(stage, {
@@ -431,9 +429,8 @@
           cardColor: "#F8F7FA", finish: "glossy", cornerRadius: 0.25, size: innerWidth < 860 ? 0.62 : 0.74, strapLength: 0.24, strapWidth: 0.75,
           strapColor: "#000000", metal: "silver", breeze: reduce ? 0 : 0.18, damping: 0.72, intro: false, anchor: "center"
         });
-        if (!kill) { stage.remove(); wm.remove(); flat(); return; }
+        if (!kill) { stage.remove(); flat(); return; }
         requestAnimationFrame(() => { portrait.classList.add("ready"); setTimeout(() => flatPh.remove(), 700); });
-        if (kill.motion) { let o = 0; const loop = () => { const t = Math.min(0.4, Math.max(0, kill.motion() - 0.25) * 0.2); o += (t - o) * (t > o ? 0.15 : 0.035); wm.style.opacity = o.toFixed(3); wm.style.setProperty("--wm-s", (0.96 + o * 0.06).toFixed(3)); requestAnimationFrame(loop); }; loop(); }
         /* phone sensors: shake to swing, tilt to change gravity. Listen from the start. */
         if (kill.nudge && matchMedia("(pointer:coarse)").matches && !reduce) {
           let lastT = 0;
@@ -462,7 +459,7 @@
             addEventListener("touchend", ask, { once: true, passive: true });
           }
         }
-      }).catch(() => { stage.remove(); wm.remove(); flatPh.remove(); flat(); });
+      }).catch(() => { stage.remove(); flatPh.remove(); flat(); });
       /* load the 3D card after the page has painted, or on first interaction */
       let started = false; const start = () => { if (started) return; started = true; go(); };
       const idle = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 1200));

@@ -725,7 +725,7 @@ function pageProfile() {
       ${f('photo', 'Main photo', 'Image path or https link (used for previews).')}${f('photoSmall', 'Small photo', '')}
     </div></div>
     <div class="card"><div class="ct"><h3>Live preview</h3></div><div style="background:radial-gradient(400px 260px at 80% 0,rgba(23,69,143,.6),transparent),#070c1d;border-radius:14px;padding:22px;border:1px solid var(--line)">
-      <span class="pill gold">Rotaract District 3281 · Dhaka</span><div id="pvn" style="font:600 30px/1.1 'Bricolage',system-ui;margin:14px 0 6px;letter-spacing:-.02em"></div>
+      <span class="pill gold">Rotaract · Dhaka</span><div id="pvn" style="font:600 30px/1.1 'Bricolage',system-ui;margin:14px 0 6px;letter-spacing:-.02em"></div>
       <div style="color:var(--gold);font-weight:600" id="pvt"></div><div class="muted" style="margin-top:4px;font-size:13px" id="pvy"></div><p id="pvm" style="font-style:italic;color:#cdd5f3;margin:12px 0 0"></p></div></div></div>${savebar(PROFILE)}`;
   const tyHost = $('#ty');
   const drawTy = () => { tyHost.innerHTML = `<div class="chips" data-p="[]" data-t="strarr">${W.typing.map((x, i) => `<span class="chip" data-i="${i}"><span>${esc(x)}</span><button type="button" data-rm="${i}">×</button></span>`).join('')}<input placeholder="Add a word and press Enter"></div>`; };
