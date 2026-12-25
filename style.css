@@ -1794,4 +1794,26 @@ html{scroll-padding-top:90px}
 @media (prefers-reduced-motion:reduce){.rf-steps li,.rf-idea{opacity:1;transform:none}.rf-load-s li{opacity:1}}
 /* === /research-agent === */
 
-.rf-note{margin:12px 2px 0;font-size:12.5px;line-height:1.55;opacity:.7}.rf-note span{color:var(--gold,#F7B733);font-weight:700;margin-right:3px}[data-theme=light] .rf-note span{color:var(--pink,#D91B5C)}
+.rf-note{grid-column:1/-1;width:100%;margin:10px 2px 0;font-size:12.5px;line-height:1.55;opacity:.7}.rf-note span{color:var(--gold,#F7B733);font-weight:700;margin-right:3px}[data-theme=light] .rf-note span{color:var(--pink,#D91B5C)}
+
+/* === research timeline animation === */
+.rf-tl{position:relative;--cyc:11s}
+.rf-tl::before,.rf-tl::after{content:"";position:absolute;left:4%;right:4%;top:28px;height:3px;border-radius:3px;z-index:0;pointer-events:none}
+.rf-tl::before{background:color-mix(in srgb,var(--brand) 14%,transparent)}
+.rf-tl::after{right:auto;width:0;background:linear-gradient(90deg,var(--brand),#ffd56b);box-shadow:0 0 14px var(--brand);animation:rfRail var(--cyc) linear infinite}
+@keyframes rfRail{0%{width:0;opacity:1}46%{width:92%;opacity:1}88%{width:92%;opacity:1}96%,100%{width:92%;opacity:0}}
+.rf-tl li{z-index:1;opacity:1!important;transform:none;animation:rfLit var(--cyc) ease infinite;animation-delay:calc(var(--i) * .9s)!important}
+.rf-tl li b{transition:none;animation:rfNum var(--cyc) ease infinite;animation-delay:calc(var(--i) * .9s)}
+@keyframes rfLit{0%,4%{border-color:var(--line);box-shadow:none;transform:none}9%{border-color:color-mix(in srgb,var(--brand) 70%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--brand) 30%,transparent),0 14px 34px color-mix(in srgb,var(--brand) 22%,transparent);transform:translateY(-4px) scale(1.03)}14%,72%{border-color:color-mix(in srgb,var(--brand) 45%,transparent);box-shadow:0 8px 24px color-mix(in srgb,var(--brand) 12%,transparent);transform:none}82%,100%{border-color:var(--line);box-shadow:none}}
+@keyframes rfNum{0%,4%{background:color-mix(in srgb,var(--brand) 16%,transparent);color:var(--brand);transform:none}9%{background:var(--brand);color:var(--on-brand);transform:scale(1.25)}14%,72%{background:var(--brand);color:var(--on-brand);transform:none}82%,100%{background:color-mix(in srgb,var(--brand) 16%,transparent);color:var(--brand)}}
+.rf-tl li.rf-bulb{animation-name:rfBulbCard}
+@keyframes rfBulbCard{0%,4%{border-color:var(--line);box-shadow:none;transform:none}9%{border-color:#ffd56b;box-shadow:0 0 0 2px rgba(255,213,107,.35),0 0 50px rgba(255,213,107,.45);transform:translateY(-6px) scale(1.05)}16%,70%{border-color:color-mix(in srgb,var(--brand) 60%,transparent);box-shadow:0 0 30px color-mix(in srgb,var(--brand) 30%,transparent);transform:none}82%,100%{border-color:var(--line);box-shadow:none}}
+.rf-bulb .bulb{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#6b7390;animation:rfBulb var(--cyc) ease infinite;animation-delay:calc(var(--i) * .9s)}
+.rf-bulb .bulb svg{width:24px;height:24px;position:relative;z-index:1}
+@keyframes rfBulb{0%,4%{color:#6b7390;background:transparent;transform:scale(.8);filter:none}8%{transform:scale(1.45) rotate(-8deg)}11%{transform:scale(.95) rotate(4deg)}14%,72%{color:#141006;background:#ffd56b;transform:scale(1);filter:drop-shadow(0 0 10px #ffd56b)}82%,100%{color:#6b7390;background:transparent;transform:scale(.8);filter:none}}
+.rf-bulb .rays{position:absolute;inset:-10px;border-radius:50%;background:repeating-conic-gradient(#ffd56b 0 6deg,transparent 6deg 30deg);-webkit-mask:radial-gradient(circle,transparent 52%,#000 54%,#000 70%,transparent 72%);mask:radial-gradient(circle,transparent 52%,#000 54%,#000 70%,transparent 72%);opacity:0;animation:rfRays var(--cyc) ease-out infinite;animation-delay:calc(var(--i) * .9s)}
+@keyframes rfRays{0%,6%{opacity:0;transform:scale(.6) rotate(0)}9%{opacity:1;transform:scale(1.05) rotate(10deg)}20%{opacity:0;transform:scale(1.5) rotate(25deg)}100%{opacity:0}}
+.rf-bulb strong{display:block;color:#ffd56b;font-size:15px}[data-theme=light] .rf-bulb strong{color:var(--brand)}
+@media (max-width:1100px){.rf-tl::before,.rf-tl::after{display:none}}
+@media (prefers-reduced-motion:reduce){.rf-tl::after,.rf-tl li,.rf-tl li b,.rf-bulb .bulb,.rf-bulb .rays{animation:none!important}.rf-tl::after{width:92%}.rf-bulb .bulb{color:#141006;background:#ffd56b}}
+.rf-tl li{background:linear-gradient(var(--card),var(--card)),var(--bg,#060A18)}

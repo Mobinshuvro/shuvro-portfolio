@@ -421,8 +421,8 @@ w("projects.html", head("Projects & Play: White Bridge Game | Mobin Shuvro",
   + page_head("Projects &amp; play", 'Things I <span class="it">build</span>', "A game to play, and the work behind the businesses and the community projects.")
   + f"""<section class="section rf" style="padding-top:10px" id="research-finder" aria-labelledby="rfTitle"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Free tool</span><h2 class="h-sec" id="rfTitle" style="font-size:clamp(28px,3.6vw,42px)">Research topic <span class="it">finder</span></h2><p class="rf-lead">Stuck on a thesis or paper topic? Describe what you need and get exact, gap-based research titles in seconds.</p></div></div>
-<ol class="rf-steps" aria-label="How a good research topic is found">
-<li><b>1</b><span>Pick one broad area</span></li><li><b>2</b><span>Narrow to a specific topic</span></li><li><b>3</b><span>Read about it</span></li><li><b>4</b><span>Read the literature</span></li><li><b>5</b><span>Find the gap or loophole</span></li><li class="hot"><b>6</b><span>That gap is your topic: not done, or not done in depth</span></li>
+<ol class="rf-steps rf-tl" aria-label="How a good research topic is found">
+<li style="--i:0"><b>1</b><span>Pick one broad area</span></li><li style="--i:1"><b>2</b><span>Narrow to a specific topic</span></li><li style="--i:2"><b>3</b><span>Read about it</span></li><li style="--i:3"><b>4</b><span>Read the literature</span></li><li style="--i:4"><b>5</b><span>Find the gap or loophole</span></li><li class="hot rf-bulb" style="--i:5"><i class="bulb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><em class="rays"></em></i><span><strong>Found it!</strong> That gap is your topic. Here are 3 to 5 titles to pick from.</span></li>
 </ol>
 <div class="rf-grid">
 <form class="rf-form card" id="rfForm" novalidate>
