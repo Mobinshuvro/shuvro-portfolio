@@ -355,6 +355,10 @@ window.SITE = {
     { n: "Spark 2025, Annual Rotaract Conference", logo: "spark-2025", y: "28 Feb 2025" }
   ],
 
+  speakingPhotos: [
+    { img: "/img/speaking/podium", cap: "Speaking at a Rotaract Club of Dhaka Dynamic event", text: "Behind the podium is where my Rotaract work becomes a conversation. Hosting, leading sessions and sharing what our club has learned is the part I enjoy most." }
+  ],
+
   speaking: {
     past: [
       { t: "Ecclesia, Club Installation & Charter Day", role: "Host", y: "2023" },
