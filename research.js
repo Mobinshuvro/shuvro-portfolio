@@ -6,11 +6,51 @@
   var gs = function (k) { return 'https://scholar.google.com/scholar?q=' + encodeURIComponent(k); };
   var COPY = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
 
-  function loading() {
-    var steps = ['Picking the broad area', 'Narrowing to a topic', 'Scanning what is already studied', 'Hunting for the gap', 'Writing exact titles'];
-    out.innerHTML = '<div class="rf-load card" role="status"><div class="rf-orb" aria-hidden="true"></div><p class="rf-load-t">Finding your research gap…</p><ol class="rf-load-s">' +
-      steps.map(function (s, i) { return '<li style="--d:' + (i * 1.6) + 's">' + s + '</li>'; }).join('') + '</ol>' +
-      '<div class="rf-skel" aria-hidden="true"><i></i><i></i><i></i></div></div>';
+  var timers = [];
+  function clearT() { timers.forEach(clearTimeout); timers = []; }
+  // Staged "research" loader: runs for at least `ms`, narrating each stage with the user's own inputs.
+  function loading(body, ms) {
+    clearT();
+    var F = String(body.field || 'your field').trim().slice(0, 60), A = String(body.interest || '').trim().slice(0, 60),
+      C = String(body.country || body.context || '').trim().slice(0, 40), L = String(body.level || 'project').replace("'", '’');
+    var lines = [
+      'Reading your brief: a ' + L + ' in ' + F,
+      'Mapping the main branches of ' + F,
+      A ? 'Narrowing in on ' + A : 'Narrowing to the most promising sub-topics',
+      'Building Google Scholar search angles for ' + F,
+      'Weighing what recent studies already cover',
+      'Comparing the methods and samples used so far',
+      C ? 'Finding the gap in the ' + C + ' context' : 'Finding the gap that fits your context',
+      'Testing each gap: brand new, or not done in depth?',
+      'Checking what is feasible for a ' + L,
+      'Writing exact titles and ranking the best one'
+    ];
+    out.innerHTML = '<div class="rf-load card" role="status" aria-live="polite"><div class="rl-top"><div class="rl-radar" aria-hidden="true"><i></i><i></i><i></i><b></b></div>' +
+      '<div class="rl-head"><p class="rl-kick">Researching</p><p class="rl-now" id="rlNow">' + esc(lines[0]) + '</p>' +
+      '<div class="rl-bar"><i id="rlBar"></i></div><p class="rl-meta"><span id="rlPct">0%</span><span id="rlEta"></span></p></div></div>' +
+      '<ol class="rl-log">' + lines.map(function (l, i) { return '<li id="rl' + i + '"><span class="rl-ic" aria-hidden="true"></span>' + esc(l) + '</li>'; }).join('') + '</ol></div>';
+    var t0 = performance.now(), bar = document.getElementById('rlBar'), pct = document.getElementById('rlPct'), eta = document.getElementById('rlEta'), now = document.getElementById('rlNow');
+    lines.forEach(function (l, i) {
+      timers.push(setTimeout(function () {
+        var li = document.getElementById('rl' + i); if (!li) return;
+        if (i) { var prev = document.getElementById('rl' + (i - 1)); prev && prev.classList.replace('on', 'ok'); }
+        li.classList.add('on'); now.textContent = l; now.classList.remove('swap'); void now.offsetWidth; now.classList.add('swap');
+      }, i * ms / lines.length));
+    });
+    (function tick() {
+      if (!document.getElementById('rlBar')) return;
+      var f = Math.min(1, (performance.now() - t0) / ms), p = Math.round(f * 96);
+      bar.style.width = p + '%'; pct.textContent = p + '%'; eta.textContent = f < 1 ? 'about ' + Math.max(1, Math.ceil((ms - (performance.now() - t0)) / 1000)) + 's left' : 'almost there';
+      if (f < 1) timers.push(setTimeout(tick, 200));
+    })();
+  }
+  function finishLoad(cb) {
+    clearT();
+    var box = out.querySelector('.rf-load'); if (!box) return cb();
+    box.querySelectorAll('.rl-log li').forEach(function (li) { li.classList.remove('on'); li.classList.add('ok'); });
+    var bar = document.getElementById('rlBar'); if (bar) bar.style.width = '100%'; var p = document.getElementById('rlPct'); if (p) p.textContent = '100%';
+    box.classList.add('found'); var n = document.getElementById('rlNow'); if (n) n.textContent = 'Found it! Here are your best topics.';
+    timers.push(setTimeout(cb, 1300));
   }
   function message(kind, title, text) {
     out.innerHTML = '<div class="rf-msg card rf-' + kind + '" role="alert"><span class="rf-msg-ic" aria-hidden="true">' + (kind === 'off' ? '⏻' : '!') + '</span><div><h3>' + esc(title) + '</h3><p>' + esc(text) + '</p></div></div>';
@@ -46,15 +86,19 @@
     form.field.removeAttribute('aria-invalid');
     if (more) body.avoid = seen.slice(-15); else seen = [];
     btn.disabled = true; btn.classList.add('busy'); var mb = document.getElementById('rfMore'); if (mb) mb.disabled = true;
-    loading();
+    var ms = (more ? 18 : 24) * 1000 + Math.random() * 14000, t0 = Date.now();
+    loading(body, ms);
+    var wait = function (min) { return new Promise(function (r) { setTimeout(r, Math.max(0, min - (Date.now() - t0))); }); };
     fetch('/api/research', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { s: r.status, j: j }; }); })
+      .then(function (x) { return wait(x.s === 200 ? ms : 2500).then(function () { return x; }); })
       .then(function (x) {
-        if (x.s === 200 && x.j.ideas) { last = x.j; x.j.ideas.forEach(function (i) { seen.push(i.title); }); render(x.j, more); }
-        else if (x.s === 503 && x.j.code === 'not_configured') message('off', 'Almost ready', x.j.error || 'The research tool is not switched on yet.');
+        if (x.s === 200 && x.j.ideas) { last = x.j; x.j.ideas.forEach(function (i) { seen.push(i.title); }); finishLoad(function () { render(x.j, more); }); return; }
+        clearT();
+        if (x.s === 503 && x.j.code === 'not_configured') message('off', 'Almost ready', x.j.error || 'The research tool is not switched on yet.');
         else message('err', 'Hmm, that did not work', x.j.error || 'Please try again in a moment.');
       })
-      .catch(function () { message('err', 'You seem to be offline', 'Check your connection and try again.'); })
+      .catch(function () { clearT(); message('err', 'You seem to be offline', 'Check your connection and try again.'); })
       .then(function () { btn.disabled = false; btn.classList.remove('busy'); });
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); send(false); });
