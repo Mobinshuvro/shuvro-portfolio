@@ -173,6 +173,13 @@
     experience: () => S.experience.map((x) => `<div class="xp"><div class="when">${esc(x.when)}${x.logo ? `<img class="xp-logo" src="${window.li(x.logo)}" alt="${esc(x.at)} logo" width="54" height="54" loading="lazy">` : ""}</div><div><h3>${esc(x.role)}</h3><div class="at">${x.link ? `<a href="${x.link}" target="_blank" rel="noopener">${esc(x.at)} ↗</a>` : esc(x.at)}</div><ul>${x.pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div></div>`).join(""),
     education: () => S.education.map((x) => `<div class="xp"><div class="when">${esc(x.when)}${x.logo ? `<img class="xp-logo" src="${window.li(x.logo)}" alt="${esc(x.at)} logo" width="54" height="54" loading="lazy">` : ""}</div><div><h3>${esc(x.role)}</h3><div class="at">${esc(x.at)}</div></div></div>`).join(""),
     skills: () => Object.entries(S.skills).map(([k, v]) => `<div class="card no-stripe reveal"><div class="card-body"><h3>${esc(k)}</h3><div class="skills">${v.map((s) => `<span>${esc(s)}</span>`).join("")}</div></div></div>`).join(""),
+    speakingPhotos: () => { const P = (S.speakingPhotos || []).filter((x) => x && x.img); if (!P.length) return "";
+      const src = (n, w) => /\.(webp|jpe?g|png|avif|gif)(\?|$)/i.test(n) || /^https?:/.test(n) ? n : `${n}-${w}.webp`;
+      const wave = `<span class="spk-wave" aria-hidden="true">${"<i></i>".repeat(9)}</span>`;
+      const card = (x, i) => { const main = i === 0;
+        return `<figure class="spk-item${main ? " spk-main" : " spk-side"} reveal"><div class="spk-frame spk-tilt"><div class="spk-ph"><img src="${src(x.img, main ? 800 : 600)}" srcset="${src(x.img, 600)} 600w, ${src(x.img, 800)} 800w" sizes="${main ? "(max-width:860px) 92vw, 520px" : "(max-width:860px) 92vw, 300px"}" alt="${esc(x.alt || x.cap || "Mobin Shuvro speaking")}" width="800" height="800" ${main ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span class="spk-glare" aria-hidden="true"></span></div><span class="spk-mic" aria-hidden="true">${I.mic}</span>${main ? wave : ""}</div>
+          <figcaption class="spk-txt">${main ? `<span class="eyebrow">On the mic</span>` : ""}<h3 class="spk-cap">${esc(x.cap || "")}</h3>${x.text ? `<p>${esc(x.text)}</p>` : ""}${main ? `<div class="spk-cta"><a class="btn btn-primary" href="/contact">Invite me to speak <span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="#past-talks">See past talks</a><a class="btn btn-ghost" href="#upcoming">What's next</a></div>` : ""}</figcaption></figure>`; };
+      return `<div class="spk-feat n${Math.min(P.length, 3)}">${P.slice(0, 3).map(card).join("")}</div>`; },
     speakingPast: () => S.speaking.past.map((s) => `<article class="card cause reveal"><div class="ico">${I.mic}</div><h3>${esc(s.t)}</h3><p>${esc(s.role)}${s.y ? " · " + esc(s.y) : ""}</p></article>`).join(""),
     speakingUp: () => S.speaking.upcoming.length ? S.speaking.upcoming.map((s) => `<article class="card cause"><h3>${esc(s.t)}</h3><p>${esc(s.when)}</p></article>`).join("")
       : `<article class="card cause"><span class="soon">Coming soon</span><h3>No public events announced yet</h3><p>Want me at yours? Send an invite below.</p></article>`
@@ -186,6 +193,10 @@
   window.postCard = postCard;
 
   $$("[data-render]").forEach((el) => { const f = R[el.dataset.render]; if (f) el.innerHTML = f(el); });
+  if (matchMedia("(hover:hover) and (pointer:fine)").matches && !matchMedia("(prefers-reduced-motion:reduce)").matches) $$(".spk-tilt").forEach((t) => {
+    t.addEventListener("pointermove", (e) => { const b = t.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
+      t.style.setProperty("--rx", (-y * 9).toFixed(2) + "deg"); t.style.setProperty("--ry", (x * 11).toFixed(2) + "deg"); t.style.setProperty("--gx", (x + .5) * 100 + "%"); t.style.setProperty("--gy", (y + .5) * 100 + "%"); t.classList.add("on"); });
+    t.addEventListener("pointerleave", () => { t.classList.remove("on"); t.style.setProperty("--rx", "0deg"); t.style.setProperty("--ry", "0deg"); }); });
   window.__R = R;
 
   /* Volunteer list with filters */

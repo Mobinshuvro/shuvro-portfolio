@@ -269,12 +269,13 @@ w("gallery.html", head("Rotaract Photo Gallery, Dhaka | Mobin Shuvro",
 w("speaking.html", head("Speaking, Events & Media | Mobin Shuvro",
     "Events Mobin Shuvro has hosted and attended: Rotasia 2023 (Co-ordinator), Delight, RYLA 2024, Spark 2025 and more. Invite him to speak at your event.", "/speaking", [crumbs("Speaking & Events", "/speaking"), webpage("Speaking & Events", "/speaking", "Events Mobin Shuvro has hosted and attended: Rotasia 2023 (Co-ordinator), Delight, RYLA 2024, Spark 2025 and more. Invite him to speak at your event.", "WebPage")])
   + page_head("Speaking &amp; media", 'On stage, <span class="it">on record</span>', "Events I've hosted, sessions I've led, and where Rotary press has featured my work.")
-  + f"""<section class="section" style="padding-top:10px"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Past events</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">Hosted &amp; <span class="it">led</span></h2></div>
+  + f"""<section class="section spk-sec" style="padding-top:10px"><div class="wrap" data-render="speakingPhotos"></div></section>
+<section class="section" id="past-talks" style="padding-top:10px"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Past events</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">Hosted &amp; <span class="it">led</span></h2></div>
 <a class="btn btn-primary" href="mailto:{EMAIL}?subject=Speaking%20invitation">Invite me {ARROW}</a></div>
 <div class="grid g-4" data-render="speakingPast"></div></div></section>
-<section class="section alt"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Upcoming</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">What's <span class="it">next</span></h2></div></div>
+<section class="section alt" id="upcoming"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Upcoming</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">What's <span class="it">next</span></h2></div></div>
 <div class="grid g-2" data-render="speakingUp"></div></div></section>
-<section class="section"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Featured posts</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">From the <span class="it">feed</span></h2></div></div>
+<section class="section" id="featured-posts"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Featured posts</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">From the <span class="it">feed</span></h2></div></div>
 <div class="grid g-3" data-render="media"></div></div></section>
 <section class="section"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Conferences &amp; programs</span><h2 class="h-sec" style="font-size:clamp(28px,3.6vw,42px)">Where I've <span class="it">shown up</span></h2></div></div>
 <div class="grid g-4" data-render="events"></div></div></section>

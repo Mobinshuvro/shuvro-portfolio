@@ -40,7 +40,7 @@ async function bundle() {
 // A post is public when not hidden and its publish time (Dhaka) has passed.
 const live = (p) => !p.hidden && (!p.publishAt || new Date(p.publishAt + '+06:00').getTime() <= Date.now());
 // Site keys the admin may override, and a deep cleaner for their values.
-const SITE_KEYS = ['name','short','title','mission','email','photo','photoSmall','typing','socials','club','rotaPhotos','stats','roles','ventures','timeline','sdgWork','projects','volunteer','causes','awards','certificates','albums','gallery','testimonials','media','partners','events','speaking','experience','education','skills','personal'];
+const SITE_KEYS = ['name','short','title','mission','email','photo','photoSmall','typing','socials','club','rotaPhotos','stats','roles','ventures','timeline','sdgWork','projects','volunteer','causes','awards','certificates','albums','gallery','testimonials','media','partners','events','speaking','speakingPhotos','experience','education','skills','personal'];
 function cleanVal(v, d) {
   if (d > 6) return null;
   if (typeof v === 'string') return str(v, 4000).replace(/<\s*\/?\s*(script|style|iframe|object|embed)[^>]*>/gi, '').replace(/\son\w+\s*=/gi, ' data-x=').replace(/javascript:/gi, '');
