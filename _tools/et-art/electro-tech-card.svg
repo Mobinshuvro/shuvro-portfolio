@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1d44"/><stop offset=".55" stop-color="#0a1633"/><stop offset="1" stop-color="#070f24"/></linearGradient>
+<radialGradient id="glow" cx=".26" cy=".5" r=".45"><stop offset="0" stop-color="#2a5fc0" stop-opacity=".45"/><stop offset="1" stop-color="#2a5fc0" stop-opacity="0"/></radialGradient>
+<radialGradient id="gold" cx=".82" cy=".15" r=".4"><stop offset="0" stop-color="#F7B733" stop-opacity=".22"/><stop offset="1" stop-color="#F7B733" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#6f93d6" stroke-opacity=".07"/></pattern>
+<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#F7B733" stop-opacity="0"/><stop offset=".5" stop-color="#F7B733"/><stop offset="1" stop-color="#F7B733" stop-opacity="0"/></linearGradient>
+<linearGradient id="fade" x1="0" x2="1"><stop offset=".55" stop-color="#0a1633" stop-opacity="0"/><stop offset="1" stop-color="#0a1633" stop-opacity=".0"/></linearGradient>
+</defs>
+<rect width="1200" height="420" fill="url(#bg)"/><rect width="1200" height="420" fill="url(#grid)"/>
+<rect width="1200" height="420" fill="url(#glow)"/><rect width="1200" height="420" fill="url(#gold)"/>
+<g fill="none" stroke-linecap="round">
+<path d="M770 380 C800 330 860 320 900 300 S980 280 1010 300 1060 340 1200 330" stroke="#F7B733" stroke-opacity=".55" stroke-width="5"/>
+<path d="M760 400 C800 350 870 345 915 322 S990 305 1020 325 1070 360 1200 352" stroke="#4DA3FF" stroke-opacity=".45" stroke-width="5"/>
+<path d="M850 118 V70 H1180" stroke="#6f93d6" stroke-opacity=".3" stroke-width="2"/>
+<path d="M1100 118 L1100 90 L1140 90" stroke="#6f93d6" stroke-opacity=".3" stroke-width="2"/>
+<circle cx="1180" cy="70" r="5" fill="#F7B733" fill-opacity=".8" stroke="none"/>
+</g>
+<rect x="808" y="104" width="334" height="178" rx="16" fill="none" stroke="#6f93d6" stroke-opacity=".35" stroke-width="2"/>
+<g transform="translate(820 118)"><rect width="52" height="150" rx="7" fill="#0f2350" stroke="#3d6fc4" stroke-opacity=".55" stroke-width="2"/><rect x="8" y="10" width="36" height="16" rx="3" fill="none" stroke="#3d6fc4" stroke-opacity=".5"/><rect x="16" y="56" width="20" height="38" rx="4" fill="#15306a" stroke="#F7B733" stroke-opacity=".75" stroke-width="2"/><rect x="19" y="74" width="14" height="16" rx="2" fill="#F7B733" fill-opacity=".9"/><circle cx="26" cy="124" r="6" fill="none" stroke="#3d6fc4" stroke-opacity=".5" stroke-width="2"/></g><g transform="translate(882 118)"><rect width="52" height="150" rx="7" fill="#0f2350" stroke="#3d6fc4" stroke-opacity=".55" stroke-width="2"/><rect x="8" y="10" width="36" height="16" rx="3" fill="none" stroke="#3d6fc4" stroke-opacity=".5"/><rect x="16" y="56" width="20" height="38" rx="4" fill="#15306a" stroke="#F7B733" stroke-opacity=".75" stroke-width="2"/><rect x="19" y="60" width="14" height="16" rx="2" fill="#F7B733" fill-opacity=".9"/><circle cx="26" cy="124" r="6" fill="none" stroke="#3d6fc4" stroke-opacity=".5" stroke-width="2"/></g><g transform="translate(944 118)"><rect width="52" height="150" rx="7" fill="#0f2350" stroke="#3d6fc4" stroke-opacity=".55" stroke-width="2"/><rect x="8" y="10" width="36" height="16" rx="3" fill="none" stroke="#3d6fc4" stroke-opacity=".5"/><rect x="16" y="56" width="20" height="38" rx="4" fill="#15306a" stroke="#F7B733" stroke-opacity=".75" stroke-width="2"/><rect x="19" y="74" width="14" height="16" rx="2" fill="#F7B733" fill-opacity=".9"/><circle cx="26" cy="124" r="6" fill="none" stroke="#3d6fc4" stroke-opacity=".5" stroke-width="2"/></g><g transform="translate(1006 118)"><rect width="52" height="150" rx="7" fill="#0f2350" stroke="#3d6fc4" stroke-opacity=".55" stroke-width="2"/><rect x="8" y="10" width="36" height="16" rx="3" fill="none" stroke="#3d6fc4" stroke-opacity=".5"/><rect x="16" y="56" width="20" height="38" rx="4" fill="#15306a" stroke="#F7B733" stroke-opacity=".75" stroke-width="2"/><rect x="19" y="60" width="14" height="16" rx="2" fill="#F7B733" fill-opacity=".9"/><circle cx="26" cy="124" r="6" fill="none" stroke="#3d6fc4" stroke-opacity=".5" stroke-width="2"/></g><g transform="translate(1068 118)"><rect width="52" height="150" rx="7" fill="#0f2350" stroke="#3d6fc4" stroke-opacity=".55" stroke-width="2"/><rect x="8" y="10" width="36" height="16" rx="3" fill="none" stroke="#3d6fc4" stroke-opacity=".5"/><rect x="16" y="56" width="20" height="38" rx="4" fill="#15306a" stroke="#F7B733" stroke-opacity=".75" stroke-width="2"/><rect x="19" y="74" width="14" height="16" rx="2" fill="#F7B733" fill-opacity=".9"/><circle cx="26" cy="124" r="6" fill="none" stroke="#3d6fc4" stroke-opacity=".5" stroke-width="2"/></g>
+<path d="M1150 180 l-18 34 h14 l-8 30 24 -40 h-14 l10 -24 z" fill="#F7B733"/>
+<g transform="translate(60 92) scale(.86)"><defs>
+<linearGradient id="Larc" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="250"><stop offset="0" stop-color="#1b3f9e"/><stop offset=".5" stop-color="#4a98f5"/><stop offset="1" stop-color="#1b3f9e"/></linearGradient>
+<radialGradient id="Lcap" cx=".35" cy=".7" r=".9"><stop offset="0" stop-color="#2f86e6"/><stop offset=".6" stop-color="#0d2f82"/><stop offset="1" stop-color="#0a1a52"/></radialGradient>
+<linearGradient id="Lblade" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#c8213a"/><stop offset=".35" stop-color="#f08a2c"/><stop offset=".6" stop-color="#e2462e"/><stop offset="1" stop-color="#b3182f"/></linearGradient>
+<linearGradient id="Ltx" gradientUnits="userSpaceOnUse" x1="0" y1="108" x2="0" y2="208"><stop offset="0" stop-color="#0a1447"/><stop offset=".5" stop-color="#1a56bd"/><stop offset="1" stop-color="#0a1447"/></linearGradient>
+</defs>
+<path d="M208 44 C120 18 30 62 24 145 C18 228 110 278 212 246 C125 262 58 214 62 148 C66 84 130 40 208 44 Z" fill="url(#Larc)"/>
+<path d="M90 137 C92 100 125 80 160 82 C178 83 192 88 200 96 C165 104 128 118 90 137 Z" fill="url(#Lcap)"/>
+<path d="M112 178 C160 150 220 118 274 100 L276 106 C250 122 232 140 222 160 C206 188 160 196 112 178 Z" fill="url(#Lblade)"/>
+<text x="238" y="206" font-family="Poppins" font-weight="600" font-size="136" letter-spacing="-3" fill="#F4F6FB" textLength="530" lengthAdjust="spacingAndGlyphs">electro</text>
+<text x="396" y="258" font-family="DejaVu Sans Mono" font-size="38" fill="#C9D3E6" textLength="344" lengthAdjust="spacing">Tech Inc</text></g>
+<rect x="72" y="344" width="200" height="3" fill="url(#gl)"/>
+<text x="72" y="380" font-family="Poppins" font-weight="500" font-size="19" letter-spacing="3.2" fill="#F7B733">ELECTRICAL &amp; ELECTRONICS SUPPLY</text>
+</svg>
