@@ -433,6 +433,7 @@ w("projects.html", head("Projects & Play: White Bridge Game | Mobin Shuvro",
 <label class="rf-f full"><span>Country or context</span><input name="country" maxlength="80" autocomplete="off" placeholder="e.g. Bangladesh, Dhaka SMEs"></label>
 <label class="rf-f full"><span>Notes</span><textarea name="notes" maxlength="600" rows="3" placeholder="Data you can access, time you have, supervisor wishes…"></textarea></label>
 <button class="btn btn-primary rf-go" id="rfGo" type="submit"><span>Find my topic</span> {ARROW}</button>
+<p class="rf-note"><span aria-hidden="true">*</span> This tool uses multimodal LLM APIs to research and pick the strongest ideas. Every suggestion is a starting point, so check it against the latest papers before you commit to it.</p>
 </form>
 <div class="rf-out" id="rfOut" aria-live="polite"><div class="rf-empty card"><div class="rf-empty-ic" aria-hidden="true">🔭</div><h3>Your ideas land here</h3><p>You get an <b>area → topic → gap</b> breakdown and 3 to 5 exact titles, with the gap each fills, a method, keywords and a best pick.</p></div></div>
 </div></div></section>
