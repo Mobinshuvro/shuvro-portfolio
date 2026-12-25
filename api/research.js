@@ -1,5 +1,5 @@
 // Research Topic Finder. POST {field, interest, level, country, method, notes, avoid?} -> research topic ideas from xAI Grok.
-// Env: XAI_API_KEY (required), XAI_MODEL (optional, default grok-4.7).
+// Env: GROQ_API_KEY (Groq, free tier) or XAI_API_KEY (xAI Grok). Optional GROQ_MODEL / XAI_MODEL.
 const R = require('./_redis.js');
 
 const LEVELS = ['Undergraduate thesis', "Master's thesis", 'PhD', 'Journal paper', 'Class project'];
@@ -71,7 +71,9 @@ function sanitize(raw) {
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'Method not allowed' }); }
-  const key = process.env.XAI_API_KEY;
+  const groq = !!process.env.GROQ_API_KEY, key = process.env.GROQ_API_KEY || process.env.XAI_API_KEY;
+  const url = groq ? 'https://api.groq.com/openai/v1/chat/completions' : 'https://api.x.ai/v1/chat/completions';
+  const models = groq ? [process.env.GROQ_MODEL, 'openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3.8-27b'].filter(Boolean) : [process.env.XAI_MODEL || 'grok-4.7'];
   if (!key) return res.status(503).json({ error: 'The research tool is not switched on yet.', code: 'not_configured' });
   const q = validate(parseBody(req));
   if (q.error) return res.status(400).json({ error: q.error });
@@ -81,17 +83,16 @@ module.exports = async (req, res) => {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   try {
-    const r = await fetch('https://api.x.ai/v1/chat/completions', {
-      method: 'POST', signal: ctrl.signal,
-      headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: process.env.XAI_MODEL || 'grok-4.7',
-        messages: buildMessages(q),
-        response_format: { type: 'json_object' },
-        temperature: q.avoid.length ? 0.9 : 0.7,
-        max_tokens: 2500
-      })
-    });
+    let r;
+    for (const model of models) { // try the next model if one is retired or unavailable
+      r = await fetch(url, {
+        method: 'POST', signal: ctrl.signal,
+        headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model, messages: buildMessages(q), response_format: { type: 'json_object' }, temperature: q.avoid.length ? 0.9 : 0.7, max_tokens: 4000 })
+      });
+      if (r.ok || ![400, 404].includes(r.status)) break;
+      console.error('model failed', model, r.status);
+    }
     if (!r.ok) {
       console.error('xai status', r.status);
       if (r.status === 429) return res.status(503).json({ error: 'The idea engine is busy right now. Please try again in a minute.' });
