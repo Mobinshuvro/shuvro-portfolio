@@ -431,6 +431,24 @@ w("projects.html", head("Projects & Play: White Bridge Game | Mobin Shuvro",
 <a class="card proj-card reveal" href="/about#ventures"><div class="pj-img"><img src="/img/work/electro-tech-brands-600.webp" alt="Brands supplied by Electro Tech Inc" loading="lazy" width="600" height="400"></div><span class="pill">Business</span><h3>Electro Tech Inc</h3><p>Founder and CEO of an electrical supply and solutions company in Mirpur-10, Dhaka, sourcing from trusted brands for industrial clients.</p></a>
 <a class="card proj-card reveal" href="/volunteer"><div class="pj-img"><img src="/img/gallery/polio-rally-2026-600.webp" alt="World Polio Day rally 2026" loading="lazy" width="600" height="400"></div><span class="pill">Community</span><h3>Community case studies</h3><p>50+ Rotaract projects: health camps, rallies, education support and winter relief, each with the problem, the action and the result.</p></a>
 </div></div></section>
+<section class="section rf" id="research-finder" aria-labelledby="rfTitle"><div class="wrap">
+<div class="sec-head"><div><span class="eyebrow">Free tool</span><h2 class="h-sec" id="rfTitle" style="font-size:clamp(28px,3.6vw,42px)">Research topic <span class="it">finder</span></h2><p class="rf-lead">Stuck on a thesis or paper topic? Describe what you need and get exact, gap-based research titles in seconds.</p></div></div>
+<ol class="rf-steps" aria-label="How a good research topic is found">
+<li><b>1</b><span>Pick one broad area</span></li><li><b>2</b><span>Narrow to a specific topic</span></li><li><b>3</b><span>Read about it</span></li><li><b>4</b><span>Read the literature</span></li><li><b>5</b><span>Find the gap or loophole</span></li><li class="hot"><b>6</b><span>That gap is your topic: not done, or not done in depth</span></li>
+</ol>
+<div class="rf-grid">
+<form class="rf-form card" id="rfForm" novalidate>
+<label class="rf-f full"><span>Field or broad area <em>*</em></span><input name="field" required maxlength="120" autocomplete="off" placeholder="e.g. Electrical engineering, Marketing, Public health"></label>
+<label class="rf-f full"><span>Interest or specific angle</span><input name="interest" maxlength="200" autocomplete="off" placeholder="e.g. rooftop solar in garment factories"></label>
+<label class="rf-f"><span>Level</span><select name="level"><option>Undergraduate thesis</option><option selected>Master&#39;s thesis</option><option>PhD</option><option>Journal paper</option><option>Class project</option></select></label>
+<label class="rf-f"><span>Method preference</span><select name="method"><option value="any">Any</option><option value="qualitative">Qualitative</option><option value="quantitative">Quantitative</option><option value="mixed">Mixed</option><option value="review">Review</option></select></label>
+<label class="rf-f full"><span>Country or context</span><input name="country" maxlength="80" autocomplete="off" placeholder="e.g. Bangladesh, Dhaka SMEs"></label>
+<label class="rf-f full"><span>Notes</span><textarea name="notes" maxlength="600" rows="3" placeholder="Data you can access, time you have, supervisor wishes…"></textarea></label>
+<button class="btn btn-primary rf-go" id="rfGo" type="submit"><span>Find my topic</span> {ARROW}</button>
+</form>
+<div class="rf-out" id="rfOut" aria-live="polite"><div class="rf-empty card"><div class="rf-empty-ic" aria-hidden="true">🔭</div><h3>Your ideas land here</h3><p>You get an <b>area → topic → gap</b> breakdown and 3 to 5 exact titles, with the gap each fills, a method, keywords and a best pick.</p></div></div>
+</div></div></section>
+<script src="/research.js?v={VER}" defer></script>
 <script>fetch('/api/scores').then(function(r){{return r.json()}}).then(function(j){{var t=(j.top||[]).slice(0,5),el=document.getElementById('pcTop');el.innerHTML=t.length?t.map(function(x,i){{return '<li><span>'+String(x.n).replace(/[<>&]/g,'')+'</span><b>'+x.s.toLocaleString('en-US')+'</b></li>'}}).join(''):'<li class="muted">No scores yet. Be the first!</li>'}}).catch(function(){{document.getElementById('pcTop').innerHTML='<li class="muted">Play to set the first score.</li>'}})</script>""" + foot())
 
 # ---------------- sitemap / robots ----------------
