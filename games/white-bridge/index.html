@@ -16,7 +16,7 @@
 <link rel="icon" href="/img/favicon-32.png?v=2" type="image/png">
 <link rel="preload" href="/fonts/bricolage-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="/vendor/three.module.min.js">
-<link rel="stylesheet" href="/games/white-bridge/game.css?v=2">
+<link rel="stylesheet" href="/games/white-bridge/game.css?v=3">
 </head>
 <body>
 <div id="stage"></div>
@@ -35,7 +35,7 @@
   </div>
   <div class="hud-right">
     <span class="chip" title="Rotary wheels"><i class="ic-wheel"></i><b id="wheels">0</b></span>
-    <span class="chip" title="Ammo"><i class="ic-bolt"></i><b id="ammo">12</b></span>
+    <span class="chip" title="Unlimited bolts"><i class="ic-bolt"></i><b id="ammo">∞</b></span>
     <span class="chip sdg-chip" title="SDGs collected this run"><i class="ic-sdg"></i><b id="sdgs">0/17</b></span>
     <button id="pauseBtn" class="icon-btn" aria-label="Pause">II</button>
     <button id="soundBtn" class="icon-btn" aria-label="Sound settings">♪</button>
@@ -47,6 +47,7 @@
 <div class="sdg-strip" id="sdgStrip" aria-hidden="true"></div>
 <div class="hit-flash" id="hitFlash"></div>
 <div class="banner" id="banner" aria-live="polite"></div>
+<div class="boss-intro" id="bossIntro" hidden aria-live="assertive"></div>
 <div id="pops" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -57,9 +58,10 @@
 
 <section class="screen" id="menu">
   <div class="menu-top">
-    <p class="kicker">A Mobin Shuvro game</p>
+    <p class="kicker">A Rotary &amp; Rotaract awareness game</p>
     <h1 class="title">White <em>Bridge</em><span class="dot">.</span></h1>
-    <p class="sub">Run the frozen bridge. Break the ice. Beat the bosses. Service above self.</p>
+    <p class="sub">Run the frozen bridge and take down the threats Rotary fights: the Dengue Mosquito, the Polio Titan, the Deadline Golem and the Winter Frost Wraith. Service above self.</p>
+    <div class="menu-road" id="menuRoad"></div>
   </div>
   <div class="menu-bottom">
     <button class="btn" id="startBtn">Start run</button>
@@ -84,7 +86,7 @@
       <div><i class="lg rick"></i><b>Rickshaws</b><span>Coming straight at you. Change lane. Look out for a golden one.</span></div>
       <div><i class="lg banner"></i><b>Banners</b><span>Slide under. Barriers and snowmen: jump over.</span></div>
       <div><i class="lg blanket"></i><b>Blanket</b><span>Shield, and gives back a heart.</span></div>
-      <div><i class="lg mega"></i><b>Megaphone</b><span>Rapid fire. Ammo crates give +8 bolts.</span></div>
+      <div><i class="lg mega"></i><b>Megaphone</b><span>Rapid fire. Bolts are unlimited, so shoot as much as you like.</span></div>
       <div><i class="lg magnet"></i><b>Magnet & ×2</b><span>Pull in wheels, double every point.</span></div>
       <div><i class="lg boss"></i><b>Bosses</b><span>Dengue Mosquito, Polio Titan, Deadline Golem, Frost Wraith. Dodge red lanes, shoot to win.</span></div>
     </div>
@@ -135,5 +137,5 @@
 
 <div class="loader" id="loader"><div class="ld-ring"></div><p>Building the bridge…</p></div>
 <noscript><p style="color:#fff;text-align:center;padding:40px">White Bridge needs JavaScript and WebGL.</p></noscript>
-<script type="module" src="/games/white-bridge/game.js?v=3"></script>
+<script type="module" src="/games/white-bridge/game.js?v=4"></script>
 </body></html>
