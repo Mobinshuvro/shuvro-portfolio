@@ -48,7 +48,7 @@ def head(title, desc, path, ld=None, og="/img/og.jpg", ogtype="website"):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
 <link rel="preload" href="/fonts/bricolage-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?v={VER}">
-{'<link rel="preload" as="image" href="/img/lanyard/card-front.webp">' if path == "/" else ""}
+{'<link rel="preload" as="image" href="/img/lanyard/card-front.webp?v=2">' if path == "/" else ""}
 <link rel="preload" href="/img/sdg/sdg-sprite.webp" as="image" type="image/webp">
 <script>try{{var _rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(sessionStorage.getItem('pt')==='1'&&!_rm)document.documentElement.classList.add('pt-in');else if(!_rm&&(location.pathname==='/'||/index(\\.html)?$/.test(location.pathname))&&!sessionStorage.getItem('intro'))document.documentElement.classList.add('intro-in')}}catch(e){{}}try{{if(localStorage.getItem('theme')==='light'){{delete document.documentElement.dataset.theme;document.querySelector('meta[name=theme-color]')&&(document.querySelector('meta[name=theme-color]').content='#D91B5C')}}}}catch(e){{}}</script>
 {ld_html}
@@ -134,7 +134,7 @@ home = head("Mobin Shuvro | Rotaractor, Marketer, Entrepreneur",
 <div class="hero-ctas"><a class="btn btn-primary" href="/contact">Contact me {ARROW}</a><a class="btn btn-ghost" href="#work">See my work</a></div>
 <div class="hero-socials" data-render="socials"></div>
 </div>
-<div class="portrait lanyard-on" id="heroCard"><noscript><img src="/img/lanyard/card-front.webp" alt="Rotaract ID card of Abu Tauhid Md. Mobin Shuvro, Rotaract Club of Dhaka Dynamic" width="1024" height="1536" style="width:70%;margin:0 auto;border-radius:16px"></noscript></div>
+<div class="portrait lanyard-on" id="heroCard"><noscript><img src="/img/lanyard/card-front.webp?v=2" alt="Rotaract ID card of Abu Tauhid Md. Mobin Shuvro, Rotaract Club of Dhaka Dynamic" width="1024" height="1536" style="width:70%;margin:0 auto;border-radius:16px"></noscript></div>
 </div></section>
 
 <section class="section" style="padding-top:0;padding-bottom:0"><div class="wrap"><div class="stats reveal" data-render="stats"></div></div></section>

@@ -427,16 +427,16 @@
   const portrait = $("#heroCard");
   if (portrait) {
     const canGL = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } })();
-    const flat = () => { portrait.insertAdjacentHTML("beforeend", '<img class="card-flat" src="/img/lanyard/card-front.webp" alt="Rotaract ID card of Abu Tauhid Md. Mobin Shuvro" width="1024" height="1536">'); portrait.classList.add("no-gl"); };
+    const flat = () => { portrait.insertAdjacentHTML("beforeend", '<img class="card-flat" src="/img/lanyard/card-front.webp?v=2" alt="Rotaract ID card of Abu Tauhid Md. Mobin Shuvro" width="1024" height="1536">'); portrait.classList.add("no-gl"); };
     if (!canGL) flat();
     else {
       const stage = document.createElement("div"); stage.className = "lanyard-stage"; stage.setAttribute("role", "img");
       stage.setAttribute("aria-label", "3D Rotaract ID card of Abu Tauhid Md. Mobin Shuvro. Drag to swing it, tap to flip it.");
       portrait.append(stage);
-      const flatPh = document.createElement("img"); flatPh.className = "card-flat card-ph"; flatPh.src = "/img/lanyard/card-front.webp"; flatPh.alt = ""; flatPh.width = 1024; flatPh.height = 1536; portrait.append(flatPh);
+      const flatPh = document.createElement("img"); flatPh.className = "card-flat card-ph"; flatPh.src = "/img/lanyard/card-front.webp?v=2"; flatPh.alt = ""; flatPh.width = 1024; flatPh.height = 1536; portrait.append(flatPh);
       const go = () => import("/vendor/lanyard.min.js").then(({ mountLanyard }) => {
         const kill = mountLanyard(stage, {
-          frontImage: "/img/lanyard/card-front.webp", backImage: "/img/lanyard/card-back.webp", strapImage: "/img/lanyard/strap.webp",
+          frontImage: "/img/lanyard/card-front.webp?v=2", backImage: "/img/lanyard/card-back.webp", strapImage: "/img/lanyard/strap.webp",
           cardColor: "#F8F7FA", finish: "glossy", cornerRadius: 0.25, size: innerWidth < 860 ? 0.62 : 0.74, strapLength: 0.24, strapWidth: 0.75,
           strapColor: "#000000", metal: "silver", breeze: reduce ? 0 : 0.18, damping: 0.72, intro: false, anchor: "center"
         });
