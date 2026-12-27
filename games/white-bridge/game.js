@@ -392,7 +392,7 @@ const BOSSES = [
   { id: 'golem', name: 'The Deadline Golem', tip: 'Paper stacks incoming. Watch the red lanes.', win: 'Deadline beaten', fact: 'Good tenders are won early: <b>plan, document, submit before the deadline.</b>' },
   { id: 'wraith', name: 'Winter Frost Wraith', tip: 'Ice shards! Grab blankets, shoot the wraith.', win: 'Winter is warmer now', fact: 'Every winter, blanket drives keep thousands warm in Bangladesh. <b>Service above self.</b>' }
 ];
-let boss = null, bossCount = 0, nextBossAt = 1800;
+let boss = null, bossCount = 0, nextBossAt = 1800, boss_idx = 0;
 const tele = []; // lane warning stripes
 const teleMat = new THREE.MeshBasicMaterial({ color: '#ff2b4a', transparent: true, opacity: .0, depthWrite: false, blending: THREE.AdditiveBlending });
 for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 60), teleMat.clone()); m.rotation.x = -Math.PI / 2; m.position.set(LANES[i], .04, -30); scene.add(m); tele.push({ m, t: 0 }); }
@@ -442,18 +442,40 @@ function buildBoss(id) {
 }
 const BOSS_LINE = ['Rotary fights dengue. Shoot the mosquito down before it spreads!', 'Rotary is closing in on polio. Finish it off!', 'Paperwork and deadlines will not stop the service.', 'Bring warmth: blankets and bolts beat the cold.'];
 const BOSS_ICON = ['🦟', '🦠', '📂', '❄️'];
-function roadmap(cur, beaten) { return '<ol class="roadmap">' + BOSSES.map((b, i) => `<li class="${i < beaten ? 'done' : i === cur ? 'cur' : ''}"><i>${i < beaten ? '✓' : BOSS_ICON[i]}</i><span><small>Boss ${i + 1}</small>${b.name.replace('Giant ', '').replace('The ', '')}</span></li>`).join('') + '</ol>'; }
-function bossIntro(i, lvl) {
-  const el = $('#bossIntro'); el.innerHTML = `<div class="bi-card"><p class="bi-kick">${lvl ? 'Round ' + (lvl + 1) + ' · ' : ''}Boss ${i + 1} of 4</p><div class="bi-ic">${BOSS_ICON[i]}</div><h2>${BOSSES[i].name}</h2><p class="bi-line">${BOSS_LINE[i]}</p>${roadmap(i, i)}<p class="bi-how">${TOUCH ? 'Hold the Shoot button' : 'Press F or click to shoot'} · dodge the red lanes</p></div>`;
-  el.hidden = false; el.classList.remove('out'); void el.offsetWidth; el.classList.add('in'); setTimeout(() => el.classList.add('out'), 3600); setTimeout(() => { el.hidden = true; el.classList.remove('in', 'out'); }, 4200);
+const BOSS_HOW = ['Shoot it 25+ times. Jump the blue larva drops, slide under the small mosquitoes.', 'Keep firing at the core. Jump the rolling spores.', 'Shoot the golem. Jump or dodge the paper stacks in the red lanes.', 'Shoot the wraith and grab blankets: each one burns it. Dodge the ice shards.'];
+let beatenSet = new Set(), pickT = 0, pickTimer = 0;
+function roadmap(cur, beaten, pickable) { return '<ol class="roadmap' + (pickable ? ' pick' : '') + '">' + BOSSES.map((b, i) => { const done = beatenSet.has(i) && beaten !== 0; const inner = `<i>${done ? '✓' : BOSS_ICON[i]}</i><span><small>Boss ${i + 1}${pickable ? ' · ' + (i + 1) : ''}</small>${b.name.replace('Giant ', '').replace('The ', '')}</span>`;
+  return `<li class="${done ? 'done' : ''} ${i === cur ? 'cur' : ''}">${pickable ? `<button type="button" data-boss="${i}">${inner}</button>` : inner}</li>`; }).join('') + '</ol>'; }
+// Boss chart: the run freezes (no damage), you pick a boss or one is chosen for you after 5 seconds.
+function openBossPick() {
+  state = 'bosspick'; AU.sfx('bossin'); AU.boss(true);
+  const el = $('#bossIntro'), left = [0, 1, 2, 3].filter((i) => !beatenSet.has(i)), pool = left.length ? left : [0, 1, 2, 3];
+  let n = 5;
+  el.innerHTML = `<div class="bi-card"><p class="bi-kick">Boss incoming · Round ${Math.floor(bossCount / 4) + 1}</p><h2>Choose your <span>boss</span></h2><p class="bi-line">Rotary fights real threats. Pick who you take down${TOUCH ? '' : ' (keys 1-4)'}.</p>
+    ${roadmap(-1, 1, true)}<div class="bi-how" id="biHow">${TOUCH ? 'Tap a boss' : 'Click a boss'} to see how to beat it</div><div class="bi-count"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><circle id="biRing" cx="20" cy="20" r="17"/></svg><b id="biNum">5</b></div><p class="bi-auto">Random boss in <span id="biSec">5</span>s</p></div>`;
+  el.hidden = false; el.classList.remove('out', 'in'); void el.offsetWidth; el.classList.add('in', 'picking');
+  el.querySelectorAll('[data-boss]').forEach((bt) => { bt.onmouseenter = bt.onfocus = () => { const i = +bt.dataset.boss; $('#biHow').innerHTML = `<b>${BOSSES[i].name}:</b> ${BOSS_HOW[i]}`; }; bt.onclick = () => chooseBoss(+bt.dataset.boss); });
+  clearInterval(pickTimer); pickT = performance.now();
+  pickTimer = setInterval(() => { const left_ = 5 - (performance.now() - pickT) / 1000; const r = $('#biRing'); if (r) r.style.strokeDashoffset = (107 * (1 - Math.max(0, left_) / 5)).toFixed(1); const k = Math.ceil(left_);
+    if (k !== n && k >= 0) { n = k; const num = $('#biNum'), sec = $('#biSec'); if (num) num.textContent = Math.max(0, k); if (sec) sec.textContent = Math.max(0, k); AU.sfx('near'); }
+    if (left_ <= 0) chooseBoss(pick(pool)); }, 100);
 }
-function startBoss() {
-  const def = BOSSES[bossCount % BOSSES.length], lvl = Math.floor(bossCount / BOSSES.length);
+function chooseBoss(i) {
+  if (state !== 'bosspick') return; clearInterval(pickTimer);
+  const el = $('#bossIntro'); el.classList.remove('picking');
+  el.innerHTML = `<div class="bi-card"><p class="bi-kick">Boss ${i + 1} of 4</p><div class="bi-ic">${BOSS_ICON[i]}</div><h2>${BOSSES[i].name}</h2><p class="bi-line">${BOSS_LINE[i]}</p><p class="bi-how"><b>How to beat it:</b> ${BOSS_HOW[i]}</p><p class="bi-auto">${TOUCH ? 'Hold the Shoot button' : 'F or click to shoot'}</p></div>`;
+  el.classList.remove('in'); void el.offsetWidth; el.classList.add('in');
+  setTimeout(() => el.classList.add('out'), 2400); setTimeout(() => { el.hidden = true; el.classList.remove('in', 'out'); }, 2900);
+  state = 'play'; last = performance.now(); P.inv = 3.5; startBoss(i);
+}
+function startBoss(idx) {
+  if (idx == null) idx = bossCount % BOSSES.length;
+  const def = BOSSES[idx], lvl = Math.floor(bossCount / BOSSES.length);
   const b = buildBoss(def.id); scene.add(b.g);
   boss = { def, g: b.g, parts: b.parts, hp: 26 + bossCount * 10, max: 26 + bossCount * 10, x: 0, tx: 0, y: def.id === 'mosq' ? 6 : def.id === 'polio' ? 6.2 : def.id === 'golem' ? 5 : 6, z: -19, enter: 1, atk: 2.2, t: 0, lvl, flash: 0, moveT: 1.5, dying: 0 };
   b.g.position.set(0, 18, -70);
-  $('#bossbar').hidden = false; $('#bossName').textContent = `Boss ${bossCount % BOSSES.length + 1} of 4 · ${def.name}`; $('#bossTip').textContent = def.tip; $('#bossHp').style.width = '100%';
-  bossIntro(bossCount % BOSSES.length, lvl); AU.sfx('bossin'); slowmo = .45; setTimeout(() => { if (state === 'play') slowmo = 1; }, 2600); AU.boss(true); shake(.6); skyMat.uniforms.boss.value = 0;
+  $('#bossbar').hidden = false; $('#bossName').textContent = `Boss ${idx + 1} of 4 · ${def.name}`; $('#bossTip').textContent = BOSS_HOW[idx]; $('#bossTip').textContent = def.tip; $('#bossHp').style.width = '100%';
+  boss_idx = idx; AU.boss(true); shake(.6); skyMat.uniforms.boss.value = 0;
 }
 function bossAttack() {
   const id = boss.def.id, lvl = boss.lvl, speedUp = 1 + bossCount * .12;
@@ -490,7 +512,7 @@ function damageBoss(n) {
   if (boss.hp <= 0) {
     boss.dying = 1.6; const bonus = 1000 * (bossCount + 1); addScore(bonus, true); pop(`+${bonus}`, 'big', innerWidth / 2, innerHeight * .4);
     banner(`${boss.def.win}<em>!</em>`, boss.def.fact.replace(/<[^>]+>/g, '')); lastFact = boss.def.fact;
-    AU.sfx('win'); AU.boss(false); shake(1); bossCount++; nextBossAt = score + 2600 + bossCount * 400; run.bosses++;
+    AU.sfx('win'); AU.boss(false); shake(1); bossCount++; beatenSet.add(boss_idx); if (beatenSet.size === 4) beatenSet = new Set(); nextBossAt = score + 2600 + bossCount * 400; run.bosses++;
     $('#bossbar').hidden = true; ents.forEach((e) => { if (['drop', 'spore', 'paper', 'shard', 'mosq'].includes(e.type)) { burst(e.mesh.position.x, 1, e.z, '#ffffff', 6, 5); kill(e); } });
     for (let i = 0; i < 12; i++) spawn('wheel', i % 3, -40 - i * 3, { y: 1.1 });
     P.inv = 2;
@@ -520,7 +542,7 @@ function resetRun() {
   ents.forEach(kill); ents = []; bolts.forEach((b) => scene.remove(b.m)); bolts = []; parts.forEach((p) => scene.remove(p.m)); parts = [];
   if (boss) { scene.remove(boss.g); boss = null; } $('#bossbar').hidden = true; AU.boss(false);
   Object.assign(P, { lane: 1, x: 0, y: 0, vy: 0, jumps: 0, slide: 0, alive: true, inv: 1.2, hearts: 3, shield: 0, magnet: 0, x2: 0, mega: 0, fireCD: 0 });
-  speed = 15; dist = 0; score = 0; wheels = 0; ammo = 12; chain = 0; mult = 1; spawnZ = 0; hudCache = {}; bossCount = 0; nextBossAt = 1800; sdgGot = new Set(); egg.district = false; egg.sdgAll = false; egg.goldSeen = false;
+  speed = 15; dist = 0; score = 0; wheels = 0; ammo = 12; chain = 0; mult = 1; spawnZ = 0; hudCache = {}; bossCount = 0; beatenSet = new Set(); clearInterval(pickTimer); $('#bossIntro').hidden = true; nextBossAt = 1800; sdgGot = new Set(); egg.district = false; egg.sdgAll = false; egg.goldSeen = false;
   run = { wheels: 0, bosses: 0, start: performance.now(), smashed: 0 }; lastFact = ''; skyMat.uniforms.boss.value = 0; waterMat.uniforms.boss.value = 0;
   $$('#sdgStrip i').forEach((i) => i.classList.remove('on')); { let z = -45; while (z > -150) z -= pattern(z) || 16; spawnZ = 0; } drawHearts(); updHud(true); setGold(P.gold);
 }
@@ -574,6 +596,7 @@ addEventListener('keydown', (e) => {
   const k = e.key; if (e.target.tagName === 'INPUT') return;
   // easter eggs
   if (k === KONAMI[egg.konami] || k.toLowerCase() === KONAMI[egg.konami]) { egg.konami++; if (egg.konami === KONAMI.length) { egg.konami = 0; P.gold = !P.gold; setGold(P.gold); AU.sfx('egg'); toast(P.gold ? '✨ <b>Golden Rotaractor</b> unlocked. Gold bolts, +3281.' : 'Golden suit off'); if (P.gold && state === 'play') addScore(3281, true); } } else egg.konami = k === 'ArrowUp' ? 1 : 0;
+  if (state === 'bosspick' && /^[1-4]$/.test(k)) { chooseBoss(+k - 1); return; }
   if (/^[0-9]$/.test(k)) { egg.typed = (egg.typed + k).slice(-4); if (egg.typed === '3281' && state === 'play' && !egg.district) { egg.district = true; addScore(3281, true); AU.sfx('egg'); banner('District <em>3281</em>', 'Secret found: +3281 for the home district'); } }
   if (state === 'play') {
     if (['ArrowLeft', 'a', 'A'].includes(k)) moveLane(-1); else if (['ArrowRight', 'd', 'D'].includes(k)) moveLane(1);
@@ -726,7 +749,7 @@ function update(dt) {
   if (playing) {
     // spawning
     spawnZ -= mv; while (spawnZ <= 0) spawnZ += pattern(-150) || 16;
-    if (!boss && score >= nextBossAt) startBoss();
+    if (!boss && score >= nextBossAt) { openBossPick(); return; }
     if (boss) updateBoss(dt);
     hudCache.beat = hudCache.beat && score > best ? 1 : hudCache.beat;
   } else if (boss && state !== 'paused') updateBoss(dt);
@@ -809,4 +832,4 @@ requestAnimationFrame((t) => { last = t; loop(t); setTimeout(() => $('#loader').
 // first user gesture unlocks audio (menu music starts softly)
 const unlock = () => { AU.start(); removeEventListener('pointerdown', unlock); removeEventListener('keydown', unlock); };
 addEventListener('pointerdown', unlock); addEventListener('keydown', unlock);
-window.__wb = { get state() { return state; }, start, P, get score() { return score; }, set score(v) { score = v; }, get ents() { return ents; }, startBoss: () => startBoss(), bossN: (n) => { if (boss) { scene.remove(boss.g); boss = null; } bossCount = n; startBoss(); }, hurtBoss: (n) => damageBoss(n), get hearts() { return P.hearts; }, shoot, jump, slide, moveLane };
+window.__wb = { get state() { return state; }, start, P, get score() { return score; }, set score(v) { score = v; }, get ents() { return ents; }, startBoss: () => startBoss(), bossN: (n) => { if (boss) { scene.remove(boss.g); boss = null; } startBoss(n); }, pickBoss: () => openBossPick(), hurtBoss: (n) => damageBoss(n), get hearts() { return P.hearts; }, shoot, jump, slide, moveLane };
