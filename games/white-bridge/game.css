@@ -159,3 +159,19 @@ body.touchdev .keys{display:none}body.touchdev .gestures{display:flex}body.touch
 .bi-count b{position:absolute;inset:0;display:grid;place-items:center;font:800 24px ui-monospace,monospace}
 .bi-auto{margin:6px 0 0;font-size:12px;color:var(--mut)}
 @media (max-width:560px){.roadmap.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.roadmap.pick li span{font-size:12px}}
+
+/* missions, impact, badges */
+.missions{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:3px;pointer-events:none}
+.missions li{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;padding:3px 9px 3px 4px;border-radius:999px;background:rgba(8,16,40,.55);border:1px solid rgba(255,255,255,.1);width:max-content;max-width:62vw;backdrop-filter:blur(6px);transition:.3s}
+.missions li i{font-style:normal;width:18px;text-align:center}.missions li b{font:700 11px ui-monospace,monospace;color:var(--gold2)}
+.missions li.done{border-color:var(--gold);background:rgba(247,183,51,.18);opacity:.75}.missions li.done span{text-decoration:line-through}
+.impact,#badgeRow{width:100%;text-align:left}
+.imp-t{margin:6px 0;font:700 10px ui-monospace,monospace;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+.impact ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13.5px}.impact b{color:var(--gold2)}
+.badges{display:flex;flex-wrap:wrap;gap:6px}.badges span{display:flex;align-items:center;gap:5px;padding:4px 9px 4px 6px;border-radius:999px;font-size:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);opacity:.35;filter:grayscale(1)}
+.badges span small{font-size:10.5px;font-weight:700}.badges span.on{opacity:1;filter:none;border-color:var(--gold);background:rgba(247,183,51,.12)}
+.lg.club{background:#D91B5C;border-radius:50%}.lg.badge{background:linear-gradient(135deg,var(--gold2),#f59e0b);clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%)}
+.roadmap li.locked{opacity:.45}.roadmap li.final{border-style:dashed}
+.coach[data-d=""] i{display:none}
+#over .card{max-height:92vh;overflow-y:auto}
+@media (max-width:720px){.missions li span{max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.roadmap.pick{grid-template-columns:1fr 1fr}}

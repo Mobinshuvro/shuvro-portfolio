@@ -18,7 +18,8 @@ const saveS = () => store.set('settings', S);
 
 /* ====================================================================== audio */
 const AU = (() => {
-  let ctx, master, mus, fx, rev, started = false, nextT = 0, step = 0, intense = 0, timer;
+  let ctx, master, mus, fx, rev, started = false, nextT = 0, step = 0, intense = 0, timer, theme = null;
+  const THEMES = { mosq: { bpm: 140, key: -5, lead: 'sawtooth', buzz: 1 }, polio: { bpm: 126, key: -3, lead: 'square' }, golem: { bpm: 118, key: -7, lead: 'square', tick: 1 }, wraith: { bpm: 112, key: 2, lead: 'triangle', bell: 1 }, kraken: { bpm: 130, key: -2, lead: 'sawtooth', bubble: 1 }, flood: { bpm: 136, key: -4, lead: 'square' }, apathy: { bpm: 150, key: -6, lead: 'sawtooth', buzz: 1, tick: 1 } };
   const notes = (n) => 440 * Math.pow(2, (n - 69) / 12);
   // A minor, wintry: Am - F - C - G, with boss mode in D minor riffs
   const prog = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]];
@@ -39,9 +40,9 @@ const AU = (() => {
   let nb; const noiseBuf = () => { if (nb) return nb; nb = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return nb; };
   function noise(t, dur, vol, dest, fType = 'highpass', f = 6000, q = 1) { const s = ctx.createBufferSource(), fl = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noiseBuf(); fl.type = fType; fl.frequency.value = f; fl.Q.value = q; env(g, t, .002, vol, dur); s.connect(fl); fl.connect(g); g.connect(dest); s.start(t, Math.random() * .5); s.stop(t + dur + .05); return fl; }
   function sched() {
-    const spb = 60 / (intense ? 132 : 104) / 2; // 8th notes
+    const spb = 60 / (intense ? (theme ? theme.bpm : 132) : 104) / 2; // 8th notes
     while (nextT < ctx.currentTime + .25) {
-      const t = nextT, bar = Math.floor(step / 8) % 4, s8 = step % 8, ch = prog[bar], bossKey = intense ? -5 : 0;
+      const t = nextT, bar = Math.floor(step / 8) % 4, s8 = step % 8, ch = prog[bar], bossKey = intense ? (theme ? theme.key : -5) : 0;
       if (s8 === 0) { // pad
         ch.forEach((n, i) => { [-.08, .08].forEach((dt) => { const o = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = notes(n + bossKey) * (1 + dt * .01); lp.type = 'lowpass'; lp.frequency.setValueAtTime(700, t); lp.frequency.linearRampToValueAtTime(1500, t + spb * 4); lp.frequency.linearRampToValueAtTime(600, t + spb * 8);
           g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.032, t + .5); g.gain.linearRampToValueAtTime(.0001, t + spb * 8 + .3); o.connect(lp); lp.connect(g); g.connect(mus); o.start(t); o.stop(t + spb * 8 + .4); }); });
@@ -50,7 +51,12 @@ const AU = (() => {
       // arpeggio pluck (bells)
       const n = ch[arp[s8]] + 12 + bossKey + (s8 === 6 && bar === 3 ? 2 : 0);
       osc('triangle', notes(n), t, .28, .07, mus); osc('sine', notes(n + 12), t, .18, .025, mus);
-      if (intense) { if (s8 % 2 === 0) osc('square', notes(ch[0] - 12 + bossKey), t, spb * .9, .035, mus); }
+      if (intense) { if (s8 % 2 === 0) osc(theme ? theme.lead : 'square', notes(ch[0] - 12 + bossKey), t, spb * .9, .035, mus);
+        if (theme && theme.tick && s8 % 2 === 1) osc('square', 2200, t, .02, .03, mus);
+        if (theme && theme.bell && s8 === 0) osc('sine', notes(ch[2] + 24 + bossKey), t, 1.2, .04, mus, .01);
+        if (theme && theme.bubble && s8 % 3 === 0) osc('sine', 300 + Math.random() * 500, t, .08, .04, mus, .002, 900);
+        if (theme && theme.buzz && s8 === 3) osc('sawtooth', notes(ch[0] + bossKey), t, spb * 2, .02, mus, .05);
+        if (s8 % 4 === 2) osc(theme ? theme.lead : 'square', notes(ch[(step >> 3) % 3] + 12 + bossKey), t, spb * 1.6, .03, mus); }
       // drums
       if (s8 === 0 || s8 === 4 || (intense && s8 === 6)) osc('sine', 120, t, .22, .5, mus, .002, 40);
       if (s8 === 4 || (intense && s8 === 2 && bar % 2)) noise(t, .12, .12, mus, 'bandpass', 1800, .8);
@@ -63,7 +69,7 @@ const AU = (() => {
     init, apply,
     start() { init(); if (!ctx) return; if (ctx.state === 'suspended') ctx.resume(); if (started) return; started = true; nextT = ctx.currentTime + .1; timer = setInterval(sched, 60); },
     stopMusic() { if (timer) clearInterval(timer); started = false; },
-    boss(on) { intense = on ? 1 : 0; },
+    boss(on) { intense = on ? 1 : 0; theme = (on && THEMES[on]) || null; },
     sfx(name) {
       if (!ctx || S.mute) return; const t = ctx.currentTime;
       switch (name) {
@@ -88,6 +94,7 @@ const AU = (() => {
         case 'over': [12, 7, 3, 0].forEach((s, i) => osc('triangle', notes(57 + s), t + i * .16, .5, .1, fx)); break;
         case 'egg': [0, 3, 7, 10, 14, 17, 21, 24].forEach((s, i) => osc('sine', notes(72 + s), t + i * .06, .35, .07, fx)); break;
         case 'honk': osc('square', 392, t, .12, .06, fx); osc('square', 330, t + .14, .14, .06, fx); break;
+        case 'badge': [0, 4, 7, 11, 12].forEach((s2, i) => osc('triangle', notes(79 + s2), t + i * .05, .3, .07, fx)); break;
         case 'buzz': { const o = osc('sawtooth', 210, t, .5, .05, fx, .05); break; }
       }
     }
@@ -352,6 +359,14 @@ const FACTORY = {
   spore() { const g = new THREE.Group(); const c = new THREE.Mesh(new THREE.IcosahedronGeometry(.55, 0), mat('#a23bd1', { emissive: '#4a0a6a', emissiveIntensity: .6 })); g.add(c); for (let k = 0; k < 8; k++) { const s = new THREE.Mesh(new THREE.ConeGeometry(.1, .4, 4), mat('#ff5fa2')); const v = new THREE.Vector3().randomDirection(); s.position.copy(v.multiplyScalar(.55)); s.lookAt(0, 0, 0); s.rotateX(-Math.PI / 2); g.add(s); } return g; },
   paper() { const g = new THREE.Group(); for (let k = 0; k < 5; k++) { const p = box(1.6, .22, 1.1, k % 2 ? M.white : mat('#f3e7c9'), rand(-.08, .08), .15 + k * .24, 0, g); p.rotation.y = rand(-.15, .15); } const t = canvasTex(256, 64, (c, w, h) => { c.fillStyle = '#c0392b'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.font = '800 34px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('DEADLINE', w / 2, h / 2 + 2); });
     const st = new THREE.Mesh(new THREE.PlaneGeometry(1.4, .35), new THREE.MeshBasicMaterial({ map: t })); st.position.set(0, .7, .56); g.add(st); return g; },
+  bottle() { const g = new THREE.Group(); const bt = new THREE.Mesh(new THREE.CylinderGeometry(.32, .32, 1.1, 10), new THREE.MeshStandardMaterial({ color: pick(['#7fd3ff', '#9ef0c0', '#e8f4ff']), transparent: true, opacity: .85, roughness: .1 })); bt.position.y = .7; g.add(bt);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(.14, .14, .25, 8), mat(pick(['#2a7fd0', '#e63946', '#2a9d8f']))); cap.position.y = 1.38; g.add(cap); const bag = new THREE.Mesh(new THREE.IcosahedronGeometry(.45, 0), new THREE.MeshStandardMaterial({ color: '#ffffff', transparent: true, opacity: .55 })); bag.position.set(.5, .4, 0); g.add(bag); return g; },
+  wave() { const g = new THREE.Group(); const w = new THREE.Mesh(new THREE.CylinderGeometry(.55, .55, 2.2, 12, 1, false, 0, Math.PI), new THREE.MeshStandardMaterial({ color: '#3fa9ff', emissive: '#0b4a9a', emissiveIntensity: .4, transparent: true, opacity: .8, side: THREE.DoubleSide })); w.rotation.z = Math.PI / 2; w.rotation.y = Math.PI / 2; w.position.y = .2; g.add(w);
+    box(2.2, .14, .3, M.snow, 0, .78, 0, g); return g; },
+  log() { const g = new THREE.Group(); const l = new THREE.Mesh(new THREE.CylinderGeometry(.45, .5, 2, 9), M.wood); l.rotation.x = Math.PI / 2; l.position.y = .9; g.add(l); box(.3, .3, .3, mat('#3e2a18'), .3, 1.3, .4, g); return g; },
+  void() { const g = new THREE.Group(); const v = new THREE.Mesh(new THREE.IcosahedronGeometry(.6, 1), new THREE.MeshStandardMaterial({ color: '#222230', emissive: '#55556a', emissiveIntensity: .5, flatShading: true })); v.position.y = .8; g.add(v); g.add(glowSprite('#77778a', 2.6)); return g; },
+  club() { const g = new THREE.Group(); const t = canvasTex(128, 128, (c, w, h) => { c.fillStyle = '#D91B5C'; c.beginPath(); c.arc(64, 64, 60, 0, 7); c.fill(); c.font = '58px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('🤝', 64, 70); });
+    const d = new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, .14, 20), [M.pink, new THREE.MeshStandardMaterial({ map: t }), new THREE.MeshStandardMaterial({ map: t })]); d.rotation.x = Math.PI / 2; g.add(d); g.add(glowSprite('#ff6fa8', 2.6)); return g; },
   shard() { const g = new THREE.Group(); for (let k = 0; k < 3; k++) { const s = new THREE.Mesh(new THREE.OctahedronGeometry(.4), M.ice); s.scale.set(.6, 2, .6); s.position.set(rand(-.5, .5), .9, rand(-.3, .3)); s.rotation.z = rand(-.4, .4); g.add(s); } g.add(glowSprite('#9fe3ff', 2.5)); return g; }
 };
 // height classes: what the player must do. y0..y1 is the hitbox height range.
@@ -361,6 +376,7 @@ const KIND = {
   rickshaw: { y0: 0, y1: 2.4, d: 2.6, solid: 1, act: 'lane', extra: 7 }, mosq: { y0: 1.3, y1: 2.2, d: .8, solid: 1, act: 'slide', hp: 1, pts: 40 },
   drop: { y0: 0, y1: 1.2, d: 1, solid: 1, act: 'jump', hp: 1, pts: 15 }, spore: { y0: 0, y1: 1.1, d: 1, solid: 1, act: 'jump', hp: 2, pts: 20 },
   paper: { y0: 0, y1: 1.4, d: 1.2, solid: 1, act: 'jump', hp: 2, pts: 25 }, shard: { y0: 0, y1: 2.2, d: .8, solid: 1, act: 'lane', hp: 2, pts: 25 },
+  bottle: { y0: 0, y1: 1.5, d: .9, solid: 1, act: 'jump', hp: 1, pts: 30 }, wave: { y0: 0, y1: 1, d: .8, solid: 1, act: 'jump' }, log: { y0: 0, y1: 1.4, d: 2, solid: 1, act: 'lane', hp: 3, pts: 25 }, void: { y0: 0, y1: 1.6, d: 1.2, solid: 1, act: 'jump', hp: 2, pts: 30 }, club: { y0: 0, y1: 3, d: 1, pick: 1 },
   wheel: { y0: 0, y1: 3, d: 1, pick: 1 }, sdg: { y0: 0, y1: 3, d: 1, pick: 1 }, blanket: { y0: 0, y1: 3, d: 1, pick: 1 }, ammo: { y0: 0, y1: 3, d: 1, pick: 1 }, magnet: { y0: 0, y1: 3, d: 1, pick: 1 }, x2: { y0: 0, y1: 3, d: 1, pick: 1 }, mega: { y0: 0, y1: 3, d: 1, pick: 1 }
 };
 const TPL = {};
@@ -390,8 +406,12 @@ const BOSSES = [
   { id: 'mosq', name: 'Giant Dengue Mosquito', tip: 'Dodge the larva drops. Shoot it!', win: 'Dengue defeated', fact: 'Empty standing water every week: it stops mosquitoes breeding. <b>Clean water saves lives.</b>' },
   { id: 'polio', name: 'Polio Virus Titan', tip: 'Jump the rolling spores. Keep shooting.', win: 'Polio is almost gone', fact: 'Rotary has helped cut wild polio cases by <b>over 99.9%</b> since 1988. End Polio Now.' },
   { id: 'golem', name: 'The Deadline Golem', tip: 'Paper stacks incoming. Watch the red lanes.', win: 'Deadline beaten', fact: 'Good tenders are won early: <b>plan, document, submit before the deadline.</b>' },
-  { id: 'wraith', name: 'Winter Frost Wraith', tip: 'Ice shards! Grab blankets, shoot the wraith.', win: 'Winter is warmer now', fact: 'Every winter, blanket drives keep thousands warm in Bangladesh. <b>Service above self.</b>' }
+  { id: 'wraith', name: 'Winter Frost Wraith', tip: 'Ice shards! Grab blankets, shoot the wraith.', win: 'Winter is warmer now', fact: 'Every winter, blanket drives keep thousands warm in Bangladesh. <b>Service above self.</b>' },
+  { id: 'kraken', name: 'The Plastic Kraken', tip: 'Shoot the plastic it throws. Keep firing at the Kraken.', win: 'The river is clean again', fact: 'Every plastic bottle you skip is one less in the river. <b>Reduce, reuse, recycle.</b>' },
+  { id: 'flood', name: 'The Flood Titan', tip: 'Jump the waves, dodge the logs, shoot the Titan.', win: 'The flood is pushed back', fact: 'Rotaract clubs run <b>flood relief drives</b> across Bangladesh every monsoon.' },
+  { id: 'apathy', name: 'Apathy, the Final Boss', tip: 'It copies every attack. Stay calm and keep shooting.', win: 'Service above self wins', fact: 'The biggest enemy of change is not caring. <b>Service Above Self</b> beats it every time.' }
 ];
+const FINAL = 6;
 let boss = null, bossCount = 0, nextBossAt = 1800, boss_idx = 0;
 const tele = []; // lane warning stripes
 const teleMat = new THREE.MeshBasicMaterial({ color: '#ff2b4a', transparent: true, opacity: .0, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -437,21 +457,47 @@ function buildBoss(id) {
     for (let k = 0; k < 8; k++) { const sh = new THREE.Mesh(new THREE.OctahedronGeometry(.5), M.ice); sh.scale.set(.5, 1.6, .5); sh.userData.a = k / 8 * Math.PI * 2; g.add(sh); (parts_.orbit = parts_.orbit || []).push(sh); }
     const gl = glowSprite('#7fe7ff', 12); gl.position.y = 1; g.add(gl);
   }
+  if (id === 'kraken') {
+    const skin = mat('#6b3fa0', { emissive: '#2a0a4a', emissiveIntensity: .4 }), spot = mat('#c77dff');
+    const head = new THREE.Mesh(new THREE.SphereGeometry(2.6, 14, 12), skin); head.scale.set(1, 1.25, 1); g.add(head);
+    for (let k = 0; k < 9; k++) { const sp_ = new THREE.Mesh(new THREE.SphereGeometry(.3, 6, 5), spot); const v = new THREE.Vector3().randomDirection(); v.z = Math.abs(v.z); sp_.position.copy(v.multiplyScalar(2.55)); sp_.position.y *= 1.25; g.add(sp_); }
+    [-1, 1].forEach((sd) => { const eye = new THREE.Mesh(new THREE.SphereGeometry(.65, 12, 10), mat('#fff6c2', { emissive: '#ffd56b', emissiveIntensity: .8 })); eye.position.set(sd * 1.1, .4, 2.2); g.add(eye); box(.25, .6, .2, M.dark, sd * 1.1, .4, 2.8, g); });
+    parts_.arms = [];
+    for (let k = 0; k < 8; k++) { const arm = new THREE.Group(), a = k / 8 * Math.PI * 2; arm.position.set(Math.cos(a) * 1.8, -2.2, Math.sin(a) * 1.2 + .6);
+      for (let sgi = 0; sgi < 6; sgi++) { const seg = new THREE.Mesh(new THREE.SphereGeometry(.42 - sgi * .05, 7, 6), sgi % 2 ? spot : skin); seg.position.set(Math.cos(a) * sgi * .55, -sgi * .45, Math.sin(a) * sgi * .4); arm.add(seg); }
+      g.add(arm); parts_.arms.push(arm); }
+    for (let k = 0; k < 5; k++) { const bt = new THREE.Mesh(new THREE.CylinderGeometry(.18, .18, .8, 8), new THREE.MeshStandardMaterial({ color: pick(['#7fd3ff', '#9ef0c0', '#ffffff']), transparent: true, opacity: .8 })); bt.position.set(rand(-2, 2), rand(-1, 2), 2.3); bt.rotation.z = rand(0, 3); g.add(bt); }
+  } else if (id === 'flood') {
+    const wm = new THREE.MeshStandardMaterial({ color: '#2a7fd0', emissive: '#0b3a7a', emissiveIntensity: .5, transparent: true, opacity: .85, roughness: .1, flatShading: true });
+    const body_ = new THREE.Mesh(new THREE.IcosahedronGeometry(2.6, 1), wm); body_.scale.set(1.2, 1.4, 1); g.add(body_); parts_.core = body_;
+    const crest = new THREE.Mesh(new THREE.TorusGeometry(2.4, .5, 6, 18, Math.PI), mat('#e8f8ff', { emissive: '#9fe3ff', emissiveIntensity: .4 })); crest.position.y = 2.6; g.add(crest);
+    parts_.arms = []; [-1, 1].forEach((sd) => { const arm = new THREE.Mesh(new THREE.ConeGeometry(.9, 3.6, 7), wm); arm.position.set(sd * 3.2, -.4, 0); arm.rotation.z = sd * 2.4; g.add(arm); parts_.arms.push(arm);
+      box(.6, .3, .2, mat('#fff', { emissive: '#bff0ff', emissiveIntensity: 1.5 }), sd * .9, 1.2, 2.5, g); });
+    parts_.orbit = []; for (let k = 0; k < 10; k++) { const d = new THREE.Mesh(new THREE.SphereGeometry(.25, 6, 5), wm); d.userData.a = k / 10 * Math.PI * 2; g.add(d); parts_.orbit.push(d); }
+  } else if (id === 'apathy') {
+    const void_ = new THREE.Mesh(new THREE.IcosahedronGeometry(3, 2), new THREE.MeshStandardMaterial({ color: '#15151c', roughness: .9, flatShading: true })); g.add(void_); parts_.core = void_;
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(4.2, .12, 6, 40), mat('#8a8a99', { emissive: '#444', emissiveIntensity: .6 })); ring.rotation.x = 1.2; g.add(ring); parts_.ring = ring;
+    const ring2 = ring.clone(); ring2.rotation.set(.3, 1, 0); g.add(ring2); parts_.ring2 = ring2;
+    [-1, 1].forEach((sd) => box(.9, .18, .1, mat('#9a9aa8', { emissive: '#cfcfe0', emissiveIntensity: 1 }), sd * 1.1, .5, 2.9, g));
+    box(1.4, .12, .1, mat('#9a9aa8', { emissive: '#cfcfe0', emissiveIntensity: .8 }), 0, -.7, 2.9, g);
+    g.add(glowSprite('#6a6a80', 14));
+  }
   g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
   return { g, parts: parts_ };
 }
-const BOSS_LINE = ['Rotary fights dengue. Shoot the mosquito down before it spreads!', 'Rotary is closing in on polio. Finish it off!', 'Paperwork and deadlines will not stop the service.', 'Bring warmth: blankets and bolts beat the cold.'];
-const BOSS_ICON = ['🦟', '🦠', '📂', '❄️'];
-const BOSS_HOW = ['Shoot it 25+ times. Jump the blue larva drops, slide under the small mosquitoes.', 'Keep firing at the core. Jump the rolling spores.', 'Shoot the golem. Jump or dodge the paper stacks in the red lanes.', 'Shoot the wraith and grab blankets: each one burns it. Dodge the ice shards.'];
+const BOSS_LINE = ['Rotary fights dengue. Shoot the mosquito down before it spreads!', 'Rotary is closing in on polio. Finish it off!', 'Paperwork and deadlines will not stop the service.', 'Bring warmth: blankets and bolts beat the cold.', 'Plastic is choking the river. Take the Kraken down!', 'The monsoon flood is rising. Hold the bridge!', 'The final enemy is not caring at all. Show it Service Above Self!'];
+const BOSS_ICON = ['🦟', '🦠', '📂', '❄️', '🐙', '🌊', '🌑'];
+const BOSS_HOW = ['Shoot it 25+ times. Jump the blue larva drops, slide under the small mosquitoes.', 'Keep firing at the core. Jump the rolling spores.', 'Shoot the golem. Jump or dodge the paper stacks in the red lanes.', 'Shoot the wraith and grab blankets: each one burns it. Dodge the ice shards.', 'Shoot the bottles and bags it throws for recycle points, then keep firing at the Kraken.', 'Jump the waves, switch lanes away from floating logs, and shoot the Titan.', 'It uses every attack. Watch the red lanes, jump, slide and never stop shooting.'];
 let beatenSet = new Set(), pickT = 0, pickTimer = 0;
-function roadmap(cur, beaten, pickable) { return '<ol class="roadmap' + (pickable ? ' pick' : '') + '">' + BOSSES.map((b, i) => { const done = beatenSet.has(i) && beaten !== 0; const inner = `<i>${done ? '✓' : BOSS_ICON[i]}</i><span><small>Boss ${i + 1}${pickable ? ' · ' + (i + 1) : ''}</small>${b.name.replace('Giant ', '').replace('The ', '')}</span>`;
-  return `<li class="${done ? 'done' : ''} ${i === cur ? 'cur' : ''}">${pickable ? `<button type="button" data-boss="${i}">${inner}</button>` : inner}</li>`; }).join('') + '</ol>'; }
+const finalOpen = () => [0, 1, 2, 3, 4, 5].every((i) => beatenSet.has(i));
+function roadmap(cur, beaten, pickable) { return '<ol class="roadmap' + (pickable ? ' pick' : '') + '">' + BOSSES.map((b, i) => { const done = beatenSet.has(i) && beaten !== 0, locked = i === FINAL && !finalOpen(); const inner = `<i>${done ? '✓' : locked ? '🔒' : BOSS_ICON[i]}</i><span><small>${i === FINAL ? 'Final boss' : 'Boss ' + (i + 1)}${pickable && i < FINAL ? ' · ' + (i + 1) : ''}</small>${locked ? 'Beat all 6 to unlock' : b.name.replace('Giant ', '').replace('The ', '').replace(', the Final Boss', '')}</span>`;
+  return `<li class="${done ? 'done' : ''} ${i === cur ? 'cur' : ''} ${locked ? 'locked' : ''} ${i === FINAL ? 'final' : ''}">${pickable && !locked ? `<button type="button" data-boss="${i}">${inner}</button>` : inner}</li>`; }).join('') + '</ol>'; }
 // Boss chart: the run freezes (no damage), you pick a boss or one is chosen for you after 5 seconds.
 function openBossPick() {
   state = 'bosspick'; AU.sfx('bossin'); AU.boss(true);
-  const el = $('#bossIntro'), left = [0, 1, 2, 3].filter((i) => !beatenSet.has(i)), pool = left.length ? left : [0, 1, 2, 3];
+  const el = $('#bossIntro'), left = [0, 1, 2, 3, 4, 5].filter((i) => !beatenSet.has(i)), pool = left.length ? left : [FINAL];
   let n = 5;
-  el.innerHTML = `<div class="bi-card"><p class="bi-kick">Boss incoming · Round ${Math.floor(bossCount / 4) + 1}</p><h2>Choose your <span>boss</span></h2><p class="bi-line">Rotary fights real threats. Pick who you take down${TOUCH ? '' : ' (keys 1-4)'}.</p>
+  el.innerHTML = `<div class="bi-card"><p class="bi-kick">Boss incoming · Round ${Math.floor(bossCount / 7) + 1}</p><h2>Choose your <span>boss</span></h2><p class="bi-line">Rotary fights real threats. Pick who you take down${TOUCH ? '' : ' (keys 1-6)'}.</p>
     ${roadmap(-1, 1, true)}<div class="bi-how" id="biHow">${TOUCH ? 'Tap a boss' : 'Click a boss'} to see how to beat it</div><div class="bi-count"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><circle id="biRing" cx="20" cy="20" r="17"/></svg><b id="biNum">5</b></div><p class="bi-auto">Random boss in <span id="biSec">5</span>s</p></div>`;
   el.hidden = false; el.classList.remove('out', 'in'); void el.offsetWidth; el.classList.add('in', 'picking');
   el.querySelectorAll('[data-boss]').forEach((bt) => { bt.onmouseenter = bt.onfocus = () => { const i = +bt.dataset.boss; $('#biHow').innerHTML = `<b>${BOSSES[i].name}:</b> ${BOSS_HOW[i]}`; }; bt.onclick = () => chooseBoss(+bt.dataset.boss); });
@@ -463,19 +509,19 @@ function openBossPick() {
 function chooseBoss(i) {
   if (state !== 'bosspick') return; clearInterval(pickTimer);
   const el = $('#bossIntro'); el.classList.remove('picking');
-  el.innerHTML = `<div class="bi-card"><p class="bi-kick">Boss ${i + 1} of 4</p><div class="bi-ic">${BOSS_ICON[i]}</div><h2>${BOSSES[i].name}</h2><p class="bi-line">${BOSS_LINE[i]}</p><p class="bi-how"><b>How to beat it:</b> ${BOSS_HOW[i]}</p><p class="bi-auto">${TOUCH ? 'Hold the Shoot button' : 'F or click to shoot'}</p></div>`;
+  el.innerHTML = `<div class="bi-card"><p class="bi-kick">${i === FINAL ? 'Final boss' : 'Boss ' + (i + 1) + ' of 6'}</p><div class="bi-ic">${BOSS_ICON[i]}</div><h2>${BOSSES[i].name}</h2><p class="bi-line">${BOSS_LINE[i]}</p><p class="bi-how"><b>How to beat it:</b> ${BOSS_HOW[i]}</p><p class="bi-auto">${TOUCH ? 'Hold the Shoot button' : 'F or click to shoot'}</p></div>`;
   el.classList.remove('in'); void el.offsetWidth; el.classList.add('in');
   setTimeout(() => el.classList.add('out'), 2400); setTimeout(() => { el.hidden = true; el.classList.remove('in', 'out'); }, 2900);
-  state = 'play'; last = performance.now(); P.inv = 3.5; startBoss(i);
+  state = 'play'; last = performance.now(); P.inv = 3.5; P.hitThisBoss = 0; startBoss(i);
 }
 function startBoss(idx) {
   if (idx == null) idx = bossCount % BOSSES.length;
-  const def = BOSSES[idx], lvl = Math.floor(bossCount / BOSSES.length);
+  const def = BOSSES[idx], lvl = Math.floor(bossCount / 7);
   const b = buildBoss(def.id); scene.add(b.g);
-  boss = { def, g: b.g, parts: b.parts, hp: 26 + bossCount * 10, max: 26 + bossCount * 10, x: 0, tx: 0, y: def.id === 'mosq' ? 6 : def.id === 'polio' ? 6.2 : def.id === 'golem' ? 5 : 6, z: -19, enter: 1, atk: 2.2, t: 0, lvl, flash: 0, moveT: 1.5, dying: 0 };
+  boss = { def, g: b.g, parts: b.parts, hp: (idx === FINAL ? 70 : 26) + bossCount * 9, max: (idx === FINAL ? 70 : 26) + bossCount * 9, x: 0, tx: 0, y: ({ mosq: 6, polio: 6.2, golem: 5, wraith: 6, kraken: 3.5, flood: 5.5, apathy: 6.5 })[def.id], z: -19, enter: 1, atk: 2.2, t: 0, lvl, flash: 0, moveT: 1.5, dying: 0 };
   b.g.position.set(0, 18, -70);
-  $('#bossbar').hidden = false; $('#bossName').textContent = `Boss ${idx + 1} of 4 · ${def.name}`; $('#bossTip').textContent = BOSS_HOW[idx]; $('#bossTip').textContent = def.tip; $('#bossHp').style.width = '100%';
-  boss_idx = idx; AU.boss(true); shake(.6); skyMat.uniforms.boss.value = 0;
+  $('#bossbar').hidden = false; $('#bossName').textContent = idx === FINAL ? def.name : `Boss ${idx + 1} of 6 · ${def.name}`; $('#bossTip').textContent = BOSS_HOW[idx]; $('#bossTip').textContent = def.tip; $('#bossHp').style.width = '100%';
+  boss_idx = idx; AU.boss(def.id); shake(.6); skyMat.uniforms.boss.value = 0;
 }
 function bossAttack() {
   const id = boss.def.id, lvl = boss.lvl, speedUp = 1 + bossCount * .12;
@@ -487,6 +533,9 @@ function bossAttack() {
   if (id === 'polio') lanes.slice(0, n).forEach((l, i) => { warn(l); setTimeout(() => state === 'play' && boss && spawn('spore', l, boss.z + 3, { extra: 10 * speedUp }), 600 + i * 150); });
   if (id === 'golem') lanes.slice(0, n + (Math.random() < .3 ? 1 : 0) > 2 ? 2 : n).forEach((l) => { warn(l, 1); setTimeout(() => state === 'play' && boss && spawn('paper', l, boss.z + 3, { extra: 9 * speedUp }), 700); });
   if (id === 'wraith') { lanes.slice(0, n).forEach((l) => { warn(l); setTimeout(() => state === 'play' && boss && spawn('shard', l, boss.z + 3, { extra: 13 * speedUp }), 600); }); if (Math.random() < .35) setTimeout(() => state === 'play' && boss && spawn('blanket', lanes[2], boss.z + 3, { y: 1, extra: 6 }), 900); }
+  if (id === 'kraken') lanes.slice(0, 2).forEach((l, i) => { warn(l); setTimeout(() => state === 'play' && boss && spawn('bottle', l, boss.z + 3, { extra: 11 * speedUp }), 600 + i * 200); });
+  if (id === 'flood') { if (Math.random() < .55) { const ls = lanes.slice(0, 2); ls.forEach((l) => warn(l)); setTimeout(() => state === 'play' && boss && ls.forEach((l) => spawn('wave', l, boss.z + 3, { extra: 12 * speedUp })), 650); } else lanes.slice(0, n).forEach((l) => { warn(l); setTimeout(() => state === 'play' && boss && spawn('log', l, boss.z + 3, { extra: 9 * speedUp }), 600); }); }
+  if (id === 'apathy') { const kinds = ['drop', 'spore', 'paper', 'shard', 'bottle', 'wave', 'void']; lanes.slice(0, Math.random() < .5 ? 2 : 1).forEach((l, i) => { warn(l); setTimeout(() => state === 'play' && boss && spawn(pick(kinds), l, boss.z + 3, { extra: 12 * speedUp }), 600 + i * 180); }); }
   boss.atk = Math.max(.9, 2.1 - bossCount * .15 - (1 - boss.hp / boss.max) * .5);
 }
 function updateBoss(dt) {
@@ -502,7 +551,10 @@ function updateBoss(dt) {
   if (b.def.id === 'polio') b.parts.core.rotation.set(b.t * .6, b.t * .9, 0);
   if (b.def.id === 'golem') { b.parts.hand.rotation.z = -b.t * 2; b.parts.hand2.rotation.z = -b.t * .3; b.parts.arms[0].rotation.x = Math.sin(b.t * 3) * .5; b.parts.arms[1].rotation.x = -Math.sin(b.t * 3) * .5; }
   if (b.def.id === 'wraith') { b.parts.orbit.forEach((s) => { s.userData.a += dt * 1.5; s.position.set(Math.cos(s.userData.a) * 3.6, 1 + Math.sin(s.userData.a * 2) * .6, Math.sin(s.userData.a) * 3.6); s.rotation.y += dt * 3; }); b.parts.cloak.rotation.y += dt * .5; }
-  const bs = b.def.id === "polio" ? 1.45 : 1.8; if (b.flash > 0) { b.flash -= dt; b.g.scale.setScalar(bs * (1 + b.flash * .4)); } else b.g.scale.setScalar(bs);
+  if (b.def.id === 'kraken') { b.parts.arms.forEach((a, i) => { a.rotation.z = Math.sin(b.t * 2 + i) * .35; a.rotation.x = Math.cos(b.t * 1.7 + i) * .3; }); }
+  if (b.def.id === 'flood') { b.parts.core.rotation.y += dt * .8; b.parts.arms.forEach((a, i) => (a.rotation.x = Math.sin(b.t * 3 + i * 2) * .6)); b.parts.orbit.forEach((d) => { d.userData.a += dt * 2; d.position.set(Math.cos(d.userData.a) * 4, Math.sin(d.userData.a * 3) * 1.5, Math.sin(d.userData.a) * 2); }); }
+  if (b.def.id === 'apathy') { b.parts.core.rotation.y += dt * .3; b.parts.ring.rotation.z += dt * .6; b.parts.ring2.rotation.y += dt * .4; }
+  const bs = ({ polio: 1.45, kraken: 1.25, flood: 1.4, apathy: 1.5 })[b.def.id] || 1.8; if (b.flash > 0) { b.flash -= dt; b.g.scale.setScalar(bs * (1 + b.flash * .4)); } else b.g.scale.setScalar(bs);
   b.atk -= dt; if (b.atk <= 0) bossAttack();
 }
 function damageBoss(n) {
@@ -510,10 +562,10 @@ function damageBoss(n) {
   $('#bossHp').style.width = Math.max(0, boss.hp / boss.max * 100) + '%';
   burst(boss.g.position.x + rand(-1, 1), boss.g.position.y + rand(-1, 1), boss.z + 2, '#ffd56b', 5, 6);
   if (boss.hp <= 0) {
-    boss.dying = 1.6; const bonus = 1000 * (bossCount + 1); addScore(bonus, true); pop(`+${bonus}`, 'big', innerWidth / 2, innerHeight * .4);
+    boss.dying = 1.6; slowmo = .25; setTimeout(() => { if (state === 'play') slowmo = 1; }, 1300); buzz([60, 40, 160]); run.impact[boss.def.id] = (run.impact[boss.def.id] || 0) + 1; if (P.hitThisBoss === 0) earn('flawless'); const bonus = 1000 * (bossCount + 1); addScore(bonus, true); pop(`+${bonus}`, 'big', innerWidth / 2, innerHeight * .4);
     banner(`${boss.def.win}<em>!</em>`, boss.def.fact.replace(/<[^>]+>/g, '')); lastFact = boss.def.fact;
-    AU.sfx('win'); AU.boss(false); shake(1); bossCount++; beatenSet.add(boss_idx); if (beatenSet.size === 4) beatenSet = new Set(); nextBossAt = score + 2600 + bossCount * 400; run.bosses++;
-    $('#bossbar').hidden = true; ents.forEach((e) => { if (['drop', 'spore', 'paper', 'shard', 'mosq'].includes(e.type)) { burst(e.mesh.position.x, 1, e.z, '#ffffff', 6, 5); kill(e); } });
+    AU.sfx('win'); AU.boss(false); shake(1); bossCount++; beatenSet.add(boss_idx); if (boss_idx === FINAL) { beatenSet = new Set(); setTimeout(() => banner('You beat <em>Apathy</em>!', 'Service Above Self. All 7 threats defeated. A new round begins.'), 2800); earn('legend'); } nextBossAt = score + 2600 + bossCount * 400; run.bosses++; mission('boss');
+    $('#bossbar').hidden = true; ents.forEach((e) => { if (['drop', 'spore', 'paper', 'shard', 'mosq', 'bottle', 'wave', 'log', 'void'].includes(e.type)) { burst(e.mesh.position.x, 1, e.z, '#ffffff', 6, 5); kill(e); } });
     for (let i = 0; i < 12; i++) spawn('wheel', i % 3, -40 - i * 3, { y: 1.1 });
     P.inv = 2;
   }
@@ -543,21 +595,37 @@ function resetRun() {
   if (boss) { scene.remove(boss.g); boss = null; } $('#bossbar').hidden = true; AU.boss(false);
   Object.assign(P, { lane: 1, x: 0, y: 0, vy: 0, jumps: 0, slide: 0, alive: true, inv: 1.2, hearts: 3, shield: 0, magnet: 0, x2: 0, mega: 0, fireCD: 0 });
   speed = 15; dist = 0; score = 0; wheels = 0; ammo = 12; chain = 0; mult = 1; spawnZ = 0; hudCache = {}; bossCount = 0; beatenSet = new Set(); clearInterval(pickTimer); $('#bossIntro').hidden = true; nextBossAt = 1800; sdgGot = new Set(); egg.district = false; egg.sdgAll = false; egg.goldSeen = false;
-  run = { wheels: 0, bosses: 0, start: performance.now(), smashed: 0 }; lastFact = ''; skyMat.uniforms.boss.value = 0; waterMat.uniforms.boss.value = 0;
+  run = { wheels: 0, bosses: 0, start: performance.now(), smashed: 0, blankets: 0, mosq: 0, plastic: 0, walls: 0, sdgs: 0, clubs: 0, impact: {} }; P.hitThisBoss = 0; club.on = 0; club.g.visible = false; pickMissions(); lastFact = ''; skyMat.uniforms.boss.value = 0; waterMat.uniforms.boss.value = 0;
   $$('#sdgStrip i').forEach((i) => i.classList.remove('on')); { let z = -45; while (z > -150) z -= pattern(z) || 16; spawnZ = 0; } drawHearts(); updHud(true); setGold(P.gold);
 }
 function $$(s) { return [...document.querySelectorAll(s)]; }
 function start() {
   AU.start(); resetRun(); state = 'play'; ['menu', 'over', 'paused', 'board', 'how', 'sound'].forEach((s) => show(s, false)); show('hud'); document.body.classList.add('playing');
   if (TOUCH) show('touch'); banner('Run<em>!</em>', TOUCH ? 'Swipe to move, tap to jump, Shoot button to fire' : '← → move · Space jump · ↓ slide · F shoot');
-  if (TOUCH && tutorial < 4) coach(tutorial);
+  P.tut = !store.get('tutDone', 0); P.tutI = 0; if (P.tut) { ents.forEach(kill); ents = []; setTimeout(tutStep, 1200); } else show('coach', false);
 }
+function impactHtml() {
+  const L = [], dg = (run.impact.mosq || 0) + Math.floor(run.mosq / 3);
+  if (dg) L.push(`🦟 You stopped <b>${dg}</b> dengue outbreak${dg === 1 ? '' : 's'}`);
+  if (run.impact.polio) L.push(`🦠 You pushed polio back <b>${run.impact.polio}</b> time${run.impact.polio > 1 ? 's' : ''}`);
+  if (run.blankets) L.push(`🧣 You delivered <b>${run.blankets}</b> blanket${run.blankets > 1 ? 's' : ''}`);
+  if (run.plastic) L.push(`🐙 You cleared <b>${run.plastic}</b> pieces of river plastic`);
+  if (run.impact.flood) L.push('🌊 You held back the monsoon flood');
+  if (run.impact.golem) L.push('📂 You beat the deadline');
+  if (run.impact.wraith) L.push('❄️ You brought warmth to winter');
+  if (run.impact.apathy) L.push('🏆 You defeated Apathy itself');
+  if (run.sdgs) L.push(`🌍 You backed <b>${run.sdgs}</b> of the 17 SDGs`);
+  if (run.walls) L.push(`🧊 You broke <b>${run.walls}</b> ice walls`);
+  if (run.clubs) L.push(`🤝 You teamed up with <b>${run.clubs}</b> club member${run.clubs > 1 ? 's' : ''}`);
+  return L.length ? '<p class="imp-t">Your impact</p><ul>' + L.slice(0, 6).map((x) => `<li>${x}</li>`).join('') + '</ul>' : '';
+}
+function badgeHtml() { const all = MISSIONS.map((m) => [m.badge, m.ic]).concat([['Service Legend', '🏆']]); return '<p class="imp-t">Badges ' + [...badges].length + '/' + all.length + '</p><div class="badges">' + all.map(([b, ic]) => `<span class="${badges.has(b) ? 'on' : ''}" title="${b}">${ic}<small>${b}</small></span>`).join('') + '</div>'; }
 function gameOver() {
   state = 'over'; P.alive = false; AU.sfx('over'); AU.boss(false); slowmo = .25; overT = 1.1;
   const nb = score > best; if (nb) { best = Math.floor(score); store.set('best', best); }
   setTimeout(() => {
     document.body.classList.remove('playing'); show('hud', false); show('touch', false); show('over'); $('#bossbar').hidden = true;
-    $('#oScore').textContent = Math.floor(score); $('#oBest').textContent = best; $('#oWheels').textContent = run.wheels; $('#oBoss').textContent = run.bosses; $('#newBest').hidden = !nb;
+    $('#oScore').textContent = Math.floor(score); $('#oBest').textContent = best; $('#oWheels').textContent = run.wheels; $('#oBoss').textContent = run.bosses; $('#impact').innerHTML = impactHtml(); $('#badgeRow').innerHTML = badgeHtml(); $('#newBest').hidden = !nb;
     $('#fact').innerHTML = lastFact || pick(['Rotaract clubs run <b>blood drives, blanket drives and clean-ups</b> all year in Dhaka.', 'There are <b>17 SDGs</b>. Did you collect them all?', 'RI District 3281 covers <b>Dhaka and beyond</b>, with hundreds of Rotaract clubs.', 'Service above self: <b>Rotary\'s motto since 1950</b>.']);
     $('#lbName').value = store.get('name', ''); $('#lbMsg').textContent = ''; $('#lbSave').disabled = score < 1; loadBoard(); setMenuHi(); slowmo = 1;
   }, 1100);
@@ -580,13 +648,64 @@ function updHud(force) {
   if (score > best && !hudCache.beat && best > 0) { hudCache.beat = 1; toast('New best score!'); }
 }
 
+/* ---------- club member teammate ---------- */
+const club = { on: 0, lane: 0, x: 0, cd: 0, g: new THREE.Group() };
+{ const cm = mat('#D91B5C'); const b2 = new THREE.Group(); club.g.add(b2);
+  box(.9, .95, .5, cm, 0, 1.5, 0, b2); box(.2, .2, .03, M.gold, .22, 1.75, .26, b2); box(.66, .66, .6, M.skin, 0, 2.3, 0, b2); box(.7, .25, .64, M.hair, 0, 2.7, 0, b2);
+  box(.1, .1, .04, M.coal, .15, 2.38, .31, b2); box(.1, .1, .04, M.coal, -.15, 2.38, .31, b2); box(.94, .18, .56, M.white, 0, 1.98, 0, b2);
+  club.legs = [0, 1].map((k) => { const l = new THREE.Group(); l.position.set(k ? .22 : -.22, 1, 0); box(.32, 1, .32, M.jeans, 0, -.5, 0, l); b2.add(l); return l; });
+  club.arms = [0, 1].map((k) => { const a = new THREE.Group(); a.position.set(k ? .58 : -.58, 1.95, 0); box(.26, .85, .26, cm, 0, -.42, 0, a); b2.add(a); return a; });
+  club.g.rotation.y = Math.PI; club.g.visible = false; const cg = glowSprite('#ff6fa8', 3); cg.position.y = 1.5; club.g.add(cg); scene.add(club.g); }
+function callClub() { club.on = 10; club.lane = P.lane === 1 ? pick([0, 2]) : 1; club.x = LANES[club.lane]; club.g.visible = true; club.g.position.set(club.x, 0, 4); run.clubs++; mission('clubs');
+  AU.sfx('power'); banner('Club member <em>joined!</em>', 'A fellow Rotaractor runs with you and shoots for 10 seconds'); }
+function updateClub(dt) {
+  if (club.on <= 0) { if (club.g.visible) { club.g.position.z += dt * 12; if (club.g.position.z > 10) club.g.visible = false; } return; }
+  club.on -= dt; if (P.lane === club.lane) club.lane = club.lane === 1 ? pick([0, 2]) : 1; club.x = damp(club.x, LANES[club.lane], 8, dt);
+  club.g.position.set(club.x, 0, damp(club.g.position.z, .6, 3, dt)); const sw = Math.sin(P.runT); club.legs[0].rotation.x = sw * .9; club.legs[1].rotation.x = -sw * .9; club.arms[1].rotation.x = -1.5; club.arms[0].rotation.x = -sw * .8;
+  club.cd -= dt; if (club.cd <= 0) { club.cd = .28; const m = new THREE.Mesh(new THREE.OctahedronGeometry(.18), M.pink); m.scale.set(1, 1, 2.6); m.add(glowSprite('#ff6fa8', 1.4)); m.position.set(club.x, 1.5, -.4); scene.add(m); bolts.push({ m, x: club.x, y: 1.5, z: -.4, life: 1.4 }); }
+  if (club.on <= 0) toast('Your club member waved goodbye 👋');
+}
+
+/* ---------- missions & badges ---------- */
+const MISSIONS = [
+  { id: 'blankets', n: 3, t: 'Deliver 3 blankets', badge: 'Warm Hearts', ic: '🧣' }, { id: 'wheels', n: 60, t: 'Collect 60 Rotary wheels', badge: 'Wheel Keeper', ic: '⚙️' },
+  { id: 'walls', n: 6, t: 'Smash 6 ice walls', badge: 'Ice Breaker', ic: '🧊' }, { id: 'sdgs', n: 8, t: 'Collect 8 different SDGs', badge: 'Global Goals', ic: '🌍' },
+  { id: 'clubs', n: 1, t: 'Call a club member', badge: 'Team Player', ic: '🤝' }, { id: 'flawless', n: 1, t: 'Beat a boss without getting hit', badge: 'Flawless Service', ic: '🛡️' },
+  { id: 'boss', n: 2, t: 'Beat 2 bosses in one run', badge: 'Threat Hunter', ic: '⚔️' }
+];
+let missions = [], badges = new Set(store.get('badges', []));
+function pickMissions() { missions = MISSIONS.slice().sort(() => Math.random() - .5).slice(0, 3).map((m) => ({ ...m, c: 0, done: false })); drawMissions(); }
+function drawMissions() { const el = $('#missions'); if (!el) return; el.innerHTML = missions.map((m) => `<li class="${m.done ? 'done' : ''}"><i>${m.done ? '✓' : m.ic}</i><span>${m.t}</span><b>${m.done ? '' : Math.min(m.c, m.n) + '/' + m.n}</b></li>`).join(''); }
+function mission(id, add = 1) { let hit = 0; missions.forEach((m) => { if (m.id !== id || m.done) return; m.c += add; hit = 1; if (m.c >= m.n) earn(m.id); }); if (hit) drawMissions(); }
+function earn(id) {
+  const m = MISSIONS.find((x) => x.id === id) || (id === 'legend' ? { badge: 'Service Legend', ic: '🏆' } : null); if (!m) return;
+  missions.forEach((x) => { if (x.id === id) x.done = true; }); drawMissions();
+  const isNew = !badges.has(m.badge); badges.add(m.badge); store.set('badges', [...badges]); AU.sfx('badge'); buzz(40);
+  toast(`${m.ic} <b>${m.badge}</b> badge ${isNew ? 'unlocked!' : 'earned again'} +150`); addScore(150, true);
+}
+
+/* ---------- tutorial (first run only) ---------- */
+const TUT = [
+  { t: TOUCH ? 'Swipe left or right to change lane' : 'Press ← or → to change lane', d: 'right', need: 'lane' },
+  { t: TOUCH ? 'Tap to jump over the barrier' : 'Press Space to jump over the barrier', d: 'up', need: 'jump', spawn: 'barrier' },
+  { t: TOUCH ? 'Swipe down to slide under the banner' : 'Press ↓ to slide under the banner', d: 'down', need: 'slide', spawn: 'banner' },
+  { t: TOUCH ? 'Tap Shoot to break the ice wall' : 'Press F or click to break the ice wall', d: '', need: 'shoot', spawn: 'wall' },
+  { t: 'Grab the gold Rotary wheels for points', d: '', need: 'wheel', spawn: 'wheels' }
+];
+function tutStep() {
+  if (state !== 'play') return; const st = TUT[P.tutI]; if (!st) { P.tut = false; store.set('tutDone', 1); show('coach', false); banner('You are <em>ready!</em>', 'Beat the bosses Rotary fights. Good luck!'); spawnZ = 6; return; }
+  const c = $('#coach'); c.dataset.d = st.d; c.querySelector('b').textContent = `Tutorial ${P.tutI + 1}/${TUT.length}: ${st.t}`; show('coach');
+  if (st.spawn === 'wheels') coinRow(P.lane, -55, 6); else if (st.spawn) spawn(st.spawn, P.lane, -60);
+}
+function tutDone(what) { if (!P.tut) return; const st = TUT[P.tutI]; if (!st || st.need !== what) return; P.tutI++; AU.sfx('coin'); pop('Nice!', '', innerWidth / 2, innerHeight * .45); setTimeout(tutStep, 900); }
+
 /* ---------- input ---------- */
-function moveLane(d) { if (state !== 'play') return; const n = clamp(P.lane + d, 0, 2); if (n !== P.lane) { P.lane = n; AU.sfx('lane'); P.lean = -d; coachDone(d < 0 ? 0 : 1); } }
-function jump() { if (state !== 'play') return; if (P.y <= .01 && P.jumps === 0) { P.vy = 13.5; P.jumps = 1; P.slide = 0; AU.sfx('jump'); burst(P.x, .2, .3, '#f2f7ff', 6, 3, .7); coachDone(2); } else if (P.jumps === 1) { P.vy = 12; P.jumps = 2; AU.sfx('jump2'); burst(P.x, P.y + .4, .3, '#7fd3ff', 8, 3, .6); } }
-function slide() { if (state !== 'play') return; if (P.y > .3) { P.vy = -22; } P.slide = .75; AU.sfx('slide'); coachDone(3); }
+function moveLane(d) { if (state !== 'play') return; const n = clamp(P.lane + d, 0, 2); if (n !== P.lane) { P.lane = n; AU.sfx('lane'); P.lean = -d; tutDone('lane'); } }
+function jump() { if (state !== 'play') return; if (P.y <= .01 && P.jumps === 0) { P.vy = 13.5; P.jumps = 1; P.slide = 0; AU.sfx('jump'); burst(P.x, .2, .3, '#f2f7ff', 6, 3, .7); tutDone('jump'); } else if (P.jumps === 1) { P.vy = 12; P.jumps = 2; AU.sfx('jump2'); burst(P.x, P.y + .4, .3, '#7fd3ff', 8, 3, .6); } }
+function slide() { if (state !== 'play') return; if (P.y > .3) { P.vy = -22; } P.slide = .75; AU.sfx('slide'); tutDone('slide'); }
 function shoot() {
   if (state !== 'play' || P.fireCD > 0) return;
-  P.fireCD = P.mega > 0 ? .09 : .16; // unlimited bolts
+  P.fireCD = P.mega > 0 ? .09 : .16; tutDone('shoot'); // unlimited bolts
   const m = new THREE.Mesh(new THREE.OctahedronGeometry(.2), P.gold ? M.gold : M.glow); m.scale.set(1, 1, 2.6); const gs = glowSprite(P.gold ? '#ffd56b' : '#7fd3ff', 1.6); m.add(gs);
   const y = P.slide > 0 ? .7 : P.y + 1.5; m.position.set(P.x, y, -.6); scene.add(m); bolts.push({ m, x: P.x, y, z: -.6, life: 1.4 }); AU.sfx('shoot');
   armR.rotation.x = -1.6; setTimeout(() => (armR.rotation.x = 0), 120);
@@ -596,7 +715,7 @@ addEventListener('keydown', (e) => {
   const k = e.key; if (e.target.tagName === 'INPUT') return;
   // easter eggs
   if (k === KONAMI[egg.konami] || k.toLowerCase() === KONAMI[egg.konami]) { egg.konami++; if (egg.konami === KONAMI.length) { egg.konami = 0; P.gold = !P.gold; setGold(P.gold); AU.sfx('egg'); toast(P.gold ? '✨ <b>Golden Rotaractor</b> unlocked. Gold bolts, +3281.' : 'Golden suit off'); if (P.gold && state === 'play') addScore(3281, true); } } else egg.konami = k === 'ArrowUp' ? 1 : 0;
-  if (state === 'bosspick' && /^[1-4]$/.test(k)) { chooseBoss(+k - 1); return; }
+  if (state === 'bosspick' && /^[1-7]$/.test(k)) { const bi = +k - 1; if (bi < FINAL || finalOpen()) chooseBoss(bi); return; }
   if (/^[0-9]$/.test(k)) { egg.typed = (egg.typed + k).slice(-4); if (egg.typed === '3281' && state === 'play' && !egg.district) { egg.district = true; addScore(3281, true); AU.sfx('egg'); banner('District <em>3281</em>', 'Secret found: +3281 for the home district'); } }
   if (state === 'play') {
     if (['ArrowLeft', 'a', 'A'].includes(k)) moveLane(-1); else if (['ArrowRight', 'd', 'D'].includes(k)) moveLane(1);
@@ -616,7 +735,7 @@ renderer.domElement.addEventListener('touchmove', (e) => { if (!tStart || tStart
   if (Math.max(Math.abs(dx), Math.abs(dy)) > 28) { tStart.done = true; if (Math.abs(dx) > Math.abs(dy)) moveLane(dx > 0 ? 1 : -1); else if (dy < 0) jump(); else slide(); } }, { passive: true });
 renderer.domElement.addEventListener('touchend', () => { if (tStart && !tStart.done && performance.now() - tStart.t < 300) jump(); tStart = null; }, { passive: true });
 const sb = $('#shootBtn'); let shootHold = 0;
-sb.addEventListener('touchstart', (e) => { e.preventDefault(); e.stopPropagation(); shoot(); sb.classList.add('on'); clearInterval(shootHold); shootHold = setInterval(shoot, 110); coachDone(4); }, { passive: false });
+sb.addEventListener('touchstart', (e) => { e.preventDefault(); e.stopPropagation(); shoot(); sb.classList.add('on'); clearInterval(shootHold); shootHold = setInterval(shoot, 110); }, { passive: false });
 ['touchend', 'touchcancel'].forEach((ev) => sb.addEventListener(ev, () => { sb.classList.remove('on'); clearInterval(shootHold); }));
 sb.addEventListener('mousedown', (e) => { e.stopPropagation(); shoot(); });
 // coach (first run on phones)
@@ -670,7 +789,7 @@ function pattern(z) {
   const d = Math.min(1, dist / 4000); // difficulty 0..1
   const r = Math.random(), L = ri(0, 2), others = [0, 1, 2].filter((x) => x !== L);
   if (boss) { // lighter during bosses
-    if (Math.random() < .5) coinRow(ri(0, 2), z, 4); else if (Math.random() < .5) spawn('ammo', ri(0, 2), z, { y: 1 }); return 16; }
+    if (Math.random() < .5) coinRow(ri(0, 2), z, 4); else if (Math.random() < .5) spawn(Math.random() < .3 ? 'club' : 'ammo', ri(0, 2), z, { y: 1 }); return 16; }
   if (r < .13) { spawn('barrier', L, z); coinRow(L, z + 3, 3, true); if (d > .3) spawn(pick(['barrier', 'snowman']), pick(others), z); return 18; }
   if (r < .24) { spawn('wall', L, z); if (d > .35 && Math.random() < .5) spawn('wall', others[0], z); coinRow(others[1], z, 5); return 20; }
   if (r < .34) { spawn('banner', L, z); if (d > .25) spawn('banner', others[0], z); coinRow(L, z + 2, 4); return 18; }
@@ -680,29 +799,32 @@ function pattern(z) {
   if (r < .66) { // mixed corridor
     spawn('barrier', 0, z); spawn('banner', 1, z - 8); spawn('barrier', 2, z - 16); coinRow(1, z - 2, 3); return 26; }
   if (r < .74) { spawn('sdg', L, z, { y: 1.3, arg: nextSdg() }); spawn(pick(['barrier', 'wall', 'snowman']), others[0], z); return 14; }
-  if (r < .82) { const p = pick(['blanket', 'ammo', 'ammo', 'magnet', 'x2', 'mega']); spawn(p, L, z, { y: 1.1 }); coinRow(others[0], z, 4); return 14; }
+  if (r < .82) { const p = pick(['blanket', 'ammo', 'club', 'magnet', 'x2', 'mega', 'club']); spawn(p, L, z, { y: 1.1 }); coinRow(others[0], z, 4); return 14; }
   coinRow(L, z, 8); if (Math.random() < .5) spawn('wall', others[0], z - 6); return 16;
 }
 
 /* ====================================================================== update */
 const heroBox = { x0: 0, x1: 0, y0: 0, y1: 0 };
+const buzz = (p) => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (er) {} };
 function hurt(e) {
+  if (P.tut) return;
   if (P.inv > 0) return;
   if (P.shield > 0) { P.shield = 0; P.inv = 1; AU.sfx('crack'); burst(P.x, 1.4, 0, '#9fe3ff', 20, 8); pop('Shield!', 'ice'); if (e) { burst(e.mesh.position.x, 1, e.z, '#ffffff', 12, 7); kill(e); } return; }
-  P.hearts--; P.inv = 1.6; drawHearts(); AU.sfx('hit'); shake(.7); const hf = $('#hitFlash'); hf.classList.add('on'); setTimeout(() => hf.classList.remove('on'), 60);
+  P.hearts--; P.hitThisBoss = (P.hitThisBoss || 0) + 1; buzz(140); P.inv = 1.6; drawHearts(); AU.sfx('hit'); shake(.7); const hf = $('#hitFlash'); hf.classList.add('on'); setTimeout(() => hf.classList.remove('on'), 60);
   chain = 0; mult = 1; if (e && e.type !== 'rickshaw') { burst(e.mesh.position.x, 1, e.z, '#ffffff', 10, 6); kill(e); }
   if (P.hearts <= 0) gameOver();
 }
 function collect(e) {
   const [sx, sy] = screenOf(e.mesh.position.x, e.mesh.position.y + .5, e.z);
   switch (e.type) {
-    case 'wheel': wheels++; run.wheels++; chain++; if (chain % 10 === 0 && mult < 5) { mult++; hudEl.combo.hidden = false; hudEl.combo.textContent = 'Service chain ×' + mult; bump(hudEl.combo); AU.sfx('power'); } addScore(10); AU.sfx('coin'); bump(hudEl.wheels.parentElement); burst(e.mesh.position.x, e.mesh.position.y, e.z, '#ffd56b', 5, 3, .6); break;
-    case 'sdg': { const n = e.arg; const isNew = !sdgGot.has(n); sdgGot.add(n); addScore(50); AU.sfx('sdg'); pop(`SDG ${n}`, '', sx, sy); $$('#sdgStrip i')[n - 1].classList.add('on'); burst(e.mesh.position.x, e.mesh.position.y, e.z, SDGC[n - 1], 14, 5);
+    case 'wheel': wheels++; run.wheels++; mission('wheels'); tutDone('wheel'); chain++; if (chain % 10 === 0 && mult < 5) { mult++; hudEl.combo.hidden = false; hudEl.combo.textContent = 'Service chain ×' + mult; bump(hudEl.combo); AU.sfx('power'); } addScore(10); AU.sfx('coin'); bump(hudEl.wheels.parentElement); burst(e.mesh.position.x, e.mesh.position.y, e.z, '#ffd56b', 5, 3, .6); break;
+    case 'sdg': { const n = e.arg; const isNew = !sdgGot.has(n); sdgGot.add(n); run.sdgs = sdgGot.size; mission('sdgs'); addScore(50); AU.sfx('sdg'); pop(`SDG ${n}`, '', sx, sy); $$('#sdgStrip i')[n - 1].classList.add('on'); burst(e.mesh.position.x, e.mesh.position.y, e.z, SDGC[n - 1], 14, 5);
       if (sdgGot.size === 17 && !egg.sdgAll) { egg.sdgAll = true; addScore(1717, true); AU.sfx('egg'); banner('All 17 <em>Global Goals</em>', 'Secret found: +1717. The world needs every one of them.'); } break; }
-    case 'blanket': P.shield = 10; if (P.hearts < 5) { P.hearts++; drawHearts(); } AU.sfx('heal'); pop('Blanket: shield + heart', 'pink', sx, sy); if (boss && boss.def.id === 'wraith') { damageBoss(4); pop('Warmth hurts the Wraith!', 'ice', sx, sy - 30); } break;
+    case 'blanket': run.blankets++; mission('blankets'); P.shield = 10; if (P.hearts < 5) { P.hearts++; drawHearts(); } AU.sfx('heal'); pop('Blanket: shield + heart', 'pink', sx, sy); if (boss && boss.def.id === 'wraith') { damageBoss(4); pop('Warmth hurts the Wraith!', 'ice', sx, sy - 30); } break;
     case 'ammo': P.mega = Math.max(P.mega, 4); addScore(40); AU.sfx('power'); pop('Rapid fire +40', 'ice', sx, sy); break;
     case 'magnet': P.magnet = 9; AU.sfx('power'); pop('Magnet', 'pink', sx, sy); break;
     case 'x2': P.x2 = 10; AU.sfx('power'); pop('×2 Score', '', sx, sy); break;
+    case 'club': callClub(); break;
     case 'mega': P.mega = 7; AU.sfx('power'); pop('Rapid fire!', 'ice', sx, sy); break;
   }
   if (e.type !== 'wheel') burst(e.mesh.position.x, e.mesh.position.y, e.z, '#ffffff', 8, 4, .7);
@@ -713,7 +835,7 @@ function update(dt) {
   T += dt;
   const playing = state === 'play';
   // speed and distance
-  if (playing) { speed = Math.min(36, 15 + dist * .0042 + bossCount * .8); }
+  if (playing) { speed = P.tut ? 13 : Math.min(36, 15 + dist * .0042 + bossCount * .8); }
   const sp = (state === 'menu' ? 9 : playing || state === 'over' ? speed : 0) * (state === 'over' ? Math.max(0, overT) : 1);
   const mv = sp * dt;
   if (playing) { dist += mv; addScore(mv * .9, true); }
@@ -748,8 +870,9 @@ function update(dt) {
 
   if (playing) {
     // spawning
-    spawnZ -= mv; while (spawnZ <= 0) spawnZ += pattern(-150) || 16;
-    if (!boss && score >= nextBossAt) { openBossPick(); return; }
+    if (!P.tut) { spawnZ -= mv; while (spawnZ <= 0) spawnZ += pattern(-150) || 16; }
+    if (!boss && !P.tut && score >= nextBossAt) { openBossPick(); return; }
+    updateClub(dt);
     if (boss) updateBoss(dt);
     hudCache.beat = hudCache.beat && score > best ? 1 : hudCache.beat;
   } else if (boss && state !== 'paused') updateBoss(dt);
@@ -771,7 +894,7 @@ function update(dt) {
     if (e.type === 'rickshaw') { e.mesh.rotation.y = Math.PI; e.anim.forEach((w) => (w.rotation.x += dt * 12)); e.mesh.position.y = Math.abs(Math.sin(T * 10 + e.z)) * .05; }
     if (e.type === 'mosq') { e.mesh.position.y = 1.7 + Math.sin(T * 6 + e.z) * .2; e.anim.forEach((w, i) => (w.rotation.z = Math.sin(T * 60) * .7 * (i ? -1 : 1))); }
     if (e.type === 'spore') e.mesh.rotation.x -= dt * 8; if (e.type === 'drop') e.mesh.position.y = Math.max(.45, 5 - e.t * 9);
-    if (e.type === 'shard') e.mesh.rotation.y += dt * 4;
+    if (e.type === 'shard' || e.type === 'void') e.mesh.rotation.y += dt * 4; if (e.type === 'bottle' || e.type === 'log') e.mesh.rotation.x -= dt * 5;
     // collision with hero
     const kk = e.k, dz = Math.abs(e.z - 0);
     if (playing && dz < kk.d / 2 + .4) {
@@ -794,7 +917,7 @@ function update(dt) {
     for (const e of ents) { if (!e.alive || e.k.pick || !e.hp) continue;
       if (Math.abs(e.z - b.z) < 1.2 && Math.abs(e.mesh.position.x - b.x) < 1.1 && b.y > e.k.y0 - .5 && b.y < e.k.y1 + .8) {
         e.hp -= P.gold ? 2 : 1; b.life = 0; const [sx, sy] = screenOf(e.mesh.position.x, 1.6, e.z);
-        if (e.hp <= 0) { addScore(e.k.pts || 20); run.smashed++; AU.sfx('smash'); shake(.25); burst(e.mesh.position.x, 1.2, e.z, e.type === 'wall' || e.type === 'shard' ? '#bfe9ff' : e.type === 'snowman' ? '#ffffff' : e.type === 'spore' ? '#c77dff' : e.type === 'paper' ? '#f3e7c9' : '#3fa9ff', 22, 8); pop(`Smash +${e.k.pts || 20}`, 'ice', sx, sy); if (e.type === 'wall' && Math.random() < .35) spawn('wheel', e.lane, e.z - 1, { y: 1.1 }); kill(e); }
+        if (e.hp <= 0) { addScore(e.k.pts || 20); run.smashed++; if (e.type === 'mosq' || e.type === 'drop') run.mosq++; if (e.type === 'bottle') run.plastic++; if (e.type === 'wall') { run.walls++; mission('walls'); } AU.sfx('smash'); shake(.25); burst(e.mesh.position.x, 1.2, e.z, e.type === 'wall' || e.type === 'shard' ? '#bfe9ff' : e.type === 'snowman' ? '#ffffff' : e.type === 'spore' ? '#c77dff' : e.type === 'paper' ? '#f3e7c9' : '#3fa9ff', 22, 8); pop(`Smash +${e.k.pts || 20}`, 'ice', sx, sy); if (e.type === 'wall' && Math.random() < .35) spawn('wheel', e.lane, e.z - 1, { y: 1.1 }); kill(e); }
         else { AU.sfx('crack'); burst(e.mesh.position.x, 1.2, e.z, '#bfe9ff', 6, 4, .6); e.mesh.position.x += .05; if (e.type === 'wall') { e.mesh.scale.y = Math.max(.35, e.hp / 3); e.mesh.scale.x = .9 + e.hp * .03; } }
         break; } }
   }
@@ -832,4 +955,4 @@ requestAnimationFrame((t) => { last = t; loop(t); setTimeout(() => $('#loader').
 // first user gesture unlocks audio (menu music starts softly)
 const unlock = () => { AU.start(); removeEventListener('pointerdown', unlock); removeEventListener('keydown', unlock); };
 addEventListener('pointerdown', unlock); addEventListener('keydown', unlock);
-window.__wb = { get state() { return state; }, start, P, get score() { return score; }, set score(v) { score = v; }, get ents() { return ents; }, startBoss: () => startBoss(), bossN: (n) => { if (boss) { scene.remove(boss.g); boss = null; } startBoss(n); }, pickBoss: () => openBossPick(), hurtBoss: (n) => damageBoss(n), get hearts() { return P.hearts; }, shoot, jump, slide, moveLane };
+window.__wb = { over: () => gameOver(), get state() { return state; }, start, P, get score() { return score; }, set score(v) { score = v; }, get ents() { return ents; }, startBoss: () => startBoss(), bossN: (n) => { if (boss) { scene.remove(boss.g); boss = null; } startBoss(n); }, pickBoss: () => openBossPick(), hurtBoss: (n) => damageBoss(n), get hearts() { return P.hearts; }, shoot, jump, slide, moveLane };

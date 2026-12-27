@@ -16,7 +16,7 @@
 <link rel="icon" href="/img/favicon-32.png?v=2" type="image/png">
 <link rel="preload" href="/fonts/bricolage-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="/vendor/three.module.min.js">
-<link rel="stylesheet" href="/games/white-bridge/game.css?v=4">
+<link rel="stylesheet" href="/games/white-bridge/game.css?v=5">
 </head>
 <body>
 <div id="stage"></div>
@@ -31,6 +31,7 @@
       <span class="stat best-stat"><span class="lbl">Best</span><b id="hi">000000</b></span>
     </div>
     <div class="hearts" id="hearts" aria-label="Lives"></div>
+    <ul class="missions" id="missions" aria-label="Missions"></ul>
     <b id="combo" class="combo" hidden></b>
   </div>
   <div class="hud-right">
@@ -60,7 +61,7 @@
   <div class="menu-top">
     <p class="kicker">A Rotary &amp; Rotaract awareness game</p>
     <h1 class="title">White <em>Bridge</em><span class="dot">.</span></h1>
-    <p class="sub">Run the frozen bridge and take down the threats Rotary fights: the Dengue Mosquito, the Polio Titan, the Deadline Golem and the Winter Frost Wraith. Service above self.</p>
+    <p class="sub">Run the frozen bridge and take down the threats Rotary fights: the Dengue Mosquito, the Polio Titan, the Deadline Golem, the Winter Frost Wraith, the Plastic Kraken, the Flood Titan, and the final boss, Apathy. Service above self.</p>
     <div class="menu-road" id="menuRoad"></div>
   </div>
   <div class="menu-bottom">
@@ -88,7 +89,7 @@
       <div><i class="lg blanket"></i><b>Blanket</b><span>Shield, and gives back a heart.</span></div>
       <div><i class="lg mega"></i><b>Megaphone</b><span>Rapid fire. Bolts are unlimited, so shoot as much as you like.</span></div>
       <div><i class="lg magnet"></i><b>Magnet & ×2</b><span>Pull in wheels, double every point.</span></div>
-      <div><i class="lg boss"></i><b>Bosses</b><span>Dengue Mosquito, Polio Titan, Deadline Golem, Frost Wraith. Dodge red lanes, shoot to win.</span></div>
+      <div><i class="lg boss"></i><b>Bosses</b><span>Pick from 6: Dengue Mosquito, Polio Titan, Deadline Golem, Frost Wraith, Plastic Kraken, Flood Titan. Beat all 6 to face Apathy.</span></div><div><i class="lg club"></i><b>Club member</b><span>Grab the pink handshake coin: a fellow Rotaractor runs and shoots with you for 10s.</span></div><div><i class="lg badge"></i><b>Missions &amp; badges</b><span>3 missions each run. Complete them to earn badges you keep.</span></div>
     </div>
     <p class="hint">Rumour has it there are a few secrets on the bridge. Try a famous code, or the district number.</p>
     <button class="btn" id="howClose">Got it</button>
@@ -120,6 +121,8 @@
       <div><dt>Score</dt><dd id="oScore">0</dd></div><div><dt>Best</dt><dd id="oBest">0</dd></div>
       <div><dt>Wheels</dt><dd id="oWheels">0</dd></div><div><dt>Bosses</dt><dd id="oBoss">0</dd></div>
     </dl>
+    <div class="impact" id="impact"></div>
+    <div id="badgeRow"></div>
     <p class="fact" id="fact"></p>
     <div class="lb">
       <form class="lb-form" id="lbForm"><input id="lbName" type="text" maxlength="14" placeholder="Your name" aria-label="Your name for the leaderboard" autocomplete="nickname" enterkeyhint="done" required><button class="lb-save" id="lbSave">Save score</button></form>
@@ -137,5 +140,5 @@
 
 <div class="loader" id="loader"><div class="ld-ring"></div><p>Building the bridge…</p></div>
 <noscript><p style="color:#fff;text-align:center;padding:40px">White Bridge needs JavaScript and WebGL.</p></noscript>
-<script type="module" src="/games/white-bridge/game.js?v=5"></script>
+<script type="module" src="/games/white-bridge/game.js?v=6"></script>
 </body></html>
