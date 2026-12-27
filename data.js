@@ -185,7 +185,7 @@ window.SITE = {
     { doc: "ai-marketers", t: "AI for Marketers Summit featuring Philip Kotler", by: "iDEAN Consulting", y: "2026", cat: "Trainings & events" },
     { doc: "research-foundation", logo: "bubt", t: "Research Foundations to Quality Publication", by: "BUBT-TAFE", y: "2026", cat: "Trainings & events" },
     { doc: "tedx-uttara", t: "TEDxUttara 2025", by: "TEDxUttara", y: "2025", cat: "Trainings & events" },
-    { t: "IELTS Academic, Band 7.5", by: "IELTS", y: "2024", cat: "Language" }
+    { doc: "ielts", t: "IELTS Academic, Overall Band 7.5 (CEFR C1)", by: "British Council, IDP, Cambridge English", y: "2026", cat: "Language" }
   ],
 
   albums: [
