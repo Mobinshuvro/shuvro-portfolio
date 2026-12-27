@@ -172,18 +172,19 @@ window.SITE = {
 
   /* Certificates (no licence or certificate numbers on the site) */
   certificates: [
-    { logo: "ryla-2024", t: "Rotary Youth Leadership Awards (RYLA)", by: "Rotary District 3281", y: "2024", cat: "Rotary & Rotaract" },
-    { logo: "rotasia-2023", t: "Rotasia 2023", by: "Rotasia", y: "2023", cat: "Rotary & Rotaract" },
-    { logo: "rac-dhaka-dynamic", t: "IPP & Membership Chair, Appreciation", by: "Rotaract Club of Dhaka Dynamic", y: "2025", cat: "Rotary & Rotaract" },
-    { logo: "rac-dhaka-dynamic", t: "Rotaract Learning & Reference", by: "Rotaract Club of Dhaka Dynamic", y: "2025", cat: "Rotary & Rotaract" },
-    { logo: "rac-dhaka-dynamic", t: "Rotaract Membership 2024-25", by: "Rotaract Club of Dhaka Dynamic", y: "2024", cat: "Rotary & Rotaract" },
-    { logo: "rac-dhaka-dynamic", t: "Rotaract Membership 2025-26", by: "Rotaract Club of Dhaka Dynamic", y: "2025", cat: "Rotary & Rotaract" },
-    { logo: "iscea", t: "Certified Supply Chain Analyst (CSCA)", by: "ISCEA", y: "2025", cat: "Professional" },
-    { logo: "iscea", t: "ISCEA Prize Scholarship", by: "ISCEA", y: "2025", cat: "Professional" },
-    { logo: "bppa-egp", t: "e-GP Registered Tenderer", by: "BPPA", y: "2023", cat: "Professional" },
-    { t: "AI for Marketers Summit", by: "AI for Marketers Summit", y: "2025", cat: "Trainings & events" },
-    { logo: "bubt", t: "Research Foundation to Quality Publication", by: "BUBT (TAFE)", y: "2025", cat: "Trainings & events" },
-    { t: "TEDx (Attendee)", by: "TEDx", y: "2024", cat: "Trainings & events" },
+    { doc: "ryla-2024", logo: "ryla-2024", t: "Rotary Youth Leadership Awards (RYLA), Certificate of Graduation", by: "Rotary Club of Dhaka MahaNagar, District 3281", y: "2024", cat: "Rotary & Rotaract" },
+    { doc: "rotasia-2023", logo: "rotasia-2023", t: "Rotasia Bangladesh 2023, Participation", by: "Rotasia 2023, Cox's Bazar", y: "2023", cat: "Rotary & Rotaract" },
+    { doc: "ipp-chair", logo: "rac-dhaka-dynamic", t: "IPP & Membership Chair, Appreciation", by: "Rotaract Club of Dhaka Dynamic", y: "2024-25", cat: "Rotary & Rotaract" },
+    { doc: "learning-reference", logo: "rac-dhaka-dynamic", t: "Rotaract Learning & Reference, Appreciation", by: "Rotaract Club of Dhaka Dynamic", y: "2025-26", cat: "Rotary & Rotaract" },
+    { doc: "membership-2024-25", logo: "rac-dhaka-dynamic", t: "Rotaract Membership 2024-25", by: "Rotaract Club of Dhaka Dynamic", y: "2024-25", cat: "Rotary & Rotaract" },
+    { doc: "membership-2025-26", logo: "rac-dhaka-dynamic", t: "Rotaract Membership 2025-26", by: "Rotaract Club of Dhaka Dynamic", y: "2025-26", cat: "Rotary & Rotaract" },
+    { doc: "csca", logo: "iscea", t: "Certified Supply Chain Analyst (CSCA)", by: "ISCEA, conferred in Cleveland, Ohio", y: "2025", cat: "Professional" },
+    { doc: "csca-letter", logo: "iscea", t: "CSCA Designation Letter", by: "ISCEA", y: "2025", cat: "Professional" },
+    { doc: "iscea-prize", logo: "iscea", t: "2025 ISCEA Prize Scholarship", by: "ISCEA", y: "2025", cat: "Professional" },
+    { doc: "egp", logo: "bppa-egp", t: "e-GP Training, Registered Tenderer", by: "BPPA, Ministry of Planning", y: "2024", cat: "Professional" },
+    { doc: "ai-marketers", t: "AI for Marketers Summit featuring Philip Kotler", by: "iDEAN Consulting", y: "2026", cat: "Trainings & events" },
+    { doc: "research-foundation", logo: "bubt", t: "Research Foundations to Quality Publication", by: "BUBT-TAFE", y: "2026", cat: "Trainings & events" },
+    { doc: "tedx-uttara", t: "TEDxUttara 2025", by: "TEDxUttara", y: "2025", cat: "Trainings & events" },
     { t: "IELTS Academic, Band 7.5", by: "IELTS", y: "2024", cat: "Language" }
   ],
 
