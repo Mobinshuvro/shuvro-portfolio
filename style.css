@@ -1918,3 +1918,7 @@ html{scroll-padding-top:90px}
 /* nav: never wrap */
 .nav-links{flex-wrap:nowrap!important;align-items:center}.nav-links a{white-space:nowrap}
 @media (min-width:1481px){.nav-links a{padding:8px 12px}.nav-links{gap:2px}}
+/* no sideways scroll on phones: clip anything that pokes past the screen edge */
+html,body{max-width:100%;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+.club{overflow-x:clip}
