@@ -105,6 +105,10 @@ def crumbs(name, path):
         {"@type":"ListItem","position":1,"name":"Home","item":BASE},
         {"@type":"ListItem","position":2,"name":name,"item":BASE+path}]}
 def webpage(name, path, desc, typ="WebPage"):
+    if typ == "ProfilePage":
+        pe = {k: v for k, v in PERSON.items() if k != "@context"}
+        return {"@context":"https://schema.org","@type":typ,"name":name,"url":BASE+path,"description":desc,"mainEntity":pe,
+            "isPartOf":{"@type":"WebSite","name":"Mobin Shuvro","url":BASE},"inLanguage":"en"}
     return {"@context":"https://schema.org","@type":typ,"name":name,"url":BASE+path,"description":desc,
             "isPartOf":{"@type":"WebSite","name":"Mobin Shuvro","url":BASE},"about":{"@id":BASE+"/#person"},"inLanguage":"en"}
 WEBSITE = {"@context":"https://schema.org","@type":"WebSite","name":"Mobin Shuvro","alternateName":"Abu Tauhid Md. Mobin Shuvro","url":BASE,"inLanguage":"en","publisher":{"@id":BASE+"/#person"}}
